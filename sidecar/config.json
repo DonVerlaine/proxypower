@@ -59,5 +59,6 @@
     "windowMinutes": 120
   },
   "loops": 6,
-  "sabr": true
+  "sabr": true,
+  "logEvent": false
 }
