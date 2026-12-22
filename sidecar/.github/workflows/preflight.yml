@@ -1,0 +1,19 @@
+name: preflight
+on:
+  schedule:
+    - cron: '47 21 22 12 *'
+  workflow_dispatch: {}
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm install --no-audit --no-fund
+      - run: node fleet.mjs --run 400 --window 20
+        env:
+          MAXC: '100'
+      - run: node -e "const r=require('./selftest_report.json'); console.log('PREFLIGHT RESULT', JSON.stringify({ok:r.ok,total:r.total,avgBytes:r.avgBytesPerSession})); if(r.ok/r.total < 0.6) process.exit(1);"

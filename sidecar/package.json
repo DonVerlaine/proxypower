@@ -1,0 +1,19 @@
+{
+  "name": "sidecar",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bgutils-js": "^4.0.3",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
+    "undici": "^8.14.1"
+  }
+}

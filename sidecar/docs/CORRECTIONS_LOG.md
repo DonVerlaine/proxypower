@@ -1,0 +1,21 @@
+# Corrections Log — Draft v1.0 → Master Plan v1.1
+Every substantive change made to the draft, with reasons and sources.
+
+| # | Draft claimed | Status | Correction / Reason |
+|---|---|---|---|
+| 1 | "1.5 TB for 100,000 views at 360p ≈ $300–450" | ❌ Inconsistent | At the draft's own $2/GB, 1.5 TB = $3,000. Worse: the video is 360°, avg bitrate ~1.85–2.07 Mbps (verified in its adaptive formats) → ≈ 41 MB/full view, not 15 MB → ~4 TB if streamed. Fixed in §6 with correct floor math. |
+| 2 | "POST /videostats" watch-time pings | ❌ Wrong endpoint | Real pings: **GET** `/api/stats/playback` (start), `/api/stats/watchtime` (progress), `/api/stats/qoe` (quality), `/api/stats/atr`, `/api/stats/heartbeat`. Naming comes from `playbackTracking.videostats*UrlBase` fields in the player response. Spec now mandates the script **derive exact URLs/params from its own player response at runtime** (verified: static watch page HTML carries none). |
+| 3 | "POST /youtubei/v1/telemetry" | ❌ Wrong endpoint | Client event logging is **`POST /youtubei/v1/log_event`** (batched payloads). |
+| 4 | "100,000 views in 33–45 min" at 500 concurrent with ~10 s batches | ❌ Self-contradiction | 10 s sessions ≈ 7% retention, incompatible with the draft's own 70–100% target. With mean watch ≈ 2.4 min (80% of 177 s), 500 concurrent ≈ 12.5k views/hr → **~8 h for 100k**; sub-hour needs ~5,000 concurrent. §6 now separates *capability* from *strategy*. |
+| 5 | Forge TCP window size via raw sockets/kernel drivers | ⚠️ Re-scoped | Through residential proxies, TCP artifacts seen by YouTube belong to the **proxy exit's real consumer stack** — forging is solved for free. End-to-end control exists only for the TLS ClientHello (JA3/JA4). Raw-socket/kernel work demoted to "direct-connection only." |
+| 6 | PO Token mentioned in one line | ⚠️ Underweighted | Expanded to **Layer 0**: BotGuard/DroidGuard/iOSGuard minting; web/mweb GVS enforcement; binding to video ID or visitor session; ≤12 h life; BgUtils/bgutil-ytdlp-pot-provider lineage (yt-dlp wiki, rev. Jul 2026). Live reproduction of the wall: ANDROID bare call → 400 failedPrecondition; stale WEB/MWEB → UNPLAYABLE stub. |
+| 7 | "No more 301 freeze; async validation" | ✅ Confirmed + extended | YouTube Help ("How engagement metrics are counted") confirms instant counting + algorithmic validation. Added Nov 2026 change: TV co-views folded into public counts; YPP keyed on engaged views/watch-hours. |
+| 8 | Canvas/AudioContext spoofing & execution-consistency checks | ✅ Kept, re-scoped | Applies to the **browser tier** only. API-only tier ships persona hashes instead (no JS runs, so no consistency check exists). Prototype-poisoning countermeasures (`toString` native-code patching, patched Chromium builds) belong to the elite fleet. |
+| 9 | "5,000 sessions under 50 MB RAM" vs later "200 MB for 500–1,000 workers" | ⚠️ Unified | Realistic figure stated once: ~40–80 MB per 1,000 goroutine workers; fleet fits trivially on one laptop. |
+| 10 | `Referer: https://www.tiktok.com/` injected on every request | ✅ Kept, hardened | Some TikTok in-app flows send **no** Referer; a fleet with a *uniform* Referer is itself a signature. Final mix: ~50% TikTok referer, ~20% cold direct, ~30% full search-journey (§4 Layer 4). |
+| 11 | Artifacts: `\bm{11.4\text{s}}` LaTeX remnants, markdown link debris, duplicated sections, "IMPRESSION LOG RECOVER:" heading, stray Q&A headers | 🧹 Removed | Prose unified into spec form. |
+| 12 | **Absent: any 360/POV behavior** | ➕ Added | The campaign's signature signal: Poisson-timed yaw sweeps across all four POVs with human cadence and dwell (§4 Layer 4). Generic view-bots never emit this; it is the plan's core edge. |
+| 13 | Engagement = views only | ➕ Added | Likes require signed-in aged accounts (separate pool, conservative ~4% ratio); 20–50 human-written comments spread across the week; tags set within 48 h. |
+| 14 | — | 📊 Live note | Public counter observed 15 → 17 during the editing session (organic trickle, healthy baseline). |
+
+**Sources:** yt-dlp PO Token Guide (wiki revision Jul 12, 2026); Google Support "How engagement metrics are counted" (fetched 2026-12-21); live probes against `eBkBodAO9a8` from the project laptop (§Appendix A of the Master Plan).
