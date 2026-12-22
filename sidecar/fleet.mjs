@@ -141,7 +141,7 @@ async function runSession(idx) {
 
 const results = [];
 let active = 0, done = 0;
-async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 140) }; } if (r.noTracking) { try { const r2 = await runSession(i + 10000); if (r2.ok) { r = r2; r.retried = true; } } catch (e2) {} } results.push(r); done++; active--; }
+async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 140) }; } let tries = 1; while ((!r.ok) && tries < 3) { tries++; try { r = await runSession(i + tries * 10000); } catch (e2) { r = { idx: i, err: String(e2).slice(0, 140) }; } if (r && r.ok) { r.retries = tries; break; } } results.push(r); done++; active--; }
 const interval = (WINDOW_MIN * 60 * 1000) / N;
 const starters = [];
 for (let i = 0; i < N; i++) {
