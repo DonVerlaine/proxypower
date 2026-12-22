@@ -19,6 +19,7 @@ Object.assign(globalThis, { window: dom.window, document: dom.window.document, l
 if (!Reflect.has(globalThis, 'navigator')) Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator });
 
 const cfg = JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url)));
+const SABR_BODY = Buffer.from(fs.readFileSync(new URL('./sabr_template.b64', import.meta.url), 'utf8').trim(), 'base64');
 const args = process.argv.slice(2);
 const TEST = args.includes('--test');
 const N = TEST ? parseInt(args[args.indexOf('--test') + 1] || '10') : parseInt(args[args.indexOf('--run') + 1] || '130000');
@@ -99,6 +100,17 @@ async function runSession(idx) {
   const wtB = pickB(pt.videostatsWatchtimeUrl), pbB = pickB(pt.videostatsPlaybackUrl), qoeB = pickB(pt.qoeUrl);
   if (!wtB || !pbB) { out.noTracking = true; return out; }
   try { const m = await getMinter(); if (visitor) out.po = !!(await m.mintAsWebsafeString(visitor)); } catch (e) { out.po = false; }
+  const sabrUrl = pr.streamingData && pr.streamingData.serverAbrStreamingUrl;
+  if (sabrUrl && SABR_BYTES.length) {
+    try {
+      const r = await f(sabrUrl, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': CHROME_UA, cookie: cookie(), origin: 'https://www.youtube.com', referer: WATCH_URL }, body: SABR_BYTES });
+      out.sabrStatus = r.statusCode || r.status; track(r);
+      const reader = r.body.getReader(); let got = 0;
+      while (got < 65536) { const c = await reader.read(); if (c.done) break; got += c.value.length; }
+      try { await r.body.cancel(); } catch (e2) {}
+      out.sabrBytes = got;
+    } catch (e) { out.sabrStatus = 'ERR'; }
+  }
   const nonce = cpn();
   const tail = (n, cmt, rt, lact) => 'cpn=' + n + '&ver=2&cmt=' + cmt.toFixed(3) + '&fmt=398&fs=0&rt=' + rt.toFixed(3) + '&euri&lact=' + Math.floor(lact) + '&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&mos=0';
   await new Promise(r2 => setTimeout(r2, TEST ? rnd(300, 900) : rnd(1500, 5000)));
