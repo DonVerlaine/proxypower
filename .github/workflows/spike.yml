@@ -6,6 +6,9 @@ on:
 jobs:
   spike:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sidecar
     timeout-minutes: 200
     strategy:
       matrix:
