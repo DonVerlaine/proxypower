@@ -176,14 +176,14 @@ async function runSession(idx) {
     }
     if (L < LOOPS - 1) await new Promise(r2 => setTimeout(r2, TEST ? 300 : rnd(1500, 4000)));
   }
+  if (cfg.logEvent) {
   try {
     const lefile = path.join(TMP, 'le_' + idx + '.bin');
     fs.writeFileSync(lefile, LE_BODY);
     const r = await curlFetch('POST', 'https://www.youtube.com/youtubei/v1/log_event?alt=json', { id: 'le' + idx, proxy: px, jar, headers: [['content-type', 'application/x-www-form-urlencoded'], ['user-agent', CHROME_UA], ['origin', 'https://www.youtube.com'], ['referer', WATCH_URL], ['x-goog-api-format-version', '2']], bodyFile: lefile });
     bytes += r.billed; out.leStatus = r.status;
     try { fs.unlinkSync(lefile); } catch (e2) {}
-  } catch (e) { out.leStatus = 'ERR'; }
-  if (cohort === 'catalog') {
+  } catch (e) { out.leStatus = 'ERR'; } }  if (cohort === 'catalog') {
     const cP = parsePage((await loadPage('https://www.youtube.com/watch?v=' + cfg.catalog.id)).body);
     if (cP.pr && cP.pr.playbackTracking && cP.pr.playbackTracking.videostatsWatchtimeUrl) {
       const b = cP.pr.playbackTracking.videostatsWatchtimeUrl.baseUrl || cP.pr.playbackTracking.videostatsWatchtimeUrl.url;
