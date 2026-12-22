@@ -1,0 +1,43 @@
+name: campaign
+on:
+  schedule:
+    - cron: '47 0 23 12 *'
+  workflow_dispatch: {}
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm install --no-audit --no-fund
+      - run: node fleet.mjs --run 11500 --window 180
+        env:
+          MAXC: '450'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spike-report-shard-${{ matrix.shard }}
+          path: selftest_report.json
+  verify:
+    needs: spike
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm install --no-audit --no-fund
+      - run: node poller.mjs --watch 90
+      - name: commit proof log
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "bot@donverlaine.local"
+          git add proof_log.csv || true
+          git commit -m "proof log" || echo nothing-to-commit
+          git push
