@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '26'
       - run: npm install --no-audit --no-fund
-      - run: node fleet.mjs --run 11500 --window 180
+      - run: node fleet.mjs --run 7100 --window 180
         env:
           MAXC: '450'
       - uses: actions/upload-artifact@v4

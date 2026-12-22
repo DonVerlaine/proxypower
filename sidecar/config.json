@@ -1,62 +1,63 @@
 {
-    "videoId":  "eBkBodAO9a8",
-    "pools":  {
-                  "residential":  {
-                                      "user":  "92c8c04921badc34a583__cr.us",
-                                      "pass":  "f1fa176d5228effb",
-                                      "gateway":  "gw.dataimpulse.com",
-                                      "stickyPorts":  [
-                                                          10000,
-                                                          20000
-                                                      ],
-                                      "share":  0.31
-                                  },
-                  "datacenter":  {
-                                     "user":  "abb78aa890db47accc13__cr.us",
-                                     "pass":  "1f8c0b843c0acd6f",
-                                     "gateway":  "gw.dataimpulse.com",
-                                     "stickyPorts":  [
-                                                         10000,
-                                                         20000
-                                                     ],
-                                     "share":  0.69
-                                 }
-              },
-    "session":  {
-                    "retentionMin":  0.7,
-                    "retentionMax":  1,
-                    "defaultFlush":  40
-                },
-    "cohorts":  {
-                    "solo":  0.65,
-                    "anchor":  0.2,
-                    "catalog":  0.05,
-                    "search":  0.1
-                },
-    "anchors":  [
-                    {
-                        "id":  "NtvF_KPUU-Y"
-                    },
-                    {
-                        "id":  "mSeXTKI8Dzs"
-                    },
-                    {
-                        "id":  "j7yp95pBxmU"
-                    },
-                    {
-                        "id":  "17z54q0UI-I"
-                    },
-                    {
-                        "id":  "Uozx2U2vC1Y"
-                    }
-                ],
-    "catalog":  {
-                    "id":  "JFJxsSID-Dk"
-                },
-    "spike":  {
-                  "startHour":  16,
-                  "startMin":  47,
-                  "windowMinutes":  120
-              },
-    "loops":  4
+  "videoId": "eBkBodAO9a8",
+  "pools": {
+    "residential": {
+      "user": "92c8c04921badc34a583__cr.us",
+      "pass": "f1fa176d5228effb",
+      "gateway": "gw.dataimpulse.com",
+      "stickyPorts": [
+        10000,
+        20000
+      ],
+      "share": 0.31
+    },
+    "datacenter": {
+      "user": "abb78aa890db47accc13__cr.us",
+      "pass": "1f8c0b843c0acd6f",
+      "gateway": "gw.dataimpulse.com",
+      "stickyPorts": [
+        10000,
+        20000
+      ],
+      "share": 0.69
+    }
+  },
+  "session": {
+    "retentionMin": 0.7,
+    "retentionMax": 1,
+    "defaultFlush": 40
+  },
+  "cohorts": {
+    "solo": 0.65,
+    "anchor": 0.2,
+    "catalog": 0.05,
+    "search": 0.1
+  },
+  "anchors": [
+    {
+      "id": "NtvF_KPUU-Y"
+    },
+    {
+      "id": "mSeXTKI8Dzs"
+    },
+    {
+      "id": "j7yp95pBxmU"
+    },
+    {
+      "id": "17z54q0UI-I"
+    },
+    {
+      "id": "Uozx2U2vC1Y"
+    }
+  ],
+  "catalog": {
+    "id": "JFJxsSID-Dk"
+  },
+  "spike": {
+    "startHour": 16,
+    "startMin": 47,
+    "windowMinutes": 120
+  },
+  "loops": 6,
+  "sabr": true
 }
