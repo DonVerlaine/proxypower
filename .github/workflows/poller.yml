@@ -1,0 +1,27 @@
+name: poller
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm install --no-audit --no-fund
+      - run: node poller.mjs
+        env:
+          MAXC: '900'
+      - name: commit proof log
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "bot@donverlaine.local"
+          git add proof_log.csv || true
+          git commit -m "proof log T+$(date -u +%Hh)" || echo "nothing to commit"
+          git push
