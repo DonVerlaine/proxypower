@@ -1,0 +1,22 @@
+{
+ "status": "OK",
+ "watchtimeUrl": "{\"baseUrl\":\"https://s.youtube.com/api/stats/watchtime?cl=1045586832&docid=eBkBodAO9a8&ei=EPIpa6fBGOaHlu8PouqA8Qg&fexp=&ns=yt&plid=AAZjMMna6z9MC3nv&el=detailpage&len=177&of=wbAUJoLFDaeeOSJrHXH1sg&vm=CAIQABgEOjJBRWE2cmw4cEs2d20tQ3hHSDBDY2tFcUdjYkhFd2xVcnZGX09vMGNaNlFabVo3SUJvZ2JaQUoyUzZPZzNKMFJiU0Y4Z0",
+ "playbackUrl": "{\"baseUrl\":\"https://s.youtube.com/api/stats/playback?cl=1045586832&docid=eBkBodAO9a8&ei=EPIpa6fBGOaHlu8PouqA8Qg&fexp=&ns=yt&plid=AAZjMMna6z9MC3nv&el=detailpage&len=177&of=wbAUJoLFDaeeOSJrHXH1sg&vm=CAIQABgEOjJBRWE2cmw4cEs2d20tQ3hHSDBDY2tFcUdjYkhFd2xVcnZGX09vMGNaNlFabVo3SUJvZ2JaQUoyUzZPZzNKMFJiU0Y4Z0t",
+ "qoeUrl": "{\"baseUrl\":\"https://s.youtube.com/api/stats/qoe?cat=spherical&cl=1045586832&docid=eBkBodAO9a8&ei=EPIpa6fBGOaHlu8PouqA8Qg&el=detailpage&event=streamingstats&fexp=&ns=yt&plid=AAZjMMna6z9MC3nv\"}",
+ "atrUrl": "{\"baseUrl\":\"https://s.youtube.com/api/stats/atr?c=WEB&docid=eBkBodAO9a8&ei=EPIpa6fBGOaHlu8PouqA8Qg&len=177&ns=yt&plid=AAZjMMna6z9MC3nv&ver=2&vm=CAIQABgEOjJBRWE2cmw4cEs2d20tQ3hHSDBDY2tFcUdjYkhFd2xVcnZGX09vMGNaNlFabVo3SUJvZ2JaQUoyUzZPZzNKMFJiU0Y4Z0tiOHJ0ejRzX053Vzl2VEktUVdhM0doS0FVYmpnb19tbUlvQ0g2VnNN",
+ "scheduledFlush": [
+  10,
+  20,
+  30
+ ],
+ "defaultFlush": 40
+}
+---SESSION_TOKEN IN PAGE: NOT FOUND
+---XSRF: QVBBeU1hakF0V1d6cnlnWWJUNkRRWWRndGppUnxBTnNnTVlSd2RjZktJakFsTGJRb3FITGZtYjV4VFhQ
+---STATS POSTS---
+https://www.youtube.com/api/stats/qoe | ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At.55%3Bbh.0.000%3Bth.0.000%2Cesfw%3Ausbc.1%3Bhsu.1%2C
+https://www.youtube.com/api/stats/playback | session_token=QVBBeU1hakF0V1d6cnlnWWJUNkRRWWRndGppUnxBTnNnTVlSd2RjZktJakFsTGJRb3FITGZtYjV4VFhQdU80QXJBdk1iS2RKeVl3RWQ4SE
+https://www.youtube.com/api/stats/atr | atr=a%3D6%26a2%3D10%26b%3DlAuzP3db0qEUTvPoUHp29g2ZZps%26c%3D1797911056%26d%3D1%26t%3D21600%26c1a%3D1%26c6a%3D1%26c6b%3D1
+https://www.youtube.com/api/stats/qoe | ctmp=agc%3At.1326%3Bstnorm.0%3Benv.-14%3Bfml.-6.27%3Btmin.-31%3Btmax.-14%3Bng.-7.73%2Cagc%3At.10200%3Bstnorm.0%3Benv.-14
+https://www.youtube.com/api/stats/qoe | session_token=QVBBeU1hakF0V1d6cnlnWWJUNkRRWWRndGppUnxBTnNnTVlSd2RjZktJakFsTGJRb3FITGZtYjV4VFhQdU80QXJBdk1iS2RKeVl3RWQ4SE
+https://www.youtube.com/api/stats/watchtime | session_token=QVBBeU1hakF0V1d6cnlnWWJUNkRRWWRndGppUnxBTnNnTVlSd2RjZktJakFsTGJRb3FITGZtYjV4VFhQdU80QXJBdk1iS2RKeVl3RWQ4SE

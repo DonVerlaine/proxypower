@@ -58,7 +58,7 @@
     "startMin": 47,
     "windowMinutes": 120
   },
-  "loops": 6,
+  "loops": 2,
   "sabr": true,
   "logEvent": false
 }

@@ -1,0 +1,52 @@
+[dbg] visitorLen=458 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+6s active=3 done=0/10
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] minter ready via att/get
+[dbg] visitorLen=456 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+13s active=6 done=0/10
+[dbg] visitorLen=452 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+19s active=9 done=0/10
+[dbg] visitorLen=454 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[dbg] visitorLen=458 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+25s active=10 done=0/10
+[dbg] visitorLen=454 prStatus=LOGIN_REQUIRED useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg] visitorLen=456 prStatus=LOGIN_REQUIRED useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg] visitorLen=456 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+30s active=10 done=0/10
+[dbg] visitorLen=452 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+35s active=10 done=0/10
+[dbg] visitorLen=458 prStatus=LOGIN_REQUIRED useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg] visitorLen=450 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+40s active=10 done=0/10
+[fleet] t+45s active=10 done=0/10
+[dbg] visitorLen=452 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+51s active=10 done=0/10
+[fleet] t+56s active=10 done=0/10
+[fleet] t+62s active=10 done=0/10
+[dbg] visitorLen=456 prStatus=LOGIN_REQUIRED useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg] visitorLen=458 prStatus=OK useSABR=true ytcfgKeys=85 INNERTUBE=Y xsrfLen=172 poTokenStrSet=false
+[dbg2] block entered | sabrUrl=Y | streamingData=Y | poTokenStrSet=false
+[fleet] t+69s active=10 done=0/10
+[fleet] t+74s active=9 done=1/10
+[fleet] t+79s active=9 done=1/10
+[fleet] t+84s active=7 done=3/10
+[fleet] t+89s active=7 done=3/10
+[fleet] t+94s active=7 done=3/10
+[fleet] t+99s active=4 done=6/10
+[fleet] t+104s active=3 done=7/10
+[fleet] t+109s active=2 done=8/10
+[fleet] t+114s active=2 done=8/10
+[fleet] t+119s active=1 done=9/10
+[fleet] t+124s active=1 done=9/10
+[fleet] t+129s active=1 done=9/10
+[fleet] t+134s active=1 done=9/10

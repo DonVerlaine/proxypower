@@ -1,0 +1,492 @@
+﻿2026-12-22T04:40:34.9525677Z Current runner version: '2.338.2'
+2026-12-22T04:40:34.9596256Z ##[group]Runner Image Provisioner
+2026-12-22T04:40:34.9597156Z Hosted Compute Agent
+2026-12-22T04:40:34.9597791Z Version: 20261207.648
+2026-12-22T04:40:34.9598408Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T04:40:34.9599384Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T04:40:34.9600097Z Worker ID: {aad53390-b833-45f4-9b88-5650e79fb2e9}
+2026-12-22T04:40:34.9600765Z Region: us-east-1
+2026-12-22T04:40:34.9601343Z Cloud: AWS
+2026-12-22T04:40:34.9601860Z ##[endgroup]
+2026-12-22T04:40:34.9603784Z ##[group]Operating System
+2026-12-22T04:40:34.9604457Z Ubuntu
+2026-12-22T04:40:34.9604952Z 26.04.1
+2026-12-22T04:40:34.9605477Z LTS
+2026-12-22T04:40:34.9605977Z ##[endgroup]
+2026-12-22T04:40:34.9606496Z ##[group]Runner Image
+2026-12-22T04:40:34.9607107Z Image: ubuntu-26.04
+2026-12-22T04:40:34.9607649Z Version: 20261214.36.1
+2026-12-22T04:40:34.9629346Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-22T04:40:34.9631456Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-22T04:40:34.9632441Z ##[endgroup]
+2026-12-22T04:40:34.9633602Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T04:40:34.9636000Z Contents: read
+2026-12-22T04:40:34.9636602Z Metadata: read
+2026-12-22T04:40:34.9637198Z Packages: read
+2026-12-22T04:40:34.9637713Z ##[endgroup]
+2026-12-22T04:40:34.9640367Z Secret source: Actions
+2026-12-22T04:40:34.9641432Z Cache mode: write
+2026-12-22T04:40:34.9642405Z Prepare workflow directory
+2026-12-22T04:40:35.0499550Z Prepare all required actions
+2026-12-22T04:40:35.0578548Z Getting action download info
+2026-12-22T04:40:35.3102454Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T04:40:36.9227079Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-22T04:40:37.2580275Z Complete job name: preflight
+2026-12-22T04:40:37.3341741Z ##[group]Run actions/checkout@v4
+2026-12-22T04:40:37.3342998Z with:
+2026-12-22T04:40:37.3343759Z   repository: DonVerlaine/proxypower
+2026-12-22T04:40:37.3349776Z   token: ***
+2026-12-22T04:40:37.3350539Z   ssh-strict: true
+2026-12-22T04:40:37.3351338Z   ssh-user: git
+2026-12-22T04:40:37.3352072Z   persist-credentials: true
+2026-12-22T04:40:37.3352837Z   clean: true
+2026-12-22T04:40:37.3353604Z   sparse-checkout-cone-mode: true
+2026-12-22T04:40:37.3354456Z   fetch-depth: 1
+2026-12-22T04:40:37.3355185Z   fetch-tags: false
+2026-12-22T04:40:37.3355934Z   show-progress: true
+2026-12-22T04:40:37.3356685Z   lfs: false
+2026-12-22T04:40:37.3357418Z   submodules: false
+2026-12-22T04:40:37.3358170Z   set-safe-directory: true
+2026-12-22T04:40:37.3359185Z   allow-unsafe-pr-checkout: false
+2026-12-22T04:40:37.3360213Z ##[endgroup]
+2026-12-22T04:40:37.4339712Z Syncing repository: DonVerlaine/proxypower
+2026-12-22T04:40:37.4343721Z ##[group]Getting Git version info
+2026-12-22T04:40:37.4347041Z Working directory is '/home/runner/work/proxypower/proxypower'
+2026-12-22T04:40:37.4349711Z [command]/usr/bin/git version
+2026-12-22T04:40:37.4350856Z git version 2.56.1
+2026-12-22T04:40:37.4387349Z ##[endgroup]
+2026-12-22T04:40:37.4409661Z Temporarily overriding HOME='/home/runner/work/_temp/92c94c42-8865-49fc-93a1-5b6b34d5b165' before making global git config changes
+2026-12-22T04:40:37.4412758Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T04:40:37.4414955Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/proxypower/proxypower
+2026-12-22T04:40:37.4905195Z Deleting the contents of '/home/runner/work/proxypower/proxypower'
+2026-12-22T04:40:37.4907503Z ##[group]Initializing the repository
+2026-12-22T04:40:37.4909191Z [command]/usr/bin/git init /home/runner/work/proxypower/proxypower
+2026-12-22T04:40:37.5395299Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T04:40:37.5397118Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T04:40:37.5399288Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T04:40:37.5400599Z hint: call:
+2026-12-22T04:40:37.5401417Z hint:
+2026-12-22T04:40:37.5402426Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T04:40:37.5403453Z hint:
+2026-12-22T04:40:37.5404541Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T04:40:37.5405999Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T04:40:37.5407180Z hint:
+2026-12-22T04:40:37.5407968Z hint: 	git branch -m <name>
+2026-12-22T04:40:37.5408978Z hint:
+2026-12-22T04:40:37.5410265Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T04:40:37.5418102Z Initialized empty Git repository in /home/runner/work/proxypower/proxypower/.git/
+2026-12-22T04:40:37.5425821Z [command]/usr/bin/git remote add origin https://github.com/DonVerlaine/proxypower
+2026-12-22T04:40:37.5501955Z ##[endgroup]
+2026-12-22T04:40:37.5506481Z ##[group]Disabling automatic garbage collection
+2026-12-22T04:40:37.5508158Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T04:40:37.5533689Z ##[endgroup]
+2026-12-22T04:40:37.5535455Z ##[group]Setting up auth
+2026-12-22T04:40:37.5537282Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T04:40:37.5562792Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T04:40:37.8591206Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T04:40:37.8606399Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T04:40:37.8786891Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T04:40:37.8810801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T04:40:37.9045838Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T04:40:37.9065912Z ##[endgroup]
+2026-12-22T04:40:37.9066562Z ##[group]Fetching the repository
+2026-12-22T04:40:37.9074638Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a0025544df9509657e76f23697b04eae2aabe304:refs/remotes/origin/main
+2026-12-22T04:40:38.2676159Z From https://github.com/DonVerlaine/proxypower
+2026-12-22T04:40:38.2692153Z  * [new ref]         a0025544df9509657e76f23697b04eae2aabe304 -> origin/main
+2026-12-22T04:40:38.2702695Z ##[endgroup]
+2026-12-22T04:40:38.2703452Z ##[group]Determining the checkout info
+2026-12-22T04:40:38.2704173Z ##[endgroup]
+2026-12-22T04:40:38.2704797Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T04:40:38.2781076Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T04:40:38.2821779Z ##[group]Checking out the ref
+2026-12-22T04:40:38.2824539Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-22T04:40:38.2967859Z Switched to a new branch 'main'
+2026-12-22T04:40:38.2978433Z branch 'main' set up to track 'origin/main'.
+2026-12-22T04:40:38.3017760Z ##[endgroup]
+2026-12-22T04:40:38.3053972Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T04:40:38.3080118Z a0025544df9509657e76f23697b04eae2aabe304
+2026-12-22T04:40:38.3312127Z ##[group]Run actions/setup-node@v4
+2026-12-22T04:40:38.3312462Z with:
+2026-12-22T04:40:38.3312747Z   node-version: 26
+2026-12-22T04:40:38.3313032Z   always-auth: false
+2026-12-22T04:40:38.3313295Z   check-latest: false
+2026-12-22T04:40:38.3315215Z   token: ***
+2026-12-22T04:40:38.3315477Z ##[endgroup]
+2026-12-22T04:40:38.8494381Z (node:2228) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T04:40:38.8671662Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T04:40:38.9117841Z Found in cache @ /opt/hostedtoolcache/node/26.15.0/x64
+2026-12-22T04:40:38.9130882Z ##[group]Environment details
+2026-12-22T04:40:43.9778628Z node: v26.15.0
+2026-12-22T04:40:43.9779623Z npm: 11.21.3
+2026-12-22T04:40:43.9780391Z yarn: 1.22.22
+2026-12-22T04:40:43.9781629Z ##[endgroup]
+2026-12-22T04:40:43.9889714Z ##[group]Run npm install --no-audit --no-fund
+2026-12-22T04:40:43.9890155Z [36;1mnpm install --no-audit --no-fund[0m
+2026-12-22T04:40:44.6450305Z shell: /usr/bin/bash -e {0}
+2026-12-22T04:40:44.6450742Z ##[endgroup]
+2026-12-22T04:40:46.6151993Z 
+2026-12-22T04:40:46.6161351Z added 32 packages in 2s
+2026-12-22T04:40:46.6372217Z ##[group]Run node fleet.mjs --run 400 --window 20
+2026-12-22T04:40:46.6372774Z [36;1mnode fleet.mjs --run 400 --window 20[0m
+2026-12-22T04:40:46.6404343Z shell: /usr/bin/bash -e {0}
+2026-12-22T04:40:46.6404638Z env:
+2026-12-22T04:40:46.6404940Z   MAXC: 100
+2026-12-22T04:40:46.6405193Z ##[endgroup]
+2026-12-22T04:40:49.8771570Z Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+2026-12-22T04:40:49.8790620Z Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+2026-12-22T04:40:49.9648516Z [fleet] minter ready
+2026-12-22T04:40:52.0371601Z [fleet] t+5s active=3 done=0/400
+2026-12-22T04:40:57.0391571Z [fleet] t+10s active=2 done=1/400
+2026-12-22T04:41:02.0394688Z [fleet] t+15s active=5 done=1/400
+2026-12-22T04:41:07.0391108Z [fleet] t+20s active=5 done=2/400
+2026-12-22T04:41:12.0398318Z [fleet] t+25s active=6 done=3/400
+2026-12-22T04:41:17.0411774Z [fleet] t+30s active=6 done=4/400
+2026-12-22T04:41:22.0413001Z [fleet] t+35s active=5 done=5/400
+2026-12-22T04:41:27.0421968Z [fleet] t+40s active=7 done=5/400
+2026-12-22T04:41:32.0417235Z [fleet] t+45s active=10 done=6/400
+2026-12-22T04:41:37.0422144Z [fleet] t+50s active=10 done=9/400
+2026-12-22T04:41:42.0429622Z [fleet] t+55s active=13 done=9/400
+2026-12-22T04:41:47.0424965Z [fleet] t+60s active=13 done=10/400
+2026-12-22T04:41:52.0430850Z [fleet] t+65s active=17 done=10/400
+2026-12-22T04:41:57.0428988Z [fleet] t+70s active=14 done=13/400
+2026-12-22T04:42:02.0427063Z [fleet] t+75s active=16 done=13/400
+2026-12-22T04:42:07.0424084Z [fleet] t+80s active=16 done=15/400
+2026-12-22T04:42:12.0433170Z [fleet] t+85s active=16 done=16/400
+2026-12-22T04:42:17.0441168Z [fleet] t+90s active=18 done=17/400
+2026-12-22T04:42:22.0435800Z [fleet] t+95s active=19 done=17/400
+2026-12-22T04:42:27.0443461Z [fleet] t+100s active=19 done=18/400
+2026-12-22T04:42:32.0450690Z [fleet] t+105s active=21 done=18/400
+2026-12-22T04:42:37.0466165Z [fleet] t+110s active=24 done=18/400
+2026-12-22T04:42:42.0475596Z [fleet] t+115s active=24 done=21/400
+2026-12-22T04:42:47.0491832Z [fleet] t+120s active=24 done=23/400
+2026-12-22T04:42:52.0495575Z [fleet] t+125s active=25 done=23/400
+2026-12-22T04:42:57.0508013Z [fleet] t+130s active=25 done=25/400
+2026-12-22T04:43:02.0514229Z [fleet] t+135s active=28 done=25/400
+2026-12-22T04:43:07.0513473Z [fleet] t+140s active=28 done=27/400
+2026-12-22T04:43:12.0532750Z [fleet] t+145s active=31 done=29/400
+2026-12-22T04:43:17.0533465Z [fleet] t+150s active=28 done=32/400
+2026-12-22T04:43:22.0530639Z [fleet] t+155s active=30 done=33/400
+2026-12-22T04:43:27.0534610Z [fleet] t+160s active=32 done=35/400
+2026-12-22T04:43:32.0540760Z [fleet] t+165s active=33 done=36/400
+2026-12-22T04:43:37.0549769Z [fleet] t+170s active=34 done=40/400
+2026-12-22T04:43:42.0553112Z [fleet] t+175s active=32 done=44/400
+2026-12-22T04:43:47.0556683Z [fleet] t+180s active=32 done=44/400
+2026-12-22T04:43:52.0553256Z [fleet] t+185s active=32 done=44/400
+2026-12-22T04:43:57.0557761Z [fleet] t+190s active=32 done=46/400
+2026-12-22T04:44:02.0555671Z [fleet] t+195s active=32 done=46/400
+2026-12-22T04:44:07.0559077Z [fleet] t+200s active=34 done=46/400
+2026-12-22T04:44:12.0565477Z [fleet] t+205s active=35 done=47/400
+2026-12-22T04:44:17.0562541Z [fleet] t+210s active=36 done=47/400
+2026-12-22T04:44:22.0572360Z [fleet] t+215s active=37 done=47/400
+2026-12-22T04:44:27.0582243Z [fleet] t+220s active=38 done=48/400
+2026-12-22T04:44:32.0585179Z [fleet] t+225s active=39 done=48/400
+2026-12-22T04:44:37.0584848Z [fleet] t+230s active=39 done=49/400
+2026-12-22T04:44:42.0591831Z [fleet] t+235s active=41 done=50/400
+2026-12-22T04:44:47.0600702Z [fleet] t+240s active=42 done=50/400
+2026-12-22T04:44:52.0606851Z [fleet] t+245s active=42 done=51/400
+2026-12-22T04:44:57.0607166Z [fleet] t+250s active=45 done=53/400
+2026-12-22T04:45:02.0602189Z [fleet] t+255s active=43 done=55/400
+2026-12-22T04:45:07.0610068Z [fleet] t+260s active=45 done=55/400
+2026-12-22T04:45:12.0692517Z [fleet] t+265s active=48 done=57/400
+2026-12-22T04:45:17.0612669Z [fleet] t+270s active=46 done=61/400
+2026-12-22T04:45:22.0617703Z [fleet] t+275s active=45 done=62/400
+2026-12-22T04:45:27.0622098Z [fleet] t+280s active=48 done=62/400
+2026-12-22T04:45:32.0616771Z [fleet] t+285s active=47 done=64/400
+2026-12-22T04:45:37.0619407Z [fleet] t+290s active=48 done=64/400
+2026-12-22T04:45:42.0632956Z [fleet] t+295s active=50 done=65/400
+2026-12-22T04:45:47.0633861Z [fleet] t+300s active=50 done=65/400
+2026-12-22T04:45:52.0650568Z [fleet] t+305s active=51 done=65/400
+2026-12-22T04:45:57.0658410Z [fleet] t+310s active=51 done=68/400
+2026-12-22T04:46:02.0663201Z [fleet] t+315s active=51 done=69/400
+2026-12-22T04:46:07.0664264Z [fleet] t+320s active=54 done=70/400
+2026-12-22T04:46:12.0679135Z [fleet] t+325s active=53 done=71/400
+2026-12-22T04:46:17.0693127Z [fleet] t+330s active=53 done=72/400
+2026-12-22T04:46:22.0694466Z [fleet] t+335s active=55 done=74/400
+2026-12-22T04:46:27.0695803Z [fleet] t+340s active=57 done=77/400
+2026-12-22T04:46:32.0712158Z [fleet] t+345s active=57 done=78/400
+2026-12-22T04:46:37.0720011Z [fleet] t+350s active=57 done=78/400
+2026-12-22T04:46:42.0732885Z [fleet] t+355s active=58 done=78/400
+2026-12-22T04:46:47.0739368Z [fleet] t+360s active=58 done=79/400
+2026-12-22T04:46:52.0740799Z [fleet] t+365s active=60 done=80/400
+2026-12-22T04:46:57.0741520Z [fleet] t+370s active=63 done=80/400
+2026-12-22T04:47:02.0750228Z [fleet] t+375s active=60 done=83/400
+2026-12-22T04:47:07.0760132Z [fleet] t+380s active=62 done=83/400
+2026-12-22T04:47:12.0768390Z [fleet] t+385s active=62 done=83/400
+2026-12-22T04:47:17.0777716Z [fleet] t+390s active=61 done=84/400
+2026-12-22T04:47:22.0781681Z [fleet] t+395s active=62 done=86/400
+2026-12-22T04:47:27.0792110Z [fleet] t+400s active=65 done=87/400
+2026-12-22T04:47:32.0794692Z [fleet] t+405s active=66 done=88/400
+2026-12-22T04:47:37.0800540Z [fleet] t+410s active=67 done=88/400
+2026-12-22T04:47:42.0809219Z [fleet] t+415s active=66 done=90/400
+2026-12-22T04:47:47.0811890Z [fleet] t+420s active=67 done=90/400
+2026-12-22T04:47:52.0821111Z [fleet] t+425s active=66 done=92/400
+2026-12-22T04:47:57.0827622Z [fleet] t+430s active=67 done=92/400
+2026-12-22T04:48:02.0827237Z [fleet] t+435s active=66 done=93/400
+2026-12-22T04:48:07.0826478Z [fleet] t+440s active=67 done=94/400
+2026-12-22T04:48:12.0828303Z [fleet] t+445s active=67 done=96/400
+2026-12-22T04:48:17.0833448Z [fleet] t+450s active=66 done=98/400
+2026-12-22T04:48:22.0840992Z [fleet] t+455s active=66 done=99/400
+2026-12-22T04:48:27.0835695Z [fleet] t+460s active=66 done=99/400
+2026-12-22T04:48:32.0840902Z [fleet] t+465s active=67 done=101/400
+2026-12-22T04:48:37.0834374Z [fleet] t+470s active=66 done=103/400
+2026-12-22T04:48:42.0848913Z [fleet] t+475s active=63 done=109/400
+2026-12-22T04:48:47.0856682Z [fleet] t+480s active=64 done=111/400
+2026-12-22T04:48:52.0867934Z [fleet] t+485s active=65 done=113/400
+2026-12-22T04:48:57.0882880Z [fleet] t+490s active=64 done=115/400
+2026-12-22T04:49:02.0884750Z [fleet] t+495s active=63 done=119/400
+2026-12-22T04:49:07.0889415Z [fleet] t+500s active=61 done=121/400
+2026-12-22T04:49:12.0900927Z [fleet] t+505s active=61 done=122/400
+2026-12-22T04:49:17.0895822Z [fleet] t+510s active=62 done=122/400
+2026-12-22T04:49:22.0907146Z [fleet] t+515s active=64 done=124/400
+2026-12-22T04:49:27.0902549Z [fleet] t+520s active=64 done=125/400
+2026-12-22T04:49:32.0910990Z [fleet] t+525s active=64 done=128/400
+2026-12-22T04:49:37.0923813Z [fleet] t+530s active=62 done=130/400
+2026-12-22T04:49:42.0927715Z [fleet] t+535s active=61 done=132/400
+2026-12-22T04:49:47.0936380Z [fleet] t+540s active=60 done=133/400
+2026-12-22T04:49:52.0952070Z [fleet] t+545s active=61 done=133/400
+2026-12-22T04:49:57.0959894Z [fleet] t+550s active=63 done=136/400
+2026-12-22T04:50:02.0969717Z [fleet] t+555s active=62 done=138/400
+2026-12-22T04:50:07.0965653Z [fleet] t+560s active=62 done=140/400
+2026-12-22T04:50:12.0975370Z [fleet] t+565s active=62 done=142/400
+2026-12-22T04:50:17.0976781Z [fleet] t+570s active=61 done=145/400
+2026-12-22T04:50:22.0973290Z [fleet] t+575s active=60 done=147/400
+2026-12-22T04:50:27.0980157Z [fleet] t+580s active=60 done=148/400
+2026-12-22T04:50:32.0991769Z [fleet] t+585s active=61 done=150/400
+2026-12-22T04:50:37.1001456Z [fleet] t+590s active=60 done=154/400
+2026-12-22T04:50:42.0995639Z [fleet] t+595s active=60 done=155/400
+2026-12-22T04:50:47.1000509Z [fleet] t+600s active=61 done=156/400
+2026-12-22T04:50:52.1010335Z [fleet] t+605s active=61 done=157/400
+2026-12-22T04:50:57.1008150Z [fleet] t+610s active=60 done=158/400
+2026-12-22T04:51:02.1004803Z [fleet] t+615s active=61 done=160/400
+2026-12-22T04:51:07.1009601Z [fleet] t+620s active=62 done=162/400
+2026-12-22T04:51:12.1008220Z [fleet] t+625s active=64 done=164/400
+2026-12-22T04:51:17.1009448Z [fleet] t+630s active=64 done=165/400
+2026-12-22T04:51:22.1010365Z [fleet] t+635s active=64 done=166/400
+2026-12-22T04:51:27.1002367Z [fleet] t+640s active=63 done=168/400
+2026-12-22T04:51:32.1035121Z [fleet] t+645s active=63 done=170/400
+2026-12-22T04:51:37.1053415Z [fleet] t+650s active=65 done=171/400
+2026-12-22T04:51:42.1059915Z [fleet] t+655s active=64 done=175/400
+2026-12-22T04:51:47.1070370Z [fleet] t+660s active=63 done=178/400
+2026-12-22T04:51:52.1066171Z [fleet] t+665s active=61 done=180/400
+2026-12-22T04:51:57.1067865Z [fleet] t+670s active=59 done=183/400
+2026-12-22T04:52:02.1074490Z [fleet] t+675s active=58 done=185/400
+2026-12-22T04:52:07.1090389Z [fleet] t+680s active=61 done=187/400
+2026-12-22T04:52:12.1099565Z [fleet] t+685s active=63 done=188/400
+2026-12-22T04:52:17.1093911Z [fleet] t+690s active=60 done=191/400
+2026-12-22T04:52:22.1093061Z [fleet] t+695s active=61 done=191/400
+2026-12-22T04:52:27.1094621Z [fleet] t+700s active=59 done=194/400
+2026-12-22T04:52:32.1099283Z [fleet] t+705s active=62 done=194/400
+2026-12-22T04:52:37.1104515Z [fleet] t+710s active=62 done=195/400
+2026-12-22T04:52:42.1106757Z [fleet] t+715s active=61 done=197/400
+2026-12-22T04:52:47.1123954Z [fleet] t+720s active=62 done=197/400
+2026-12-22T04:52:52.1123909Z [fleet] t+725s active=63 done=198/400
+2026-12-22T04:52:57.1126465Z [fleet] t+730s active=62 done=200/400
+2026-12-22T04:53:02.1132297Z [fleet] t+735s active=60 done=202/400
+2026-12-22T04:53:07.1136299Z [fleet] t+740s active=59 done=203/400
+2026-12-22T04:53:12.1133921Z [fleet] t+745s active=58 done=204/400
+2026-12-22T04:53:17.1138626Z [fleet] t+750s active=61 done=204/400
+2026-12-22T04:53:22.1135083Z [fleet] t+755s active=62 done=206/400
+2026-12-22T04:53:27.1140204Z [fleet] t+760s active=61 done=207/400
+2026-12-22T04:53:32.1149539Z [fleet] t+765s active=61 done=208/400
+2026-12-22T04:53:37.1156272Z [fleet] t+770s active=62 done=209/400
+2026-12-22T04:53:42.1156329Z [fleet] t+775s active=60 done=211/400
+2026-12-22T04:53:47.1161865Z [fleet] t+780s active=61 done=211/400
+2026-12-22T04:53:52.1164862Z [fleet] t+785s active=61 done=211/400
+2026-12-22T04:53:57.1170485Z [fleet] t+790s active=62 done=211/400
+2026-12-22T04:54:02.1169194Z [fleet] t+795s active=63 done=212/400
+2026-12-22T04:54:07.1167934Z [fleet] t+800s active=63 done=213/400
+2026-12-22T04:54:12.1169840Z [fleet] t+805s active=64 done=214/400
+2026-12-22T04:54:17.1171989Z [fleet] t+810s active=65 done=214/400
+2026-12-22T04:54:22.1169720Z [fleet] t+815s active=65 done=215/400
+2026-12-22T04:54:27.1167588Z [fleet] t+820s active=62 done=219/400
+2026-12-22T04:54:32.1173151Z [fleet] t+825s active=59 done=222/400
+2026-12-22T04:54:37.1174794Z [fleet] t+830s active=57 done=226/400
+2026-12-22T04:54:42.1187373Z [fleet] t+835s active=56 done=228/400
+2026-12-22T04:54:47.1192654Z [fleet] t+840s active=57 done=229/400
+2026-12-22T04:54:52.1199515Z [fleet] t+845s active=58 done=231/400
+2026-12-22T04:54:57.1203497Z [fleet] t+850s active=57 done=232/400
+2026-12-22T04:55:02.1203262Z [fleet] t+855s active=56 done=233/400
+2026-12-22T04:55:07.1202861Z [fleet] t+860s active=60 done=235/400
+2026-12-22T04:55:12.1208599Z [fleet] t+865s active=58 done=240/400
+2026-12-22T04:55:17.1219188Z [fleet] t+870s active=59 done=240/400
+2026-12-22T04:55:22.1226795Z [fleet] t+875s active=57 done=242/400
+2026-12-22T04:55:27.1244955Z [fleet] t+880s active=57 done=243/400
+2026-12-22T04:55:32.1251633Z [fleet] t+885s active=60 done=243/400
+2026-12-22T04:55:37.1251313Z [fleet] t+890s active=59 done=244/400
+2026-12-22T04:55:42.1248849Z [fleet] t+895s active=58 done=246/400
+2026-12-22T04:55:47.1261878Z [fleet] t+900s active=59 done=246/400
+2026-12-22T04:55:52.1274362Z [fleet] t+905s active=60 done=246/400
+2026-12-22T04:55:57.1284063Z [fleet] t+910s active=60 done=246/400
+2026-12-22T04:56:02.1289771Z [fleet] t+915s active=59 done=247/400
+2026-12-22T04:56:07.1291055Z [fleet] t+920s active=59 done=248/400
+2026-12-22T04:56:12.1291453Z [fleet] t+925s active=60 done=249/400
+2026-12-22T04:56:17.1295394Z [fleet] t+930s active=59 done=251/400
+2026-12-22T04:56:22.1296942Z [fleet] t+935s active=57 done=256/400
+2026-12-22T04:56:27.1303708Z [fleet] t+940s active=54 done=260/400
+2026-12-22T04:56:32.1304731Z [fleet] t+945s active=53 done=261/400
+2026-12-22T04:56:37.1304525Z [fleet] t+950s active=54 done=261/400
+2026-12-22T04:56:42.1306804Z [fleet] t+955s active=55 done=261/400
+2026-12-22T04:56:47.1304673Z [fleet] t+960s active=57 done=261/400
+2026-12-22T04:56:52.1308259Z [fleet] t+965s active=57 done=262/400
+2026-12-22T04:56:57.1306924Z [fleet] t+970s active=55 done=264/400
+2026-12-22T04:57:02.1312023Z [fleet] t+975s active=57 done=264/400
+2026-12-22T04:57:07.1317286Z [fleet] t+980s active=57 done=265/400
+2026-12-22T04:57:12.1321142Z [fleet] t+985s active=58 done=266/400
+2026-12-22T04:57:17.1316024Z [fleet] t+990s active=57 done=268/400
+2026-12-22T04:57:22.1313213Z [fleet] t+995s active=57 done=270/400
+2026-12-22T04:57:27.1322974Z [fleet] t+1000s active=56 done=271/400
+2026-12-22T04:57:32.1331674Z [fleet] t+1005s active=53 done=274/400
+2026-12-22T04:57:37.1323427Z [fleet] t+1010s active=56 done=274/400
+2026-12-22T04:57:42.1327926Z [fleet] t+1015s active=54 done=276/400
+2026-12-22T04:57:47.1325913Z [fleet] t+1020s active=54 done=277/400
+2026-12-22T04:57:52.1339494Z [fleet] t+1025s active=55 done=277/400
+2026-12-22T04:57:57.1343208Z [fleet] t+1030s active=55 done=278/400
+2026-12-22T04:58:02.1347506Z [fleet] t+1035s active=55 done=280/400
+2026-12-22T04:58:07.1359733Z [fleet] t+1040s active=54 done=282/400
+2026-12-22T04:58:12.1362465Z [fleet] t+1045s active=56 done=282/400
+2026-12-22T04:58:17.1361958Z [fleet] t+1050s active=54 done=284/400
+2026-12-22T04:58:22.1364477Z [fleet] t+1055s active=53 done=285/400
+2026-12-22T04:58:27.1366641Z [fleet] t+1060s active=53 done=286/400
+2026-12-22T04:58:32.1372558Z [fleet] t+1065s active=51 done=288/400
+2026-12-22T04:58:37.1375805Z [fleet] t+1070s active=52 done=288/400
+2026-12-22T04:58:42.1373775Z [fleet] t+1075s active=51 done=289/400
+2026-12-22T04:58:47.1375608Z [fleet] t+1080s active=50 done=290/400
+2026-12-22T04:58:52.1380967Z [fleet] t+1085s active=51 done=290/400
+2026-12-22T04:58:57.1375536Z [fleet] t+1090s active=50 done=291/400
+2026-12-22T04:59:02.1380444Z [fleet] t+1095s active=49 done=293/400
+2026-12-22T04:59:07.1383094Z [fleet] t+1100s active=50 done=293/400
+2026-12-22T04:59:12.1382544Z [fleet] t+1105s active=49 done=294/400
+2026-12-22T04:59:17.1388092Z [fleet] t+1110s active=49 done=294/400
+2026-12-22T04:59:22.1400942Z [fleet] t+1115s active=51 done=294/400
+2026-12-22T04:59:27.1407962Z [fleet] t+1120s active=49 done=296/400
+2026-12-22T04:59:32.1403902Z [fleet] t+1125s active=48 done=297/400
+2026-12-22T04:59:37.1410803Z [fleet] t+1130s active=48 done=297/400
+2026-12-22T04:59:42.1415849Z [fleet] t+1135s active=47 done=299/400
+2026-12-22T04:59:47.1423436Z [fleet] t+1140s active=45 done=301/400
+2026-12-22T04:59:52.1422573Z [fleet] t+1145s active=45 done=301/400
+2026-12-22T04:59:57.1430659Z [fleet] t+1150s active=44 done=303/400
+2026-12-22T05:00:02.1434784Z [fleet] t+1155s active=46 done=303/400
+2026-12-22T05:00:07.1436373Z [fleet] t+1160s active=46 done=305/400
+2026-12-22T05:00:12.1441519Z [fleet] t+1165s active=44 done=307/400
+2026-12-22T05:00:17.1443016Z [fleet] t+1170s active=41 done=310/400
+2026-12-22T05:00:22.1452365Z [fleet] t+1175s active=40 done=313/400
+2026-12-22T05:00:27.1456547Z [fleet] t+1180s active=41 done=314/400
+2026-12-22T05:00:32.1461912Z [fleet] t+1185s active=39 done=316/400
+2026-12-22T05:00:37.1468032Z [fleet] t+1190s active=38 done=318/400
+2026-12-22T05:00:42.1470009Z [fleet] t+1195s active=37 done=319/400
+2026-12-22T05:00:47.1461023Z [fleet] t+1200s active=81 done=319/400
+2026-12-22T05:00:52.1470946Z [fleet] t+1205s active=57 done=343/400
+2026-12-22T05:00:57.1465880Z [fleet] t+1210s active=55 done=345/400
+2026-12-22T05:01:02.1477802Z [fleet] t+1215s active=55 done=345/400
+2026-12-22T05:01:07.1483851Z [fleet] t+1220s active=55 done=345/400
+2026-12-22T05:01:12.1500986Z [fleet] t+1225s active=52 done=348/400
+2026-12-22T05:01:17.1504958Z [fleet] t+1230s active=51 done=349/400
+2026-12-22T05:01:22.1516876Z [fleet] t+1235s active=51 done=349/400
+2026-12-22T05:01:27.1522185Z [fleet] t+1240s active=51 done=349/400
+2026-12-22T05:01:32.1531993Z [fleet] t+1245s active=50 done=350/400
+2026-12-22T05:01:37.1540049Z [fleet] t+1250s active=50 done=350/400
+2026-12-22T05:01:42.1546600Z [fleet] t+1255s active=49 done=351/400
+2026-12-22T05:01:47.1561336Z [fleet] t+1260s active=49 done=351/400
+2026-12-22T05:01:52.1567941Z [fleet] t+1265s active=48 done=352/400
+2026-12-22T05:01:57.1574700Z [fleet] t+1270s active=47 done=353/400
+2026-12-22T05:02:02.1582623Z [fleet] t+1275s active=47 done=353/400
+2026-12-22T05:02:07.1591174Z [fleet] t+1280s active=47 done=353/400
+2026-12-22T05:02:12.1596205Z [fleet] t+1285s active=45 done=355/400
+2026-12-22T05:02:17.1603484Z [fleet] t+1290s active=45 done=355/400
+2026-12-22T05:02:22.1611589Z [fleet] t+1295s active=45 done=355/400
+2026-12-22T05:02:27.1617875Z [fleet] t+1300s active=45 done=355/400
+2026-12-22T05:02:32.1616966Z [fleet] t+1305s active=44 done=356/400
+2026-12-22T05:02:37.1613615Z [fleet] t+1310s active=44 done=356/400
+2026-12-22T05:02:42.1614942Z [fleet] t+1315s active=44 done=356/400
+2026-12-22T05:02:47.1613523Z [fleet] t+1320s active=43 done=357/400
+2026-12-22T05:02:52.1619577Z [fleet] t+1325s active=41 done=359/400
+2026-12-22T05:02:57.1637432Z [fleet] t+1330s active=41 done=359/400
+2026-12-22T05:03:02.1640171Z [fleet] t+1335s active=40 done=360/400
+2026-12-22T05:03:07.1635301Z [fleet] t+1340s active=40 done=360/400
+2026-12-22T05:03:12.1635835Z [fleet] t+1345s active=39 done=361/400
+2026-12-22T05:03:17.1635990Z [fleet] t+1350s active=38 done=362/400
+2026-12-22T05:03:22.1634530Z [fleet] t+1355s active=37 done=363/400
+2026-12-22T05:03:27.1636876Z [fleet] t+1360s active=37 done=363/400
+2026-12-22T05:03:32.1637213Z [fleet] t+1365s active=37 done=363/400
+2026-12-22T05:03:37.1645208Z [fleet] t+1370s active=36 done=364/400
+2026-12-22T05:03:42.1647849Z [fleet] t+1375s active=35 done=365/400
+2026-12-22T05:03:47.1654103Z [fleet] t+1380s active=34 done=366/400
+2026-12-22T05:03:52.1661944Z [fleet] t+1385s active=34 done=366/400
+2026-12-22T05:03:57.1669534Z [fleet] t+1390s active=34 done=366/400
+2026-12-22T05:04:02.1678120Z [fleet] t+1395s active=34 done=366/400
+2026-12-22T05:04:07.1686220Z [fleet] t+1400s active=33 done=367/400
+2026-12-22T05:04:12.1696273Z [fleet] t+1405s active=31 done=369/400
+2026-12-22T05:04:17.1703238Z [fleet] t+1410s active=31 done=369/400
+2026-12-22T05:04:22.1704666Z [fleet] t+1415s active=30 done=370/400
+2026-12-22T05:04:27.1696832Z [fleet] t+1420s active=30 done=370/400
+2026-12-22T05:04:32.1705444Z [fleet] t+1425s active=29 done=371/400
+2026-12-22T05:04:37.1714667Z [fleet] t+1430s active=29 done=371/400
+2026-12-22T05:04:42.1716030Z [fleet] t+1435s active=28 done=372/400
+2026-12-22T05:04:47.1710151Z [fleet] t+1440s active=28 done=372/400
+2026-12-22T05:04:52.1714969Z [fleet] t+1445s active=28 done=372/400
+2026-12-22T05:04:57.1718632Z [fleet] t+1450s active=28 done=372/400
+2026-12-22T05:05:02.1722164Z [fleet] t+1455s active=28 done=372/400
+2026-12-22T05:05:07.1723718Z [fleet] t+1460s active=28 done=372/400
+2026-12-22T05:05:12.1725389Z [fleet] t+1465s active=28 done=372/400
+2026-12-22T05:05:17.1727569Z [fleet] t+1470s active=28 done=372/400
+2026-12-22T05:05:22.1733860Z [fleet] t+1475s active=28 done=372/400
+2026-12-22T05:05:27.1742434Z [fleet] t+1480s active=27 done=373/400
+2026-12-22T05:05:32.1752996Z [fleet] t+1485s active=26 done=374/400
+2026-12-22T05:05:37.1754176Z [fleet] t+1490s active=26 done=374/400
+2026-12-22T05:05:42.1763161Z [fleet] t+1495s active=25 done=375/400
+2026-12-22T05:05:47.1771038Z [fleet] t+1500s active=25 done=375/400
+2026-12-22T05:05:52.1775366Z [fleet] t+1505s active=25 done=375/400
+2026-12-22T05:05:57.1784076Z [fleet] t+1510s active=25 done=375/400
+2026-12-22T05:06:02.1794497Z [fleet] t+1515s active=24 done=376/400
+2026-12-22T05:06:07.1793043Z [fleet] t+1520s active=23 done=377/400
+2026-12-22T05:06:12.1801728Z [fleet] t+1525s active=23 done=377/400
+2026-12-22T05:06:17.1806687Z [fleet] t+1530s active=22 done=378/400
+2026-12-22T05:06:22.1815952Z [fleet] t+1535s active=22 done=378/400
+2026-12-22T05:06:27.1823010Z [fleet] t+1540s active=19 done=381/400
+2026-12-22T05:06:32.1831588Z [fleet] t+1545s active=18 done=382/400
+2026-12-22T05:06:37.1853291Z [fleet] t+1550s active=17 done=383/400
+2026-12-22T05:06:42.1862222Z [fleet] t+1555s active=17 done=383/400
+2026-12-22T05:06:47.1887558Z [fleet] t+1560s active=16 done=384/400
+2026-12-22T05:06:52.1889617Z [fleet] t+1565s active=16 done=384/400
+2026-12-22T05:06:57.1886008Z [fleet] t+1570s active=16 done=384/400
+2026-12-22T05:07:02.1940946Z [fleet] t+1575s active=16 done=384/400
+2026-12-22T05:07:07.1948396Z [fleet] t+1580s active=15 done=385/400
+2026-12-22T05:07:12.1961509Z [fleet] t+1585s active=14 done=386/400
+2026-12-22T05:07:17.1957384Z [fleet] t+1590s active=12 done=388/400
+2026-12-22T05:07:22.1976416Z [fleet] t+1595s active=12 done=388/400
+2026-12-22T05:07:27.2007686Z [fleet] t+1600s active=12 done=388/400
+2026-12-22T05:07:32.2017039Z [fleet] t+1605s active=12 done=388/400
+2026-12-22T05:07:37.2024700Z [fleet] t+1610s active=12 done=388/400
+2026-12-22T05:07:42.2076585Z [fleet] t+1615s active=12 done=388/400
+2026-12-22T05:07:47.2087350Z [fleet] t+1620s active=9 done=391/400
+2026-12-22T05:07:52.2103962Z [fleet] t+1625s active=4 done=396/400
+2026-12-22T05:07:57.2137324Z [fleet] t+1630s active=3 done=397/400
+2026-12-22T05:08:02.2157060Z [fleet] t+1635s active=2 done=398/400
+2026-12-22T05:08:07.2188248Z [fleet] t+1640s active=2 done=398/400
+2026-12-22T05:08:12.2205439Z [fleet] t+1645s active=1 done=399/400
+2026-12-22T05:08:17.2210913Z [fleet] t+1650s active=1 done=399/400
+2026-12-22T05:08:22.2230387Z [fleet] t+1655s active=1 done=399/400
+2026-12-22T05:08:27.2241071Z [fleet] t+1660s active=1 done=399/400
+2026-12-22T05:08:27.2862470Z FLEETTEST {"total":400,"ok":181,"avgBytesPerSession":1692891}
+2026-12-22T05:08:27.3082340Z ##[group]Run node -e "const r=require('./selftest_report.json'); console.log('PREFLIGHT RESULT', JSON.stringify({ok:r.ok,total:r.total,avgBytes:r.avgBytesPerSession})); if(r.ok/r.total < 0.6) process.exit(1);"
+2026-12-22T05:08:27.3083413Z [36;1mnode -e "const r=require('./selftest_report.json'); console.log('PREFLIGHT RESULT', JSON.stringify({ok:r.ok,total:r.total,avgBytes:r.avgBytesPerSession})); if(r.ok/r.total < 0.6) process.exit(1);"[0m
+2026-12-22T05:08:27.3111482Z shell: /usr/bin/bash -e {0}
+2026-12-22T05:08:27.3111772Z ##[endgroup]
+2026-12-22T05:08:27.3369684Z PREFLIGHT RESULT {"ok":181,"total":400,"avgBytes":1692891}
+2026-12-22T05:08:27.3402073Z ##[error]Process completed with exit code 1.
+2026-12-22T05:08:27.3517681Z Post job cleanup.
+2026-12-22T05:08:27.4280528Z [command]/usr/bin/git version
+2026-12-22T05:08:27.4310031Z git version 2.56.1
+2026-12-22T05:08:27.4458500Z Temporarily overriding HOME='/home/runner/work/_temp/50e0dfff-3c50-4d54-940f-07e920cfaf90' before making global git config changes
+2026-12-22T05:08:27.4489907Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T05:08:27.4494881Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/proxypower/proxypower
+2026-12-22T05:08:27.4599743Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T05:08:27.4688472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T05:08:27.5090269Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T05:08:27.5118577Z http.https://github.com/.extraheader
+2026-12-22T05:08:27.5156223Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T05:08:27.5206169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T05:08:27.5592829Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T05:08:27.5629674Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T05:08:27.5882910Z Cleaning up orphan processes
+2026-12-22T05:08:27.6093693Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

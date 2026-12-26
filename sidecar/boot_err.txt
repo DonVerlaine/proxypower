@@ -1,0 +1,9 @@
+[boot] clientVersion: 2.20261221.00.00 | EVENT_ID: nO8pa6GuAdbTxtYPpbGfkA8
+[boot] challenge globalName: trayride
+[boot] step1 stub: UNPLAYABLE | reason: The page needs to be reloaded. | visitor: CgtnZ05SSHk5QVBoOCic36fZBj
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[boot] minted PO token, length: 176
+[boot] variant A (client.poToken): UNPLAYABLE | reason: The page needs to be reloaded. | tracking: 0 | views: 23 | bytes: 10492
+[boot] variant B (serviceIntegrityDimensions): UNPLAYABLE | reason: The page needs to be reloaded. | tracking: 0 | views: 23 | bytes: 10477
+[boot] WINNER: NONE

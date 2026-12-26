@@ -1,0 +1,118 @@
+POST https://www.youtube.com/api/stats/qoe?fmt=397&afmt=251&cpn=9pIcWiUxBSCSYCYl&el=detailpage&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C15321210%2C11737789%2C31835%2C127495%2C77203%2C65%2C13917%2C357 | body: ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At.71%3Bbh.0.000%3Bth.0.000%2Cesfw%3Ausbc.1%3Bhsu.1%2Cagc%3At.250%3Bstnorm.0%3Benv.Infinity%3B
+   <- 204 https://www.youtube.com/api/stats/qoe?fmt=397&afmt=251&cpn=9pIcWiUxBSCSYCYl&el=detailpage&ns=yt&fexp=v1%2C1006
+POST https://www.youtube.com/api/stats/playback?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=0.02&fmt=397&fs=0&rt=6.182&euri&lact=6322&cl=1047562059&mos=0&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB | body: session_token=QVBBeU1haVFhYUFHVERaVDJDQl91czZTNnR5S3xBTnNnTVlTNk9SZm5XeTcwR1ZxeldEVjRSNXY2WHhZUGNuVVRlb25XQzhFV21JYWNaclZGMEN1UFk1RjN6Q0pFVUtMejdZa2JzaXZ1NHpraX
+   <- 204 https://www.youtube.com/api/stats/playback?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=0.02&fmt=397&fs=
+POST https://www.youtube.com/api/stats/playback?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=0.02&fmt=397&fs=0&rt=6.182&euri&lact=6322&cl=1047562059&mos=0&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB | body: session_token=QVBBeU1haVFhYUFHVERaVDJDQl91czZTNnR5S3xBTnNnTVlTNk9SZm5XeTcwR1ZxeldEVjRSNXY2WHhZUGNuVVRlb25XQzhFV21JYWNaclZGMEN1UFk1RjN6Q0pFVUtMejdZa2JzaXZ1NHpraX
+   <- 204 https://www.youtube.com/api/stats/playback?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=0.02&fmt=397&fs=
+POST https://www.youtube.com/api/stats/atr?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=1.235&fmt=397&fs=0&rt=7.463&euri&lact=7603&cl=1047562059&mos=0&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&cve | body: atr=a%3D6%26a2%3D10%26b%3DXsuOv6hwprru9ccU9-Mv6XmwNfE%26c%3D1797910805%26d%3D1%26t%3D21600%26c1a%3D1%26c6a%3D1%26c6b%3D1%26hh%3DI5Ce5EDeVHSJLGV8cotYWsDY_7Tc1pZP
+   <- 204 https://www.youtube.com/api/stats/atr?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=1.235&fmt=397&fs=0&rt
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/search/v17/24px.svg
+GET https://fonts.gstatic.com/s/youtubemarquee/v6/4C_uLib5EqLYrvNwmhJbK1iC8opN7itB.woff2
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/menu/v1/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/yt-logo-updated/v3/24px.svg
+POST https://www.youtube.com/api/stats/watchtime?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=3.927&fmt=397&fs=0&rt=10.163&euri&lact=10302&cl=1047562059&state=playing&volume=100%2C100&cbr=Chrome&cbrv | body: session_token=QVBBeU1haVFhYUFHVERaVDJDQl91czZTNnR5S3xBTnNnTVlTNk9SZm5XeTcwR1ZxeldEVjRSNXY2WHhZUGNuVVRlb25XQzhFV21JYWNaclZGMEN1UFk1RjN6Q0pFVUtMejdZa2JzaXZ1NHpraX
+POST https://www.youtube.com/api/stats/qoe?fmt=397&afmt=251&cpn=9pIcWiUxBSCSYCYl&el=detailpage&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C15321210%2C11737789%2C31835%2C127495%2C77203%2C65%2C13917%2C357 | body: ctmp=agc%3At.1915%3Bstnorm.0%3Benv.-14%3Bfml.-6.27%3Btmin.-31%3Btmax.-14%3Bng.-7.73%2Cagc%3At.9958%3Bstnorm.0%3Benv.-14%3Bfml.-6.27%3Btmin.-31%3Btmax.-14%3Bng.-
+GET https://www.gstatic.com/youtube/img/lottie/subscribe_action/subscribe_action_container_light_v5.json
+GET https://www.gstatic.com/youtube/img/lottie/subscribe_action/subscribe_action_sparkles_light_v4.json
+   <- 204 https://www.youtube.com/api/stats/watchtime?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=3.927&fmt=397&f
+   <- 204 https://www.youtube.com/api/stats/qoe?fmt=397&afmt=251&cpn=9pIcWiUxBSCSYCYl&el=detailpage&ns=yt&fexp=v1%2C1006
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/add_circle/v8/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/add_circle/v8/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/alert_bubble/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/audio/v16/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/audio/v16/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/bag/v7/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/bag/v7/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/bell/v13/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/bell/v13/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/clapperboard/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/clapperboard/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/clock/v10/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/clock/v10/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/copy/v4/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/creator_studio_red_logo/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/download/v13/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/fashion/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/fashion/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/flag/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/flag/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/gaming/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/gaming/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/gear/v10/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/gear/v10/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/help_circle/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/history/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/home/v11/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/home/v11/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/lightbulb/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/lightbulb/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/live/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/mic/v16/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/mic/v16/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/news/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/news/v3/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/offline_no_content/v1/192px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/overflow_horizontal/v7/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/overflow_vertical/v15/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/play_square_stack/v1/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/play_square_stack/v1/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/playlist/v6/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/podcast/v6/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/podcast/v6/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/search/v17/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/subscriptions/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/subscriptions/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/thumb_up/v24/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/thumb_up/v24/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/trash_can/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/trash_can/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/trending/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/trending/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/trophy/v4/24px.svg
+POST https://www.youtube.com/youtubei/v1/log_event?alt=json | body: �      �}	s�Ȗ�_�8f^�;Ჵ/5Q�Bb�@b��BH�&J`���>y�X�Ղ�{���*9�T~g�<��[۟E�St���[{�3�Nn�ߺ�ۻ��5��>խ�{����l�A��3�����#)��'�?��g}oP��}x�5�fadM&+�P	�����8�j
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/trophy/v4/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/unplugged_logo/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/video/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/video/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/video_camera_add/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/x/v11/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/youtube_kids_round/v2/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/youtube_music/v2/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_fill/youtube_round/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/youtube_shorts/v11/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/youtube_shorts/v11/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/arrow_down/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/arrow_up/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/pause/v9/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/play/v8/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/play/v8/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/share/v14/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/share/v14/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/text_bubble/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/text_bubble/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/thumb_down/v25/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/thumb_down/v25/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/volume_max/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/volume_max/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/volume_mute/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/volume_mute/v3/24px.svg
+GET https://www.gstatic.com/youtube/img/icons/web/youtube_outline/waveform/v1/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/bookmark/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/chevron_down/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/person_square/v2/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/calendar/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/audio/v16/12px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/check_circle/v11/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/location_pin/v4/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/chevron_left/v12/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/chevron_right/v10/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/sort/v3/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_outline_experimental/person_circle/v10/24px.svg
+GET https://fonts.gstatic.com/s/i/youtube_fill_experimental/audio_badge/v4/24px.svg
+   <- 200 https://www.youtube.com/youtubei/v1/log_event?alt=json
+POST https://www.youtube.com/api/stats/qoe?fmt=398&afmt=251&cpn=9pIcWiUxBSCSYCYl&el=detailpage&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C15321210%2C11737789%2C31835%2C127495%2C77203%2C65%2C13917%2C357 | body: session_token=QVBBeU1haVFhYUFHVERaVDJDQl91czZTNnR5S3xBTnNnTVlTNk9SZm5XeTcwR1ZxeldEVjRSNXY2WHhZUGNuVVRlb25XQzhFV21JYWNaclZGMEN1UFk1RjN6Q0pFVUtMejdZa2JzaXZ1NHpraX
+   <- 204 https://www.youtube.com/api/stats/qoe?fmt=398&afmt=251&cpn=9pIcWiUxBSCSYCYl&el=detailpage&ns=yt&fexp=v1%2C1006
+POST https://www.youtube.com/api/stats/watchtime?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=13.785&fmt=398&fs=0&rt=20.015&euri&lact=20154&cl=1047562059&state=playing&volume=100&cbr=Chrome&cbrver=12 | body: session_token=QVBBeU1haVFhYUFHVERaVDJDQl91czZTNnR5S3xBTnNnTVlTNk9SZm5XeTcwR1ZxeldEVjRSNXY2WHhZUGNuVVRlb25XQzhFV21JYWNaclZGMEN1UFk1RjN6Q0pFVUtMejdZa2JzaXZ1NHpraX
+   <- 204 https://www.youtube.com/api/stats/watchtime?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=13.785&fmt=398&
+POST https://www.youtube.com/api/stats/watchtime?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=23.786&fmt=398&fs=0&rt=30.015&euri&lact=30155&cl=1047562059&state=playing&volume=100&cbr=Chrome&cbrver=12 | body: session_token=QVBBeU1haVFhYUFHVERaVDJDQl91czZTNnR5S3xBTnNnTVlTNk9SZm5XeTcwR1ZxeldEVjRSNXY2WHhZUGNuVVRlb25XQzhFV21JYWNaclZGMEN1UFk1RjN6Q0pFVUtMejdZa2JzaXZ1NHpraX
+   <- 204 https://www.youtube.com/api/stats/watchtime?ns=yt&el=detailpage&cpn=9pIcWiUxBSCSYCYl&ver=2&cmt=23.786&fmt=398&

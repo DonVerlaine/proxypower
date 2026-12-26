@@ -1,0 +1,6 @@
+no-cookie #1 [res] status=LOGIN_REQUIRED tracking=NO bytes=1299491
+no-cookie #2 [dc] status=LOGIN_REQUIRED tracking=NO bytes=1310257
+SOCS=CAI #1 [res] status=LOGIN_REQUIRED tracking=NO bytes=1289737
+SOCS=CAI #2 [dc] status=LOGIN_REQUIRED tracking=NO bytes=1293827
+SOCS=CAE #1 [res] status=LOGIN_REQUIRED tracking=NO bytes=1285201
+SOCS=CAE #2 [dc] status=LOGIN_REQUIRED tracking=NO bytes=1304345

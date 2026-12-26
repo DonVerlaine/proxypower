@@ -1,0 +1,1 @@
+IPIFY-STYLE OK: {"country":"United States","isp":"Cox Communications Inc.","query":"178.94.227.157"}

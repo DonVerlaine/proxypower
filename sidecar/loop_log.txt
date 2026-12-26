@@ -1,0 +1,13 @@
+PLAYBACK #1 @13.6s cmt~0.212
+--- initial playback done, starting 4 loops ---
+--- loop 1 started ---
+WATCHTIME #1 @20.6s cmt~4.564
+WATCHTIME #2 @27.8s cmt~11.783
+WATCHTIME #3 @38.5s cmt~22.205
+--- loop 2 started ---
+WATCHTIME #4 @79.0s cmt~30.934
+--- loop 3 started ---
+--- loop 4 started ---
+WATCHTIME #5 @119.0s cmt~7.75
+--- final video state: {"t":32.088354,"paused":false} ---
+TOTALS: playbackPosts=1 watchtimePosts=5

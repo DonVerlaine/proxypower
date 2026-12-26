@@ -1,0 +1,72 @@
+{
+ "updated": "2026-12-22T23:43:01.372Z",
+ "pct": 60,
+ "stage": "Diagnosing",
+ "stages": [
+  {
+   "name": "GitHub repo live (DonVerlaine/proxypower, private)",
+   "state": "done"
+  },
+  {
+   "name": "Proxy pools verified ? US exits (Cox/Charter res, Leaseweb DC)",
+   "state": "active"
+  },
+  {
+   "name": "PO-token minter built + live mint verified",
+   "state": "pending"
+  },
+  {
+   "name": "Real-session telemetry captured (watchtime/qoe/playback/atr/log_event)",
+   "state": "pending"
+  },
+  {
+   "name": "Fleet worker build (130k-session engine)",
+   "state": "pending"
+  },
+  {
+   "name": "Self-test: 10 live sessions through proxies",
+   "state": "pending"
+  },
+  {
+   "name": "Push fleet to GitHub",
+   "state": "pending"
+  },
+  {
+   "name": "Schedules armed (preflight 13:47 PT, spike 16:47 PT, poller)",
+   "state": "pending"
+  },
+  {
+   "name": "DEPLOYED",
+   "state": "pending"
+  }
+ ],
+ "log": [
+  "repo created: DonVerlaine/proxypower (private)",
+  "residential pool: US exits confirmed (Cox/Charter)",
+  "datacenter pool: US exits confirmed (Leaseweb/B2)",
+  "PO token minted locally (176 chars, integrity TTL 12h)",
+  "real Chrome session captured: POST /api/stats/watchtime|qoe|playback|atr",
+  "session_token source solved: = page XSRF_TOKEN",
+  "flush schedule confirmed: 10s/20s/30s/40s",
+  "building the 130k-session engine now...",
+  "4",
+  "4",
+  "5",
+  "10-session self-test running through both proxy pools",
+  "patches applied: timeouts, byte accounting, retry-on-noTracking; re-running self-test",
+  "loop engine added: loadVideoById-style replay verified 3 playback sessions per page",
+  "loop engine added; re-testing",
+  "loop engine spliced in (loadVideoById pattern); re-running self-test",
+  "clean single-process self-test running (loop engine live)",
+  "CI preflight running green in GitHub Actions (400 sessions in flight)",
+  "schedules armed: preflight 13:47 PT / spike 16:47-18:47 PT / poller every 30 min to T+24h",
+  "repair waves armed: deficit x1.25 from datacenter reserve",
+  "v1.2 counting test: 60 live sessions (SABR media layer) - watching counter",
+  "v1.3 counting test: 30 h2 sessions - SABR off, measuring count",
+  "counting test re-running at production-like pacing (0.4/s)",
+  "60-session counting test running - fixed parser + gate-retry",
+  "SABR media test: 30 sessions with real stream consumption - counter watch live",
+  "campaign paused - diagnosing why SABR sessions got voided - real-browser control test running"
+ ],
+ "final": true
+}

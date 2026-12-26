@@ -1,0 +1,30 @@
+{
+ "hasPR": true,
+ "status": "OK",
+ "ptKeys": [
+  "videostatsPlaybackUrl",
+  "videostatsDelayplayUrl",
+  "videostatsWatchtimeUrl",
+  "ptrackingUrl",
+  "qoeUrl",
+  "atrUrl",
+  "videostatsScheduledFlushWalltimeSeconds",
+  "videostatsDefaultFlushIntervalSeconds",
+  "youtubeRemarketingUrl",
+  "googleRemarketingUrl"
+ ],
+ "watchtimeBase": null,
+ "playbackBase": null,
+ "qoeBase": null,
+ "atrBase": null,
+ "ytcTokenKeys": [
+  "XSRF_TOKEN",
+  "VALID_SESSION_TEMPDATA_DOMAINS"
+ ],
+ "playerVarsKeys": null,
+ "visitor": "CgtsUE5NdXdjRnQ4WSip46fZBjIKCgJVUxIEGgAgP0gBYq4CCqsCQ3QwQkNBVVNqd0VCcmRwT0NWdTY5NGJoR1cwclRiMVdLZm85WnN4VWNlbG0xX1FhNVhJUUFIUHlDczdWb2diWEh3TDVpM2lETFVuQXpfM0dRdmZ1Z1hXZThzYmNVN2YxQUR6RjlQSC1BVFNXNFhVR1lVQUVBRE1hdTAzNkhEN1lFZGdDWXp4ZXlCZlh3YjR0SVZSa3BtZ0o3NGR2Mk9SWk5nemEwd2VlNGQzR2xsLU9VcVJid29Bck50SjJ5SVprZEdvQ0FuY2FUeWdGTWtVQnp4OHc2aWcwZ3pzamNOWkdIMmg0UW9BYzZVVEdQb2QyNEZuOWpmd00tWXBuV1ZVUFdweFdVTjJKWTRoOFUxaVZ3ekhHUWp2bG01TW1fWFdTelh1T2dSZ1JiZ0E%3D",
+ "clientVersion": "2.20261221.00.00",
+ "eventTrailers": null
+}
+---STATS POSTS---
+https://www.youtube.com/api/stats/watchtime | session_token=QVBBeU1hZ21hYnVtQldDZTNKUjc0X2d1Z1AyTXxBTnNnTVlSWUNTZmRLM011eENkRUNLTm5Fd2tKTTQ1WURYV3BDeElMLUVVMVZTbm5vMDllbTRCd0Z3

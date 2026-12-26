@@ -1,0 +1,9 @@
+[mint] ytcfg ok, EVENT_ID: Nu8pa_HiNIPwhL0P3JenGQ
+[mint] challenge ok, globalName: trayride
+[mint] interpreter bytes: 64289
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[mint] signalOutput length: 1
+[mint] botguardResponse head: $rzA5MFRRAAa96ggRnereGkZRNXd_QVenAEABpXc_l5yjWEjJpH0W5Amk-r5SXKamwnifak-_q0hFtj1
+[mint] GenerateIT: ["d7S5EsXlNSMye+4XyLJmkFWHeill+TX5R+obJ224s4M0jDS3NC/2awJVSQkcm5zMnrfQhpW63GyY4Sq/xRxA+vSTzYY=",43200,100]
+[mint] SUCCESS, token length: 176

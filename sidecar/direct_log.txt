@@ -1,0 +1,3 @@
+counter before: 37
+playback POSTs: 5
+counter after: 37

@@ -1,0 +1,16 @@
+PLAYBACK #1 @12.9s
+--- initial playback done (1 playback expected) — starting 2 loadVideoById loops ---
+WATCHTIME #1 @19.3s
+WATCHTIME #2 @19.3s
+WATCHTIME #3 @19.3s
+--- loadVideoById loop 1 ---
+PLAYBACK #2 @23.7s
+WATCHTIME #4 @26.1s
+WATCHTIME #5 @36.6s
+WATCHTIME #6 @47.4s
+WATCHTIME #7 @47.4s
+WATCHTIME #8 @47.5s
+--- loadVideoById loop 2 ---
+PLAYBACK #3 @60.2s
+WATCHTIME #9 @65.4s
+TOTALS: playbackPosts=3 watchtimePosts=9

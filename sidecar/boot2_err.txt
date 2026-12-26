@@ -1,0 +1,8 @@
+[boot2] page bytes: 1329887 | cookies: 7
+[boot2] clientVersion: 2.20261221.00.00 | pageVisitor: CgtzWGJ0blgydXI4byiV4KfZBj | EVENT_ID: FfApa8HVIaWQ89kPwJX98AQ
+[boot2] challenge globalName: trayride
+[boot2] cookies+visitor: UNPLAYABLE | The page needs to be reloaded. | tracking: 0 | views: 24 | bytes: 10487
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[boot2] minted PO token, length: 728
+[boot2] cookies+visitor+poToken: UNPLAYABLE | The page needs to be reloaded. | tracking: 0 | views: 24 | bytes: 10863

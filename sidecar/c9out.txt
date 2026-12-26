@@ -1,0 +1,1 @@
+LOG_EVENT CAPTURE DONE: 2 events
