@@ -6,6 +6,9 @@ on:
 jobs:
   spike:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sidecar
     timeout-minutes: 240
     strategy:
       matrix:
@@ -26,6 +29,9 @@ jobs:
   verify:
     needs: spike
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sidecar
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
