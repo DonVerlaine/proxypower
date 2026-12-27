@@ -28,3 +28,4 @@ GOOD 157.100.63.247:999 (total 12)
 tested 275/300 good=12
 tested 300/300 good=12
 WROTE config.free.json with 12 verified proxies
+POOL3_DONE 
