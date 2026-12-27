@@ -1,28 +1,11 @@
 {
- "total": 2,
- "ok": 2,
- "avgBytesPerSession": 349209,
- "totalBytes": 698417,
+ "total": 1,
+ "ok": 1,
+ "avgBytesPerSession": 349693,
+ "totalBytes": 349693,
  "gatedPages": 0,
- "playStarts": 8,
+ "playStarts": 4,
  "results": [
-  {
-   "idx": 1,
-   "pool": "free",
-   "port": null,
-   "page": 1,
-   "play": 4,
-   "wt": 11,
-   "qoe": 1,
-   "bytes": 349183,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 16,
-   "statCodes": "400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>E"
-  },
   {
    "idx": 0,
    "pool": "free",
@@ -31,14 +14,14 @@
    "play": 4,
    "wt": 12,
    "qoe": 1,
-   "bytes": 349234,
+   "bytes": 349693,
    "ok": true,
    "cohort": "solo",
    "pgStatus": 200,
    "po": true,
    "statN": 17,
    "statCodes": "400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>E"
+   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid"
   }
  ]
 }

@@ -1,0 +1,12 @@
+[main 2a51223] fleet v1.8.3 statErr 600 + counter bounce evidence (52 to 57 held 15min, dip 54, back 57) + 400-on-stats chronic finding; prep supervisor
+ 13 files changed, 300 insertions(+), 120 deletions(-)
+ create mode 100644 gitlog4.txt
+ create mode 100644 sidecar/config.free3.json
+ create mode 100644 sidecar/diag3_err.txt
+ create mode 100644 sidecar/diag3_out.txt
+ create mode 100644 sidecar/pool2_log.txt
+ create mode 100644 sidecar/supervisor.ps1
+ create mode 100644 sidecar/supervisor_log.txt
+To https://github.com/DonVerlaine/proxypower.git
+   d7bd7c2..2a51223  main -> main
+PUSH_DONE 
