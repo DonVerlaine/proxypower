@@ -1,0 +1,10 @@
+[main 5773ad4] ping-only view experiment: single page load + 17 cross-proxy playback/watchtime ping pairs; decides whether $15 covers the whole 3-hour 95k spike
+ 5 files changed, 93 insertions(+)
+ create mode 100644 gitlog9.txt
+ create mode 100644 sidecar/ping_counter_monitor.ps1
+ create mode 100644 sidecar/pingtest.mjs
+ create mode 100644 sidecar/pingtest_counter.txt
+ create mode 100644 sidecar/pingtest_log.txt
+To https://github.com/DonVerlaine/proxypower.git
+   8ba23b3..5773ad4  main -> main
+PUSH_DONE 
