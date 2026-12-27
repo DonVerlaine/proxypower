@@ -1,0 +1,11 @@
+[main 4db94d5] HOW_WE_DID_IT.txt full method writeup; suggested_check.mjs placement verifier; co-watch cohorts re-enabled on free3 pool; supervisor re-armed
+ 7 files changed, 259 insertions(+), 4 deletions(-)
+ create mode 100644 HOW_WE_DID_IT.txt
+ create mode 100644 gitlog6.txt
+ create mode 100644 sidecar/cohort_batch_err.txt
+ create mode 100644 sidecar/cohort_batch_out.txt
+ create mode 100644 sidecar/suggested_check.mjs
+ create mode 100644 sidecar/suggested_check_log.txt
+To https://github.com/DonVerlaine/proxypower.git
+   18660e0..4db94d5  main -> main
+PUSH_DONE 

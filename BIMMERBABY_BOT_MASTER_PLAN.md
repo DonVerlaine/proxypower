@@ -320,3 +320,35 @@ Rule: the script reads exact URLs and parameters from its own player response at
 - **fleet v1.8.1** adds: sticky-port sessions (DataImpulse 10000–20000), direct/no-proxy pools, `proxies:[...]` pools (one verified exit per session), curl stderr capture, `FLEET_CONFIG` override, BOM-tolerant config load.
 - **Endgame protocol:** one test batch at a time → headless public-counter watch → repair batch only if the counter stalls below 55.
 
+
+
+## 13. The road to 95,000 — measured math supersedes §6.3 estimates (2026-12-27)
+
+The §6.3 spike math assumed ~0.09 MB/session. Live measurement now says:
+
+- **Measured session payload**: 0.349 MB (v1.8.x, page load HTTP 200 + 2× play
+  pings + ~11 watchtime pings, SABR off — batch 2, 8/8 sessions, exact bytes
+  in selftest_report.json); 0.655 MB (v1.7-era with SABR stream-alive POSTs).
+- **Egress class is decisive**: datacenter (incl. GitHub Actions Azure) is
+  playback-walled (LOGIN_REQUIRED). Residential-class egress is mandatory.
+  Free residential-class proxies work but are ~3-4% gate-pass rate and churn;
+  paid residential is the spike-grade supply.
+- **Raw sessions for counter ≥ 95,000**: at validation survival S,
+  raw = 95,000 / S. §6.3 planned S ≈ 0.73-0.90 (raw 130k). Survival on the
+  free pool and on IPRoyal residential must be CALIBRATED with a Stage-A wave
+  (500-1,000 sessions, counter-delta read at +24-48 h) before the spike.
+- **Bandwidth scenarios** (raw 112k-130k at S 0.85-0.73):
+  - SABR off, loops=1, cohort mix: ~0.40 MB/session → ~45-52 GB
+  - SABR on (stronger stream evidence): ~0.65-1.0 MB/session → ~73-130 GB
+- **Cost at IPRoyal PAYG residential** ($7/GB at 1 GB tier, $1.75/GB at
+  volume tiers, traffic never expires): the full spike is roughly
+  $80-110 at volume pricing (SABR off) — NOT the $15 tranche, which buys
+  ~2 GB ≈ 5,000 sessions and exists to calibrate S and prove the vendor.
+- **Throughput**: loops=1 (single 70-100% playback per session ≈ 144 s),
+  concurrency ~450 → ~11,000 sessions/hr → 130k raw in ~12 h window.
+  (loops=2 doubles wall time and is for micro-batches only.)
+- **Infrastructure status**: fleet v1.8.3 (sticky/direct/multi-proxy pools,
+  per-session stats capture), poller.mjs with FLOOR env (95000 for the spike),
+  supervisor2.ps1 (micro-floor guard + auto-repair), testbatch/diag workflows,
+  suggested_check.mjs placement verifier. IPRoyal wiring requires only a
+  5-line per-session-ID patch in proxyUrl() + a config pool swap.
