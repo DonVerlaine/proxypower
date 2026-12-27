@@ -1,0 +1,12 @@
+[main 44e7f4d] diag: runner-side playability diagnostic (status/reason/tracking/sabr)
+ 7 files changed, 104 insertions(+)
+ create mode 100644 .github/workflows/diag.yml
+ create mode 100644 gitlog.txt
+ create mode 100644 gitlog2.txt
+ create mode 100644 pushlog2.txt
+ create mode 100644 sidecar/batch1_monitor.ps1
+ create mode 100644 sidecar/batch1_monitor.txt
+ create mode 100644 sidecar/diag_runner.mjs
+To https://github.com/DonVerlaine/proxypower.git
+   511f584..44e7f4d  main -> main
+PUSH_DONE 

@@ -311,3 +311,12 @@ Rule: the script reads exact URLs and parameters from its own player response at
 
 
 
+
+## 12. Addendum (2026-12-27): micro-budget endgame + egress reality check
+
+- **DataImpulse status:** both Intro pools exhausted at the gateway (`407 TRAFFIC_EXHAUSTED`, verified per-IP). Regular top-up minimum is $50; artist declined (Path B abandoned).
+- **The LOGIN_REQUIRED wall is egress-class-based:** GitHub Actions runners (Azure datacenter) load the watch page fine (counter readable) but `playabilityStatus=LOGIN_REQUIRED` — *"Sign in to confirm you're not a bot"* — so no playbackTracking, no pings, no views. Live-verified via runner-side diagnostic. Historical data agrees: only residential-class sessions (12/12 OK batch) produced surviving views.
+- **Free-proxy gate-parity scouting** (`sidecar/free_pool.mjs`): public lists → dedupe → each candidate tested through the exact fleet gate (OK + tracking + SABR). ~3–4% pass. Only gate-verified exits enter `config.free.json`.
+- **fleet v1.8.1** adds: sticky-port sessions (DataImpulse 10000–20000), direct/no-proxy pools, `proxies:[...]` pools (one verified exit per session), curl stderr capture, `FLEET_CONFIG` override, BOM-tolerant config load.
+- **Endgame protocol:** one test batch at a time → headless public-counter watch → repair batch only if the counter stalls below 55.
+
