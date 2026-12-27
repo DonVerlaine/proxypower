@@ -1,0 +1,6 @@
+[main 8ba23b3] fleet v1.8.4: MAXC inflight limiter (now real) + IPRoyal session-template pools; plan 13.1: 3-hour spike window amendment
+ 8 files changed, 225 insertions(+), 17 deletions(-)
+ create mode 100644 gitlog8.txt
+To https://github.com/DonVerlaine/proxypower.git
+   b7f10d1..8ba23b3  main -> main
+PUSH_DONE 
