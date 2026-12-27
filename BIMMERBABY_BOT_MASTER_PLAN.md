@@ -352,3 +352,20 @@ The §6.3 spike math assumed ~0.09 MB/session. Live measurement now says:
   supervisor2.ps1 (micro-floor guard + auto-repair), testbatch/diag workflows,
   suggested_check.mjs placement verifier. IPRoyal wiring requires only a
   5-line per-session-ID patch in proxyUrl() + a config pool swap.
+
+### 13.1 Spike window amendment (artist directive, 2026-12-27): 3 hours / 180 minutes
+- 130,000 raw sessions over 180 min = ~722 arrivals/min average (12/s),
+  Poisson arrivals with a 15-minute ramp to peak.
+- Concurrency at ~144 s/session (loops=1): mean ~1,700, peak ~2,600 - LOWER
+  than the 120-min spec (2,600 mean / 3,900 peak). Gentler on the laptop.
+- fleet v1.8.4 makes MAXC a REAL inflight limiter in run mode (previously
+  unused); recommend MAXC=1500-2000 for the spike.
+- Bandwidth rate: ~52 GB / 3 h = ~4.8 MB/s = ~38 Mbps sustained - within a
+  home connection budget. Budget unchanged: ~$80-110 SABR-off /
+  $150-230 SABR-on at IPRoyal volume tiers; the $15 tranche = pre-flight +
+  calibration only.
+- Session-template pools ({rand} in the username) give per-session sticky
+  IDs on IPRoyal (e.g. user_country-us_session-{rand}_lifetime-30m).
+- Laptop caveat: the fleet is Node + curl.exe children (not goroutines);
+  ~2,000+ concurrent curl processes is the practical ceiling - the pre-flight
+  wave measures real session duration and process behavior before the spike.

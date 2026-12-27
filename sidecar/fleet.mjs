@@ -1,4 +1,4 @@
-// fleet.mjs v1.8 (sticky/direct pools, curl error capture, FLEET_CONFIG override) - full stack: curl-h2, att/get challenge, SABR stream-alive, cohorts
+// fleet.mjs v1.8.4 (sticky/direct/multi-proxy/session-template pools, MAXC inflight cap, curl error capture, FLEET_CONFIG override) - full stack: curl-h2, att/get challenge, SABR stream-alive, cohorts
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
 import { buildURL, getHeaders, USER_AGENT, parseLooseJSON } from 'bgutils-js/utils';
@@ -35,7 +35,7 @@ const OLD_PO = Buffer.from('CAMSGxUeuLbJDJUC0pQOug8Engy8DM0BwAHjBbrcBA==', 'asci
 
 const pools = Object.entries(cfg.pools);
 function pickPool() { const ov = process.env.POOL; if (ov && cfg.pools[ov]) return { name: ov, ...cfg.pools[ov] }; const r = Math.random(); let acc = 0; for (const [name, p] of pools) { acc += p.share; if (r <= acc) return { name, ...p }; } return { name: pools[0][0], ...pools[0][1] }; }
-function proxyUrl(p) { if (!p || !p.gateway) return null; if (p.proxies && p.proxies.length) return p.proxies[Math.floor(Math.random() * p.proxies.length)]; if (cfg.sticky === false || !p.stickyPorts) return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + (p.rotatingPort || 823); const port = p.stickyPorts[0] + Math.floor(Math.random() * (p.stickyPorts[1] - p.stickyPorts[0] + 1)); return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + port; }
+function proxyUrl(p) { if (!p || !p.gateway) return null; if (p.user && p.user.indexOf('{rand}') >= 0) { const su = p.user.split('{rand}').join(Math.random().toString(36).slice(2, 10)); return 'http://' + su + ':' + p.pass + '@' + p.gateway + ':' + (p.rotatingPort || 823); } if (p.proxies && p.proxies.length) return p.proxies[Math.floor(Math.random() * p.proxies.length)]; if (cfg.sticky === false || !p.stickyPorts) return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + (p.rotatingPort || 823); const port = p.stickyPorts[0] + Math.floor(Math.random() * (p.stickyPorts[1] - p.stickyPorts[0] + 1)); return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + port; }
 function cpn() { let s = ''; const c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'; for (let i = 0; i < 16; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
 const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -220,10 +220,11 @@ const results = [];
 let active = 0, done = 0;
 async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 300) }; } let tries = 1; while ((!r.ok) && tries < 3) { tries++; try { r = await runSession(i + tries * 100000); } catch (e2) { r = { idx: i, err: String(e2).slice(0, 300) }; } if (r && r.ok) { r.retries = tries; break; } } results.push(r); done++; active--; }
 const interval = (WINDOW_MIN * 60 * 1000) / N;
+let inflight = 0; const MAXINFLIGHT = parseInt(process.env.MAXC || '450', 10);
 const starters = [];
 for (let i = 0; i < N; i++) {
   const d = TEST ? (i % MAXC) * 2500 + Math.floor(i / MAXC) * 9000 : Math.min(i * interval * rnd(0.4, 1.6), WINDOW_MIN * 60 * 1000 - 500);
-  starters.push(new Promise(res => setTimeout(res, d)).then(() => launch(i)));
+  starters.push(new Promise(res => setTimeout(res, d)).then(async () => { while (inflight >= MAXINFLIGHT) await new Promise(r2 => setTimeout(r2, 250)); inflight++; try { await launch(i); } finally { inflight--; } }));
 }
 const t0 = Date.now();
 const iv = setInterval(() => { console.error("[fleet] t+" + ((Date.now() - t0) / 1000).toFixed(0) + "s active=" + active + " done=" + done + "/" + N); }, 5000);

@@ -1,0 +1,6 @@
+[main b7f10d1] plan section 13: road to 95k - measured math (0.349-0.655MB/session measured, raw=95k/S, 45-52GB SABR-off scenario, IPRoyal tranche math, throughput loops=1
+ 5 files changed, 135 insertions(+)
+ create mode 100644 gitlog7.txt
+To https://github.com/DonVerlaine/proxypower.git
+   4db94d5..b7f10d1  main -> main
+PUSH_DONE 
