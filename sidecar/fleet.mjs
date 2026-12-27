@@ -129,7 +129,7 @@ async function runSession(idx) {
     fs.writeFileSync(bfile, "session_token=" + encodeURIComponent(sessionToken) + (body ? "&" + body : ""));
     const r = await curlFetch("POST", url, { id: "st" + idx + "_" + out.wt, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", WATCH_URL]], bodyFile: bfile });
     bytes += r.billed; try { fs.unlinkSync(bfile); } catch (e) {}
-    if (r.status === 204) out.ok204 = (out.ok204 || 0) + 1; return r.status;
+    out.statN = (out.statN || 0) + 1; out.statCodes = (out.statCodes || "") + r.status + ","; if (r.status !== 204 && !out.statErr) out.statErr = String(r.body || "").slice(0, 600); if (r.status === 204) out.ok204 = (out.ok204 || 0) + 1; return r.status;
   }
   const cw = cfg.cohorts; let roll = Math.random(), cohort = "solo", acc = 0;
   for (const [k, w] of Object.entries(cw)) { acc += w; if (roll <= acc) { cohort = k; break; } }

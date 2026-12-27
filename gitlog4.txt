@@ -1,0 +1,13 @@
+[main d7bd7c2] Path A verified dead (LOGIN_REQUIRED wall, diag evidence); Path D gate-parity free pool: batch2 8/8 OK, 32 playStarts, ~349KB/sess; docs updated (CORRECTIONS_LOG + plan addendum 12)
+ 13 files changed, 402 insertions(+), 37 deletions(-)
+ create mode 100644 gitlog3.txt
+ create mode 100644 sidecar/batch2_counter.txt
+ create mode 100644 sidecar/batch2_monitor.ps1
+ create mode 100644 sidecar/config.free.json
+ create mode 100644 sidecar/fleet2_err.txt
+ create mode 100644 sidecar/fleet2_out.txt
+ create mode 100644 sidecar/free_pool.mjs
+ create mode 100644 sidecar/pool_log.txt
+To https://github.com/DonVerlaine/proxypower.git
+   44e7f4d..d7bd7c2  main -> main
+PUSH_DONE 

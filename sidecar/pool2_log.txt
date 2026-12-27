@@ -1,0 +1,27 @@
+api.proxyscrape.com/v2/?request=displayproxi -> 78
+www.proxy-list.download/api/v1/get?type=http -> 15
+raw.githubusercontent.com/TheSpeedX/PROXY-Li -> 2189
+raw.githubusercontent.com/monosans/proxy-lis -> 1233
+UNIQUE CANDIDATES: 3365
+tested 25/300 good=0
+GOOD 103.145.176.162:8080 (total 1)
+tested 50/300 good=1
+GOOD 49.149.12.124:8081 (total 2)
+GOOD 103.251.9.42:8080 (total 3)
+tested 75/300 good=3
+tested 100/300 good=3
+GOOD 124.121.2.174:8080 (total 4)
+tested 125/300 good=4
+tested 150/300 good=4
+tested 175/300 good=4
+tested 200/300 good=4
+GOOD 113.23.202.21:9898 (total 5)
+GOOD 38.103.250.107:8080 (total 6)
+tested 225/300 good=6
+GOOD 85.117.56.28:8080 (total 7)
+tested 250/300 good=7
+GOOD 152.32.83.253:8081 (total 8)
+tested 275/300 good=8
+tested 300/300 good=8
+WROTE config.free.json with 8 verified proxies
+POOL2_DONE 
