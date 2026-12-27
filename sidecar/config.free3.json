@@ -31,10 +31,10 @@
   "defaultFlush": 40
  },
  "cohorts": {
-  "solo": 1,
-  "anchor": 0,
-  "catalog": 0,
-  "search": 0
+  "solo": 0.65,
+  "anchor": 0.2,
+  "catalog": 0.05,
+  "search": 0.1
  },
  "anchors": [],
  "catalog": {
