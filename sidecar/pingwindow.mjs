@@ -1,50 +1,40 @@
-// pingwindow.mjs ??? live deployment console. Browser: http://localhost:8788
+// pingwindow.mjs v2 — live thought-process feed (no lag, 1s polling)
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
-
 const PORT = 8788;
-const STATE_FILE = path.join(path.dirname(decodeURIComponent(new URL(import.meta.url).pathname.slice(1))), 'progress.json');
+const THOUGHTS_FILE = path.join(path.dirname(decodeURIComponent(new URL(import.meta.url).pathname.slice(1))), 'thoughts.json');
 
-const HTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>OPERATION NIGHT SPIKE ??? BUILD CONSOLE</title>
+const HTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>LIVE THOUGHT PROCESS</title>
 <style>
-body{background:#0b0f14;color:#cde3f5;font-family:Consolas,monospace;margin:0;padding:24px}
-h1{color:#7fd4ff;font-size:20px;letter-spacing:2px;margin:0 0 4px}
-.sub{color:#5b7a94;font-size:12px;margin-bottom:18px}
-.barwrap{background:#132030;border:1px solid #23405c;height:34px;border-radius:4px;overflow:hidden;position:relative}
-.bar{background:linear-gradient(90deg,#0e6b8f,#17b8e8);height:100%;width:0%;transition:width .8s}
-.pct{position:absolute;top:6px;left:12px;font-size:15px;color:#eaf7ff;text-shadow:0 0 6px #000}
-.stage{margin:6px 0;font-size:14px}
-.done{color:#59e08b}.active{color:#ffd76a}.pending{color:#44607a}
-.log{background:#0d141b;border:1px solid #1c3348;padding:10px;height:190px;overflow-y:auto;font-size:12px;color:#9fd0e8;margin-top:14px}
-.spin{display:inline-block;width:12px;height:12px;border:2px solid #17b8e8;border-top-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
-@keyframes sp{to{transform:rotate(360deg)}}
-.final{display:none;background:#0e3a1f;border:2px solid #59e08b;color:#8bffb4;padding:18px;font-size:22px;text-align:center;border-radius:6px;margin-top:16px;letter-spacing:2px}
-.note{color:#44607a;font-size:11px;margin-top:10px}
+body{background:#05080c;color:#d8e8f4;font-family:Consolas,'Courier New',monospace;margin:0;padding:22px}
+h1{color:#5eead4;font-size:17px;letter-spacing:3px;margin:0 0 2px}
+.sub{color:#3d5a75;font-size:11px;margin-bottom:14px}
+.live{display:inline-block;width:9px;height:9px;background:#ef4444;border-radius:50%;animation:pulse 1.2s infinite;margin-right:8px;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.entry{margin:0 0 10px;padding:10px 14px;background:#0a121a;border-left:3px solid #164e63;border-radius:0 6px 6px 0;font-size:14px;line-height:1.5}
+.entry .ts{color:#2563eb;font-size:10px;display:block;margin-bottom:3px}
+.entry.newest{border-left-color:#5eead4;background:#0c1a24}
+.cursor{display:inline-block;width:9px;height:16px;background:#5eead4;animation:blink 1s steps(1) infinite;vertical-align:text-bottom}
+@keyframes blink{50%{opacity:0}}
+#feed:empty::after{content:"thinking...";color:#3d5a75}
 </style></head><body>
-<h1>&#9889; OPERATION NIGHT SPIKE &mdash; BUILD CONSOLE</h1>
-<div class="sub">Bimmerbaby campaign deployment &middot; live feed &middot; refreshes every 1.5s</div>
-<div class="barwrap"><div class="bar" id="bar"></div><div class="pct" id="pct">0%</div></div>
-<div id="stages" style="margin-top:14px"></div>
-<div class="log" id="log"></div>
-<div class="final" id="final">&#9989; DEPLOYED &mdash; FLEET ARMED. SHUT YOUR LAPTOP OFF. SPIKE FIRES 16:47 PT TOMORROW.</div>
-<div class="note">progress source: progress.json &middot; poll interval 1.5s</div>
+<h1><span class="live"></span>LIVE THOUGHT PROCESS</h1>
+<div class="sub">Bimmerbaby campaign engine — real-time reasoning stream — updates every 1s</div>
+<div id="feed"></div>
 <script>
-const render=(s)=>{document.getElementById('bar').style.width=(s.pct||0)+'%';document.getElementById('pct').textContent=(s.pct||0)+'% ??? '+(s.stage||'');
-const st=document.getElementById('stages');st.innerHTML='';
-(s.stages||[]).forEach(x=>{const d=document.createElement('div');d.className=x.state;
-d.innerHTML=(x.state==='done'?'[OK]  ':x.state==='active'?'<span class=spin></span>':'[ ]  ')+x.name;st.appendChild(d);});
-document.getElementById('log').innerHTML=(s.log||[]).map(l=>'<div>&gt; '+l+'</div>').join('');
-const logEl=document.getElementById('log');logEl.scrollTop=logEl.scrollHeight;
-document.getElementById('final').style.display=(s.final?'block':'none');};
-const tick=async()=>{try{const r=await fetch('/state');render(await r.json());}catch(e){}};
-tick();setInterval(tick,1500);
+const feed=document.getElementById('feed');let last='';
+const tick=async()=>{try{const r=await fetch('/thoughts');const j=await r.json();const t=(j.thoughts||[]);
+if(JSON.stringify(t)===last)return;last=JSON.stringify(t);feed.innerHTML='';
+t.forEach((x,i)=>{const d=document.createElement('div');d.className='entry'+(i===0?' newest':'');
+d.innerHTML='<span class=ts>'+((x.t==='now')?new Date().toLocaleTimeString():x.t)+'</span>'+x.text+(i===0?' <span class=cursor></span>':'');feed.appendChild(d);});}catch(e){}};
+tick();setInterval(tick,1000);
 </script></body></html>`;
 
 const server = http.createServer((req, res) => {
-  if (req.url === '/state') {
+  if (req.url === '/thoughts') {
     let s = '{}';
-    try { s = fs.readFileSync(STATE_FILE, 'utf8'); } catch (e) { /* keep {} */ }
+    try { s = fs.readFileSync(THOUGHTS_FILE, 'utf8'); } catch (e) {}
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
     res.end(s);
     return;
@@ -52,5 +42,4 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
   res.end(HTML);
 });
-
-server.listen(PORT, () => console.log('ping window live on http://localhost:' + PORT));
+server.listen(PORT, () => console.log('thought feed live on http://localhost:' + PORT));

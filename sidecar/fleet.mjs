@@ -1,4 +1,30 @@
-// 'HTTP=%{http_code} DOWNLOADED=%{size_download}'] || '10') : parseInt(args[args.indexOf('--run') + 1] || '11500');
+// fleet.mjs v1.7 - full stack: curl-h2, att/get challenge, SABR stream-alive, cohorts
+import fs from 'fs';
+import { JSDOM } from 'jsdom';
+import { buildURL, getHeaders, USER_AGENT, parseLooseJSON } from 'bgutils-js/utils';
+import { BotGuardClient } from 'bgutils-js/botguard';
+import { WebPoMinter } from 'bgutils-js/webpo';
+import { execFile } from 'child_process';
+import { promisify } from 'util';
+import os from 'os';
+import path from 'path';
+const xfile = promisify(execFile);
+const CURL = process.platform === 'win32' ? 'C:\\Windows\\System32\\curl.exe' : 'curl';
+const TMP = os.tmpdir();
+const VIDEO_ID = 'eBkBodAO9a8';
+const VIDEO_LEN = 177;
+const REQUEST_KEY = 'O43z0dpjhgX20SCx4KAo';
+const WATCH_URL = 'https://www.youtube.com/watch?v=' + VIDEO_ID;
+const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+const dom = new JSDOM('<!DOCTYPE html><html lang="en"><head><title></title></head><body></body></html>', { url: 'https://www.youtube.com/', referrer: 'https://www.youtube.com/', resources: { userAgent: USER_AGENT } });
+Object.assign(globalThis, { window: dom.window, document: dom.window.document, location: dom.window.location, origin: dom.window.origin });
+if (!Reflect.has(globalThis, 'navigator')) Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator });
+
+const cfg = JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url)));
+const args = process.argv.slice(2);
+const TEST = args.includes('--test');
+const N = TEST ? parseInt(args[args.indexOf('--test') + 1] || '10') : parseInt(args[args.indexOf('--run') + 1] || '7000');
 const WINDOW_MIN = TEST ? 3 : parseInt(args[args.indexOf('--window') + 1] || '180');
 const MAXC = TEST ? 5 : parseInt(process.env.MAXC || '450');
 const LOOPS = TEST ? 2 : (cfg.loops || 6);
@@ -16,11 +42,10 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 async function curlFetch(method, url, opts) {
   const id = opts.id + '_' + Math.floor(Math.random() * 1e9);
   const out = path.join(TMP, 'cf_' + id + '.out');
-  const a = ['-s', '--compressed', '--max-time', String(opts.timeout || 45), '-x', opts.proxy, '-o', out, '-w', '\n%{http_code} %{size_download}'];
+  const a = ['-s', '--compressed', '--max-time', String(opts.timeout || 45), '-x', opts.proxy, '-o', out, '-w', '\nHTTP=%{http_code} DOWNLOADED=%{size_download}'];
   if (opts.jar) { a.push('-b', opts.jar); a.push('-c', opts.jar); }
   for (const h of (opts.headers || [])) a.push('-H', h);
   if (method === 'POST') { a.push('-X', 'POST'); if (opts.bodyFile) a.push('--data-binary', '@' + opts.bodyFile); }
-  if (opts.range) a.push('-r', opts.range);
   a.push(url);
   const res = await xfile(CURL, a, { maxBuffer: 12 * 1024 * 1024 });
   const parts = res.stdout.trim().split('\n');
@@ -31,7 +56,6 @@ async function curlFetch(method, url, opts) {
   try { fs.unlinkSync(out); } catch (e2) {}
   return { status, billed, body };
 }
-
 function extractJson(html, marker) {
   const i = html.indexOf(marker);
   if (i < 0) return null;
@@ -87,7 +111,7 @@ async function runSession(idx) {
   const jar = path.join(TMP, "jar_" + idx + "_" + Math.floor(Math.random() * 1e6) + ".txt");
   let bytes = 0; const out = { idx, pool: pool.name, page: 0, play: 0, wt: 0, qoe: 0, bytes: 0, ok: false, cohort: "solo" };
   async function loadPage(url) {
-    const r = await curlFetch("GET", url, { id: "pg" + idx + "_" + out.page, proxy: px, jar, headers: [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", "none"], ["sec-fetch-user", "?1"], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"'], ["sec-ch-ua-mobile", "?0"], ["sec-ch-ua-platform", '"Windows"']] });
+    const r = await curlFetch("GET", url, { id: "pg" + idx + "_" + out.page, proxy: px, jar, headers: [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", "none"], ["sec-fetch-user", "?1"], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not-A.Brand\";v=\"99\""], ["sec-ch-ua-mobile", "?0"], ["sec-ch-ua-platform", "\"Windows\""]] });
     bytes += r.billed; out.page++;
     return r;
   }
@@ -119,42 +143,41 @@ async function runSession(idx) {
       try { await stats(b, "cpn=" + cpn() + "&ver=2&cmt=" + rnd(8, 14).toFixed(3) + "&fmt=398&fs=0&rt=" + rnd(14, 20).toFixed(3) + "&lact=" + Math.floor(rnd(15000, 21000)) + "&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB", stA, ""); out.wt++; } catch (e) {}
     }
   }
-  let gateTries = 0, parsed = null;
+  let gateTries = 0, parsed = null, sabrUrl = null, sabrBody = null;
   while (gateTries < 3) {
     const r = await loadPage(WATCH_URL);
     parsed = parsePage(r.body);
-    const prOk = parsed.pr && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK" && parsed.pr.playbackTracking;
-    if (prOk) break;
+    const prOk = parsed.pr && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK" && parsed.pr.playbackTracking && parsed.pr.streamingData && parsed.pr.streamingData.serverAbrStreamingUrl;
+    if (prOk) { sabrUrl = parsed.pr.streamingData.serverAbrStreamingUrl; break; }
     gateTries++; out.gated = (out.gated || 0) + 1;
   }
   const { ytcfg, pr } = parsed;
   if (!pr) { out.err = 1; return out; }
   const st = (ytcfg && ytcfg.XSRF_TOKEN) || "";
   const visitor = (ytcfg.INNERTUBE_CONTEXT && ytcfg.INNERTUBE_CONTEXT.client && ytcfg.INNERTUBE_CONTEXT.client.visitorData) || (pr.responseContext && pr.responseContext.visitorData) || "";
-  console.error("[dbg] visitorLen=" + visitor.length + " prStatus=" + ((pr.playabilityStatus && pr.playabilityStatus.status) || "NONE") + " useSABR=" + USE_SABR + " ytcfgKeys=" + Object.keys(ytcfg).length + " INNERTUBE=" + (ytcfg.INNERTUBE_CONTEXT ? "Y" : "N") + " xsrfLen=" + ((ytcfg.XSRF_TOKEN || "").length) + " poTokenStrSet=" + !!out.poTokenStr);
   const pt = pr.playbackTracking || {};
   const pickB = (o) => o ? (o.baseUrl || o.url) : null;
   const wtB = pickB(pt.videostatsWatchtimeUrl), pbB = pickB(pt.videostatsPlaybackUrl), qoeB = pickB(pt.qoeUrl);
   if (!wtB || !pbB) { out.noTracking = true; return out; }
-  if (USE_SABR && visitor) {
-  console.error("[dbg2] block entered | sabrUrl=" + (pr.streamingData && pr.streamingData.serverAbrStreamingUrl ? "Y" : "N") + " | streamingData=" + (pr.streamingData ? "Y" : "N") + " | poTokenStrSet=" + !!out.poTokenStr);
-    try { const m = await Promise.race([getMinter(), new Promise((_, rej) => setTimeout(() => rej(new Error("mint timeout")), 45000))]); out.poTokenStr = await m.mintAsWebsafeString(visitor); out.po = !!out.poTokenStr; } catch (e) { out.po = false; out.mintErr = String(e).slice(0, 60); }
-    const sabrUrl = pr.streamingData && pr.streamingData.serverAbrStreamingUrl;
-    if (sabrUrl && out.poTokenStr) {
-      const tmpl = SABR_TEMPLATE;
-      const poPos = tmpl.indexOf(OLD_PO);
-      const fresh = Buffer.from(out.poTokenStr, "ascii");
-      let body = tmpl;
-      if (poPos > 0) {
-        const lenPos = poPos - 1;
-        const nv = fresh.length < 128 ? Buffer.from([fresh.length]) : Buffer.from([128 | (fresh.length & 127), fresh.length >> 7]);
-        body = Buffer.concat([tmpl.slice(0, lenPos), nv, fresh, tmpl.slice(lenPos + 1 + OLD_PO.length)]);
-      }
-      const bfile = path.join(TMP, "sabr_" + idx + ".bin");
-      fs.writeFileSync(bfile, body);
-      try { const r = await curlFetch("POST", sabrUrl, { id: "sb" + idx, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", WATCH_URL]], bodyFile: bfile, timeout: 60 }); bytes += r.billed; out.sabrStatus = r.status; } catch (e) { out.sabrStatus = "ERR"; }
-      try { fs.unlinkSync(bfile); } catch (e2) {}
+  let poTokenStr = null;
+  if (visitor) {
+    try { const m = await Promise.race([getMinter(), new Promise((_, rej) => setTimeout(() => rej(new Error("mint timeout")), 45000))]); poTokenStr = await m.mintAsWebsafeString(visitor); out.po = !!poTokenStr; } catch (e) { out.po = false; out.mintErr = String(e).slice(0, 60); }
+  }
+  if (USE_SABR && sabrUrl && poTokenStr) {
+    const tmpl = SABR_TEMPLATE;
+    const poPos = tmpl.indexOf(OLD_PO);
+    const fresh = Buffer.from(poTokenStr, "ascii");
+    let body = tmpl;
+    if (poPos > 0) {
+      const lenPos = poPos - 1;
+      const nv = fresh.length < 128 ? Buffer.from([fresh.length]) : Buffer.from([128 | (fresh.length & 127), fresh.length >> 7]);
+      body = Buffer.concat([tmpl.slice(0, lenPos), nv, fresh, tmpl.slice(lenPos + 1 + OLD_PO.length)]);
     }
+    const bfile = path.join(TMP, "sabr_" + idx + ".bin");
+    fs.writeFileSync(bfile, body);
+    try { const r = await curlFetch("POST", sabrUrl, { id: "sb" + idx, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", WATCH_URL]], bodyFile: bfile, timeout: 60 }); bytes += r.billed; out.sabrStatus = r.status; } catch (e) { out.sabrStatus = "ERR"; }
+    try { fs.unlinkSync(bfile); } catch (e2) {}
+    sabrBody = body;
   }
   const nonce = cpn();
   const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&mos=0";
@@ -170,6 +193,12 @@ async function runSession(idx) {
       const wait = (ft * 1000) - (Date.now() - t0); if (wait > 0) await new Promise(r2 => setTimeout(r2, wait));
       const cmt = (Date.now() - t0) / 1000; if (cmt > target) break;
       try { await stats(wtB, tail(n, Math.min(cmt, target), (Date.now() - t0) / 1000 + 6.2, (Date.now() - t0) * 1000 + 6200), st, ""); out.wt++; } catch (e) {}
+      if (USE_SABR && sabrUrl && sabrBody) {
+        const rbfile = path.join(TMP, "sabrr_" + idx + "_" + ft + ".bin");
+        fs.writeFileSync(rbfile, sabrBody);
+        try { const rr = await curlFetch("POST", sabrUrl, { id: "sbr" + idx + "_" + ft, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", WATCH_URL]], bodyFile: rbfile, range: "0-65535", timeout: 30 }); bytes += rr.billed; } catch (e2) {}
+        try { fs.unlinkSync(rbfile); } catch (e3) {}
+      }
     }
     if (L < LOOPS - 1) await new Promise(r2 => setTimeout(r2, TEST ? 300 : rnd(1500, 4000)));
   }
@@ -201,6 +230,7 @@ await Promise.all(starters);
 const okN = results.filter(r => r.ok).length;
 const withB = results.filter(r => r.bytes);
 const avgB = Math.round(withB.reduce((a, r) => a + r.bytes, 0) / Math.max(1, withB.length));
-fs.writeFileSync("selftest_report.json", JSON.stringify({ total: N, ok: okN, avgBytesPerSession: avgB, totalBytes: withB.reduce((a, r) => a + r.bytes, 0), gatedPages: results.reduce((a, r) => a + (r.gated || 0), 0), playStarts: results.reduce((a, r) => a + (r.play || 0), 0), results: TEST ? results : results.slice(0, 12) }, null, 1));
-console.log("FLEETTEST " + JSON.stringify({ total: N, ok: okN, avgBilledPerSession: avgB, playStarts: results.reduce((a, r) => a + (r.play || 0), 0) }));
+const playStarts = results.reduce((a, r) => a + (r.play || 0), 0);
+fs.writeFileSync("selftest_report.json", JSON.stringify({ total: N, ok: okN, avgBytesPerSession: avgB, totalBytes: withB.reduce((a, r) => a + r.bytes, 0), gatedPages: results.reduce((a, r) => a + (r.gated || 0), 0), playStarts: playStarts, results: TEST ? results : results.slice(0, 12) }, null, 1));
+console.log("FLEETTEST " + JSON.stringify({ total: N, ok: okN, playStarts: playStarts }));
 process.exit(0);

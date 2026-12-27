@@ -1,0 +1,2 @@
+SETUP: the login window is open on your screen. Log in with the channel account. The session saves automatically when Studio loads.
+SETUP COMPLETE: studio_state.json saved. All future verifications are instant.

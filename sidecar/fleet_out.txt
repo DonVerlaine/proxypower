@@ -1,1 +1,1 @@
-FLEETTEST {"total":10,"ok":10,"avgBilledPerSession":0,"playStarts":39}
+FLEETTEST {"total":2,"ok":2,"playStarts":8}

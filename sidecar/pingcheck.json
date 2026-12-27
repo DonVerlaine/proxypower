@@ -1,0 +1,40 @@
+{
+ "updated": "2026-12-26T23:32:29.076Z",
+ "pct": 85,
+ "stage": "v1.7 LIVE TEST - 10 sessions through cooled IPs - counter watch live",
+ "stages": [
+  {
+   "name": "Engine v1.6 rebuilt clean (curl-h2, att/get minter, SABR splice)",
+   "state": "done"
+  },
+  {
+   "name": "Campaign disabled until counting proven",
+   "state": "done"
+  },
+  {
+   "name": "Cooldown 3.5 days - counter released 36 to 41",
+   "state": "done"
+  },
+  {
+   "name": "v1.7 test: 10 sessions through cooled IPs",
+   "state": "active"
+  },
+  {
+   "name": "Counter verdict (watcher logging every 3 min)",
+   "state": "pending"
+  },
+  {
+   "name": "If counting: campaign re-enabled, 95k fires",
+   "state": "pending"
+  }
+ ],
+ "log": [
+  "counter held 36-37 for days during the voided barrage",
+  "cooldown 3.5 days: counter released to 41 - the hold lifted",
+  "engine rebuilt clean: v1.6 full stack verified 6/6 then v1.7",
+  "v1.7: SABR stream kept ALIVE during watches (re-POSTs at every flush)",
+  "10-session test firing through cooled IPs now",
+  "watcher logging counter every 3 min - verdict in ~30-60 min"
+ ],
+ "final": false
+}
