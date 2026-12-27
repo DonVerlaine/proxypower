@@ -1,0 +1,30 @@
+[main 6404754] Path A CI batches: fleet v1.8 sticky+direct pools + curl error capture + FLEET_CONFIG, config.ci.json, testbatch.yml, campaign.yml fixes, poller FLOOR env, batchloop 55, smoke 1/1 OK
+ 28 files changed, 781 insertions(+), 205 deletions(-)
+ create mode 100644 .github/workflows/testbatch.yml
+ create mode 100644 sidecar/batchloop.cmd
+ create mode 100644 sidecar/config.ci.json
+ create mode 100644 sidecar/launch_watch.cmd
+ rename sidecar/{ => localhost_archive}/pingcheck.json (100%)
+ rename sidecar/{ => localhost_archive}/pingwindow.mjs (100%)
+ rename sidecar/{ => localhost_archive}/progress.json (100%)
+ rename sidecar/{ => localhost_archive}/thoughts.json (100%)
+ create mode 100644 sidecar/patch18_sticky.mjs
+ create mode 100644 sidecar/patch18b_fixport.mjs
+ create mode 100644 sidecar/patch18c.mjs
+ create mode 100644 sidecar/patch18d.mjs
+ create mode 100644 sidecar/pushcampaign.mjs
+ create mode 100644 sidecar/shard1_log.txt
+ create mode 100644 sidecar/shard1b_log.txt
+ create mode 100644 sidecar/shard2b_log.txt
+ create mode 100644 sidecar/shard3_log.txt
+ create mode 100644 sidecar/smoke_err.txt
+ create mode 100644 sidecar/smoke_out.txt
+ create mode 100644 sidecar/verify_log.txt
+To https://github.com/DonVerlaine/proxypower.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/DonVerlaine/proxypower.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
