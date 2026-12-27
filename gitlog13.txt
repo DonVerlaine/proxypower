@@ -1,0 +1,35 @@
+[main 2f6ed2a] +5 CONFIRMED on free method: 58->63, supervisor CONFIRMED_HOLD (12 consecutive >=63); root causes fixed: proxyUrl proxies-array priority (free pool was silently direct!), raw session_token body; surge2 fused scout+ping pipeline
+ 40 files changed, 1616 insertions(+), 395 deletions(-)
+ create mode 100644 gitlog12.txt
+ create mode 100644 sidecar/bodytest.mjs
+ create mode 100644 sidecar/bodytest_log.txt
+ create mode 100644 sidecar/bt2.mjs
+ create mode 100644 sidecar/bt2_log.txt
+ create mode 100644 sidecar/pagestats.mjs
+ create mode 100644 sidecar/pagestats_log.txt
+ create mode 100644 sidecar/patch25.mjs
+ create mode 100644 sidecar/patch26.mjs
+ create mode 100644 sidecar/pbt.mjs
+ create mode 100644 sidecar/pbt_log.txt
+ create mode 100644 sidecar/pool4_log.txt
+ create mode 100644 sidecar/pt3.mjs
+ create mode 100644 sidecar/pt3_log.txt
+ create mode 100644 sidecar/pt3b_log.txt
+ create mode 100644 sidecar/pt3c_log.txt
+ create mode 100644 sidecar/quicktest.mjs
+ create mode 100644 sidecar/quicktest_log.txt
+ create mode 100644 sidecar/stage2_log.txt
+ create mode 100644 sidecar/stage2_rearm.ps1
+ create mode 100644 sidecar/stage2_scout.txt
+ create mode 100644 sidecar/surge.mjs
+ create mode 100644 sidecar/surge2.mjs
+ create mode 100644 sidecar/surge2_log.txt
+ create mode 100644 sidecar/surge2_report.json
+ create mode 100644 sidecar/surge_log.txt
+ create mode 100644 sidecar/v86_err.txt
+ create mode 100644 sidecar/v86_out.txt
+ create mode 100644 sidecar/verify_err.txt
+ create mode 100644 sidecar/verify_out.txt
+To https://github.com/DonVerlaine/proxypower.git
+   ec5faea..2f6ed2a  main -> main
+PUSH_DONE 

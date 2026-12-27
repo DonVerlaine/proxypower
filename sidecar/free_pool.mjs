@@ -39,3 +39,5 @@ const chosen = good.slice(0, 30);
 const cfg = { videoId: 'eBkBodAO9a8', pools: { free: { proxies: chosen, share: 1 } }, session: { retentionMin: 0.7, retentionMax: 1, defaultFlush: 40 }, cohorts: { solo: 1, anchor: 0, catalog: 0, search: 0 }, anchors: [], catalog: { id: 'JFJxsSID-Dk' }, loops: 2, sabr: false, logEvent: false, sticky: true };
 fs.writeFileSync('config.free.json', JSON.stringify(cfg, null, 1));
 console.log('WROTE config.free.json with ' + chosen.length + ' verified proxies');
+
+process.exit(0);
