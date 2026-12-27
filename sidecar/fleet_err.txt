@@ -1,19 +1,30 @@
-[fleet] t+5s active=2 done=0/2
+[fleet] t+5s active=3 done=0/12
+[fleet] t+11s active=6 done=0/12
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
-[fleet] t+11s active=2 done=0/2
 [fleet] minter ready via att/get
-[fleet] t+16s active=2 done=0/2
-[fleet] t+21s active=2 done=0/2
-[fleet] t+26s active=2 done=0/2
-[fleet] t+31s active=2 done=0/2
-[fleet] t+36s active=2 done=0/2
-[fleet] t+41s active=2 done=0/2
-[fleet] t+46s active=2 done=0/2
-[fleet] t+51s active=2 done=0/2
-[fleet] t+57s active=2 done=0/2
-[fleet] t+62s active=2 done=0/2
-[fleet] t+67s active=2 done=0/2
-[fleet] t+72s active=2 done=0/2
-[fleet] t+77s active=1 done=1/2
-[fleet] t+82s active=1 done=1/2
+[fleet] t+16s active=8 done=0/12
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] minter ready via att/get
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] t+24s active=12 done=0/12
+[fleet] minter ready via att/get
+[fleet] t+29s active=12 done=0/12
+[fleet] t+35s active=12 done=0/12
+[fleet] t+40s active=12 done=0/12
+[fleet] t+45s active=12 done=0/12
+[fleet] t+50s active=12 done=0/12
+[fleet] t+55s active=12 done=0/12
+[fleet] t+60s active=12 done=0/12
+[fleet] t+65s active=12 done=0/12
+[fleet] t+70s active=12 done=0/12
+[fleet] t+75s active=12 done=0/12
+[fleet] t+80s active=12 done=0/12
+[fleet] t+85s active=12 done=0/12
+[fleet] t+90s active=10 done=2/12
+[fleet] t+95s active=9 done=3/12
+[fleet] t+100s active=5 done=7/12
+[fleet] t+105s active=2 done=10/12
+[fleet] t+110s active=1 done=11/12
