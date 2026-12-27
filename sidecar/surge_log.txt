@@ -1,0 +1,7 @@
+candidates=400
+PASS 42.62.177.65:8080 -> firing session
+SESSION 42.62.177.65:8080 ok=false (page 0) okSessions=0
+PASS 103.153.134.27:80 -> firing session
+SESSION 103.153.134.27:80 ok=false (page 0) okSessions=0
+PASS 103.189.97.38:1080 -> firing session
+SESSION 103.189.97.38:1080 ok=false (page 0) okSessions=0

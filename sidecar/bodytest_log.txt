@@ -1,0 +1,11 @@
+=== BASE pbB ===
+https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=w4oxa-2rNOyhlu8PkNOa2Ac&fexp=&ns=yt&plid=AAZjpLOjJpisVMRM&el=detailpage&len=177&of=wbAUJoLFDaeeOSJrHXH1sg&vm=CAIQABgEOjJBRWE2cmxfVXd4M1lEQnVuVlRGVk5yQzVFQ1I3MU5paHdKTms3NG8xYndYRENZazZHZ2JaQUoyUzZPZ0pweEdDUm5VS1I3Y08zOUVDb29TTFBCR0V3RzJKdl9pYW5Kb3hsRHJwZnAxTjdRX1NPVTFrelBIVkdPZnQyWUs1RkJDeThCRjhnaVkyOGxiUENnuAEB
+=== BASE wtB ===
+https://s.youtube.com/api/stats/watchtime?cl=1051139811&docid=eBkBodAO9a8&ei=w4oxa-2rNOyhlu8PkNOa2Ac&fexp=&ns=yt&plid=AAZjpLOjJpisVMRM&el=detailpage&len=177&of=wbAUJoLFDaeeOSJrHXH1sg&vm=CAIQABgEOjJBRWE2cmxfVXd4M1lEQnVuVlRGVk5yQzVFQ1I3MU5paHdKTms3NG8xYndYRENZazZHZ2JaQUoyUzZPZ0pweEdDUm5VS1I3Y08zOUVDb29TTFBCR0V3RzJKdl9pYW5Kb3hsRHJwZnAxTjdRX1NPVTFrelBIVkdPZnQyWUs1RkJDeThCRjhnaVkyOGxiUENnuAEB
+token raw head: QVBBeU1hanR1M0szQ203bGNHaFZmV0pJdVkzQXxB... len=172
+B1 raw-token -> 204 resp=
+B2 no-body -> 411 resp=<!DOCTYPE html> <html lang=en> <meta charset=utf-8> <meta name=viewport cont
+B3 encoded-token -> 204 resp=
+B4 token-empty -> 204 resp=
+B5 GET-style POST no token w/ full browser hdrs -> 204 resp=
+BODYTEST_DONE 

@@ -1,0 +1,35 @@
+candidates=400
+PASS 109.172.80.158:443 -> ping-session (cookies=6)
+PASS 38.156.235.87:999 -> ping-session (cookies=7)
+PASS 49.145.119.242:9999 -> ping-session (cookies=7)
+PASS 163.61.245.9:8080 -> ping-session (cookies=7)
+PASS 102.0.44.18:8090 -> ping-session (cookies=7)
+PASS 160.19.110.130:8082 -> ping-session (cookies=7)
+SESSION 109.172.80.158:443 play=400 w1=0 w2=400 ok=false okTotal=0
+PASS 38.60.179.128:8080 -> ping-session (cookies=7)
+PASS 103.139.126.211:8080 -> ping-session (cookies=7)
+SESSION 38.156.235.87:999 play=0 w1=0 w2=0 ok=false okTotal=0
+SESSION 49.145.119.242:9999 play=0 w1=0 w2=0 ok=false okTotal=0
+SESSION 102.0.44.18:8090 play=400 w1=400 w2=400 ok=true okTotal=1
+PASS 87.192.243.177:8080 -> ping-session (cookies=7)
+SESSION 163.61.245.9:8080 play=0 w1=0 w2=400 ok=false okTotal=1
+SESSION 103.139.126.211:8080 play=400 w1=400 w2=400 ok=true okTotal=2
+SESSION 160.19.110.130:8082 play=0 w1=0 w2=0 ok=false okTotal=2
+PASS 182.53.141.43:8081 -> ping-session (cookies=7)
+SESSION 38.60.179.128:8080 play=0 w1=0 w2=0 ok=false okTotal=2
+SESSION 87.192.243.177:8080 play=0 w1=400 w2=0 ok=false okTotal=2
+PASS 101.255.150.29:8181 -> ping-session (cookies=7)
+SESSION 182.53.141.43:8081 play=400 w1=0 w2=400 ok=false okTotal=2
+PASS 160.25.182.6:8080 -> ping-session (cookies=7)
+PASS 165.99.150.24:8080 -> ping-session (cookies=7)
+PASS 103.193.145.155:8080 -> ping-session (cookies=7)
+SESSION 160.25.182.6:8080 play=400 w1=0 w2=0 ok=false okTotal=2
+PASS 103.152.238.52:8080 -> ping-session (cookies=7)
+PASS 103.176.174.100:8080 -> ping-session (cookies=7)
+SESSION 101.255.150.29:8181 play=400 w1=0 w2=0 ok=false okTotal=2
+SESSION 165.99.150.24:8080 play=400 w1=0 w2=0 ok=false okTotal=2
+SESSION 103.193.145.155:8080 play=0 w1=400 w2=0 ok=false okTotal=2
+SESSION 103.152.238.52:8080 play=0 w1=0 w2=0 ok=false okTotal=2
+SESSION 103.176.174.100:8080 play=0 w1=0 w2=0 ok=false okTotal=2
+SURGE2 DONE fired=16 ok=2
+SURGE2_DONE 

@@ -1,0 +1,7 @@
+PAGE 103.193.145.231:8080 -> 200
+PAGE OK via 103.193.145.231:8080 cl=1051139811
+A long-base+tail -> 204 resp=
+B short www + cl -> ERR Error: Command failed: C:\\Windows\System32\curl.exe -s --compressed --max-time 30 -o C:\Users\DONVER~1\AppData\Local\Temp\pt3o_b.txt -w HTTP=%{http_code} -X POST -x http://103.193.145.231:8080 -A Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 -H content-type: application/x-www-form-urlencoded -H origin: https://www.youtube.com -H referer: https://www.youtube.com/watch?v=eBkBodAO9a8 -b C:\Users\DONVER~1\AppData\Local\Temp\pt3_jar.t
+C short s.youtube + cl -> ERR Error: Command failed: C:\\Windows\System32\curl.exe -s --compressed --max-time 30 -o C:\Users\DONVER~1\AppData\Local\Temp\pt3o_c.txt -w HTTP=%{http_code} -X POST -x http://103.193.145.231:8080 -A Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 -H content-type: application/x-www-form-urlencoded -H origin: https://www.youtube.com -H referer: https://www.youtube.com/watch?v=eBkBodAO9a8 -b C:\Users\DONVER~1\AppData\Local\Temp\pt3_jar.t
+D short www no-cl -> 204 resp=
+PT3_DONE 

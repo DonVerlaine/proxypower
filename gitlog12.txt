@@ -1,0 +1,12 @@
+[main ec5faea] floor-63 run: deploys 1-3 all 18/18 OK, 72 playStarts, counter 59 awaiting registration; supervisor watching
+ 13 files changed, 542 insertions(+), 72 deletions(-)
+ create mode 100644 gitlog11.txt
+ create mode 100644 sidecar/deploy1_err.txt
+ create mode 100644 sidecar/deploy1_out.txt
+ create mode 100644 sidecar/deploy2_err.txt
+ create mode 100644 sidecar/deploy2_out.txt
+ create mode 100644 sidecar/deploy3_err.txt
+ create mode 100644 sidecar/deploy3_out.txt
+To https://github.com/DonVerlaine/proxypower.git
+   3540b93..ec5faea  main -> main
+PUSH_DONE 

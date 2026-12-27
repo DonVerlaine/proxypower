@@ -1,0 +1,15 @@
+--- TEST A: DIRECT from home IP (no proxy), minimal headers ---
+A: minimal-headers play=400 | full-headers play=400
+--- TEST B: via fresh free proxy, full headers ---
+B: 103.195.65.199:8080 play=0
+B: 38.253.240.153:8080 play=400
+B: 103.84.228.73:8080 play=0
+B: 1.4.141.10:80 play=0
+B: 9.246.73.92:8080 play=0
+B: 160.19.18.35:8080 play=0
+B: 179.49.115.201:8080 play=0
+B: 120.28.189.133:8100 play=0
+B: 126.209.107.171:8082 play=400
+B: 103.176.96.113:8082 play=0
+QUICKTEST DONE
+QT_DONE 

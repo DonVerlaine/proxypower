@@ -1,0 +1,9 @@
+STAGE2 START 2026-12-27T21:07:40 floor=63 maxCycles=4
+21:30:20 prior-supervisor-clear counter=59
+21:30:22 cycle=1 precheck counter=59
+21:30:22 CYCLE 1: scout + supervisor wave
+21:36:27 scout done, launching supervisor
+22:35:30 supervisor wave finished, counter=63
+22:35:31 cycle=2 precheck counter=63
+22:37:33 DIP during confirm counter=59
+22:37:33 CYCLE 2: scout + supervisor wave

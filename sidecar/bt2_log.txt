@@ -1,0 +1,7 @@
+=== FULL-header page: http=200 playability=OK
+pbB: https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=4Y0xa7DzJ8mIir4P3u_P8Q8&fexp=&ns=yt&plid=AAZjpOMwmXlXmppK&el=detailpage&len=177&of=wbAUJoLFDaeeOSJrHXH1sg&vm=CAIQABgEOjJBRWE2cmw4b0pFM1RsY3h4a2Fhd2F3RHAyWGtBR0FZc1FKdDY3blBIZENFNmNRbGxrZ2JaQUoyUzZPajRZRHczZ0dOWUpsS3pwYzlvQTdsTFlfZ2FWLTByREd0ekE0TVJLUVpQbnZlQ0pDbXU2Vjc4V3p6c3ZGQmlqQmhfVUVLdFdFY3YxVk0xVzUzQkFnuAEB
+POST status: 204
+=== MIN-header page: http=200 playability=OK
+pbB: https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=5Y0xa7XOLsLa-coPu-7usAU&fexp=&ns=yt&plid=AAZjpONvSH6hQC9r&el=detailpage&len=177&of=wbAUJoLFDaeeOSJrHXH1sg&vm=CAIQABgEOjJBRWE2cmw4N3V5V2t0T3ZSanlfbVM1VUJxNHl4NXBlQTA4XzNrRlphZE5pUEhZVWlJQWJaQUoyUzZPaHhIbWRIazJtYWVCVkV6LXVla1pXTGtsN2gwRlZ6dWlMWGgza3Y2SWpvQm4waGg2X05vdXg3YjhtNFNsWXRCNnQtS0UzTVhoLVpXcl81WllyLWh3uAEB
+POST status: 204
+BT2_DONE 

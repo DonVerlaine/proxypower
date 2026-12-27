@@ -1,0 +1,18 @@
+PAGE 103.193.145.231:8080 -> 0 len=0
+PAGE 180.190.84.213:8082 -> 0 len=0
+PAGE 103.176.96.113:8082 -> 0 len=0
+PAGE 88.248.250.76:8080 -> 0 len=0
+PAGE 103.156.16.67:8080 -> 0 len=0
+PAGE 190.121.4.157:999 -> 0 len=0
+PAGE 103.81.195.150:3125 -> 200 len=1322872
+=== videostatsPlaybackUrl.baseUrl ===
+https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=cIcxa-6nKYKO77APyeWh-Q4&fexp=&ns=yt&plid=AAZjpIDnKeA7Sw68&el=detailpage&len=177&of=29JfWt3VWi3ZrjViFB0SRg&vm=CAIQABgEOjJBRWE2cmwtdmdqMEt5R2dDSnc5YV9hb3drTGU3UWFmb3dhOUJybUMybkpJekNqM0l2Z2JaQUoyUzZPaWFFakZyVjlRZEUyeUJ2ZkkxU1VhdnRJeFZyektnOWZKUDVWeTY2TTNZSE1td1RMZlpZaUM1WFNTX0NDZjc3TGgzM3F0TlQ2dDJIaWpaTk9Xa09nuAEB
+=== videostatsWatchtimeUrl.baseUrl ===
+https://s.youtube.com/api/stats/watchtime?cl=1051139811&docid=eBkBodAO9a8&ei=cIcxa-6nKYKO77APyeWh-Q4&fexp=&ns=yt&plid=AAZjpIDnKeA7Sw68&el=detailpage&len=177&of=29JfWt3VWi3ZrjViFB0SRg&vm=CAIQABgEOjJBRWE2cmwtdmdqMEt5R2dDSnc5YV9hb3drTGU3UWFmb3dhOUJybUMybkpJekNqM0l2Z2JaQUoyUzZPaWFFakZyVjlRZEUyeUJ2ZkkxU1VhdnRJeFZyektnOWZKUDVWeTY2TTNZSE1td1RMZlpZaUM1WFNTX0NDZjc3TGgzM3F0TlQ2dDJIaWpaTk9Xa09nuAEB
+=== qoeUrl.baseUrl ===
+https://s.youtube.com/api/stats/qoe?cl=1051139811&docid=eBkBodAO9a8&ei=cIcxa-6nKYKO77APyeWh-Q4&el=detailpage&event=streamingstats&fexp=&ns=yt&plid=AAZjpIDnKeA7Sw68
+token=Y(len 172)
+base-has-cpn=false
+VARIANT-A append-cpn -> 400 body=<!DOCTYPE html> <html lang=en> <meta charset=utf-8> <meta name=viewport content="initial-scale=1
+VARIANT-B replace-cpn -> 0 body=
+CHAIN_DONE 

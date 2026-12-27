@@ -1,0 +1,8 @@
+PAGE 178.250.88.50:8080 -> 200
+PAGE OK via 178.250.88.50:8080 cl=1051139811
+A long-base+tail -> 204 resp=
+B short www + cl -> ERR &volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&cl=1051139811
+
+C short s.youtube + cl -> 204 resp=
+D short www no-cl -> 204 resp=
+PT3_DONE 

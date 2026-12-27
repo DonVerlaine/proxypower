@@ -1,0 +1,134 @@
+{
+ "fired": 16,
+ "ok": 2,
+ "report": [
+  {
+   "proxy": "109.172.80.158:443",
+   "tag": "9x3zlLWee36pY-il",
+   "play": 400,
+   "w1": 0,
+   "w2": 400,
+   "ok": false
+  },
+  {
+   "proxy": "38.156.235.87:999",
+   "tag": "C5JK1TdgFwrATokM",
+   "play": 0,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "49.145.119.242:9999",
+   "tag": "5g75V-XJ983fgNgc",
+   "play": 0,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "102.0.44.18:8090",
+   "tag": "hTmxMPxX6hInQaPV",
+   "play": 400,
+   "w1": 400,
+   "w2": 400,
+   "ok": true
+  },
+  {
+   "proxy": "163.61.245.9:8080",
+   "tag": "Ut0OBFm8xlqK2Zzz",
+   "play": 0,
+   "w1": 0,
+   "w2": 400,
+   "ok": false
+  },
+  {
+   "proxy": "103.139.126.211:8080",
+   "tag": "PQKYqHLvL3gmsFdX",
+   "play": 400,
+   "w1": 400,
+   "w2": 400,
+   "ok": true
+  },
+  {
+   "proxy": "160.19.110.130:8082",
+   "tag": "O2XufnoACKLrtQrq",
+   "play": 0,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "38.60.179.128:8080",
+   "tag": "3oyvS-dHN-o2bZag",
+   "play": 0,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "87.192.243.177:8080",
+   "tag": "-3lLtANoMaO-PmXX",
+   "play": 0,
+   "w1": 400,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "182.53.141.43:8081",
+   "tag": "Dylz_dG6vDSESHFD",
+   "play": 400,
+   "w1": 0,
+   "w2": 400,
+   "ok": false
+  },
+  {
+   "proxy": "160.25.182.6:8080",
+   "tag": "zjyXURMOGN_yvrJB",
+   "play": 400,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "101.255.150.29:8181",
+   "tag": "-pcnrMJdHsFx1y2I",
+   "play": 400,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "165.99.150.24:8080",
+   "tag": "LRS6zR2N-oFjPD9D",
+   "play": 400,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "103.193.145.155:8080",
+   "tag": "9Lv5-15MfrjhOUow",
+   "play": 0,
+   "w1": 400,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "103.152.238.52:8080",
+   "tag": "piD02paLb3Lh3Mq6",
+   "play": 0,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  },
+  {
+   "proxy": "103.176.174.100:8080",
+   "tag": "tsbUTuFgUYc2EkuT",
+   "play": 0,
+   "w1": 0,
+   "w2": 0,
+   "ok": false
+  }
+ ]
+}
