@@ -1,4 +1,4 @@
-// fleet.mjs v1.7 - full stack: curl-h2, att/get challenge, SABR stream-alive, cohorts
+// fleet.mjs v1.8 (sticky/direct pools, curl error capture, FLEET_CONFIG override) - full stack: curl-h2, att/get challenge, SABR stream-alive, cohorts
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
 import { buildURL, getHeaders, USER_AGENT, parseLooseJSON } from 'bgutils-js/utils';
@@ -21,7 +21,7 @@ const dom = new JSDOM('<!DOCTYPE html><html lang="en"><head><title></title></hea
 Object.assign(globalThis, { window: dom.window, document: dom.window.document, location: dom.window.location, origin: dom.window.origin });
 if (!Reflect.has(globalThis, 'navigator')) Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator });
 
-const cfg = JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url)));
+const cfg = JSON.parse(fs.readFileSync(process.env.FLEET_CONFIG || new URL('./config.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
 const args = process.argv.slice(2);
 const TEST = args.includes('--test');
 const N = TEST ? parseInt(args[args.indexOf('--test') + 1] || '10') : parseInt(args[args.indexOf('--run') + 1] || '7000');
@@ -35,19 +35,20 @@ const OLD_PO = Buffer.from('CAMSGxUeuLbJDJUC0pQOug8Engy8DM0BwAHjBbrcBA==', 'asci
 
 const pools = Object.entries(cfg.pools);
 function pickPool() { const ov = process.env.POOL; if (ov && cfg.pools[ov]) return { name: ov, ...cfg.pools[ov] }; const r = Math.random(); let acc = 0; for (const [name, p] of pools) { acc += p.share; if (r <= acc) return { name, ...p }; } return { name: pools[0][0], ...pools[0][1] }; }
-function proxyUrl(p) { return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + (p.rotatingPort || 823); }
+function proxyUrl(p) { if (!p || !p.gateway) return null; if (cfg.sticky === false || !p.stickyPorts) return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + (p.rotatingPort || 823); const port = p.stickyPorts[0] + Math.floor(Math.random() * (p.stickyPorts[1] - p.stickyPorts[0] + 1)); return 'http://' + p.user + ':' + p.pass + '@' + p.gateway + ':' + port; }
 function cpn() { let s = ''; const c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'; for (let i = 0; i < 16; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 async function curlFetch(method, url, opts) {
   const id = opts.id + '_' + Math.floor(Math.random() * 1e9);
   const out = path.join(TMP, 'cf_' + id + '.out');
-  const a = ['-s', '--compressed', '--max-time', String(opts.timeout || 45), '-x', opts.proxy, '-o', out, '-w', '\nHTTP=%{http_code} DOWNLOADED=%{size_download}'];
+  const a = ['-s', '--compressed', '--max-time', String(opts.timeout || 45), '-o', out, '-w', '\nHTTP=%{http_code} DOWNLOADED=%{size_download}'];
+if (opts.proxy) a.push('-x', opts.proxy);
   if (opts.jar) { a.push('-b', opts.jar); a.push('-c', opts.jar); }
   for (const h of (opts.headers || [])) a.push('-H', h);
   if (method === 'POST') { a.push('-X', 'POST'); if (opts.bodyFile) a.push('--data-binary', '@' + opts.bodyFile); }
   a.push(url);
-  const res = await xfile(CURL, a, { maxBuffer: 12 * 1024 * 1024 });
+  let res; try { res = await xfile(CURL, a, { maxBuffer: 12 * 1024 * 1024 }); } catch (e) { return { status: 0, billed: 0, body: '', curlErr: String((e && (e.stderr || e.message)) || e).replace(/\s+/g, ' ').slice(-400) }; }
   const parts = res.stdout.trim().split('\n');
   const meta = parts[parts.length - 1].split(' ');
   const status = parseInt((meta.find(m => m.startsWith('HTTP=')) || 'HTTP=0').slice(5)) || 0;
@@ -109,10 +110,10 @@ async function runSession(idx) {
   const pool = pickPool();
   const px = proxyUrl(pool);
   const jar = path.join(TMP, "jar_" + idx + "_" + Math.floor(Math.random() * 1e6) + ".txt");
-  let bytes = 0; const out = { idx, pool: pool.name, page: 0, play: 0, wt: 0, qoe: 0, bytes: 0, ok: false, cohort: "solo" };
+  let bytes = 0; const out = { idx, pool: pool.name, port: (px ? (px.match(/:(\d+)$/) || ["", null])[1] : null), page: 0, play: 0, wt: 0, qoe: 0, bytes: 0, ok: false, cohort: "solo" };
   async function loadPage(url) {
     const r = await curlFetch("GET", url, { id: "pg" + idx + "_" + out.page, proxy: px, jar, headers: [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", "none"], ["sec-fetch-user", "?1"], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not-A.Brand\";v=\"99\""], ["sec-ch-ua-mobile", "?0"], ["sec-ch-ua-platform", "\"Windows\""]] });
-    bytes += r.billed; out.page++;
+    bytes += r.billed; out.page++; if (r.curlErr) out.curlErr = r.curlErr; if (!out.pgStatus) out.pgStatus = r.status;
     return r;
   }
   function parsePage(html) {
@@ -217,7 +218,7 @@ async function runSession(idx) {
 
 const results = [];
 let active = 0, done = 0;
-async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 140) }; } let tries = 1; while ((!r.ok) && tries < 3) { tries++; try { r = await runSession(i + tries * 100000); } catch (e2) { r = { idx: i, err: String(e2).slice(0, 140) }; } if (r && r.ok) { r.retries = tries; break; } } results.push(r); done++; active--; }
+async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 300) }; } let tries = 1; while ((!r.ok) && tries < 3) { tries++; try { r = await runSession(i + tries * 100000); } catch (e2) { r = { idx: i, err: String(e2).slice(0, 300) }; } if (r && r.ok) { r.retries = tries; break; } } results.push(r); done++; active--; }
 const interval = (WINDOW_MIN * 60 * 1000) / N;
 const starters = [];
 for (let i = 0; i < N; i++) {

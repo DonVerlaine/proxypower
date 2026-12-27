@@ -1,0 +1,40 @@
+name: testbatch
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'sessions to fire'
+        default: '8'
+      window:
+        description: 'arrival window minutes'
+        default: '6'
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sidecar
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm install --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: counter before
+        run: node read_counter.mjs
+      - name: fire batch (direct egress, no proxy)
+        run: node fleet.mjs --run ${{ inputs.count }} --window ${{ inputs.window }}
+        env:
+          FLEET_CONFIG: config.ci.json
+      - name: counter after
+        run: node read_counter.mjs
+      - name: summarize
+        run: |
+          node -e "const r=require('./selftest_report.json');const has=x=>r.results.filter(y=>y[x]).length;console.log('OK='+r.ok+'/'+r.total+' playStarts='+r.playStarts+' avgBytes='+r.avgBytesPerSession+' po='+has('po')+' sabr200='+r.results.filter(y=>y.sabrStatus===200).length+' curlErr='+has('curlErr')+' gated='+r.gatedPages)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: testbatch-report-${{ github.run_id }}
+          path: sidecar/selftest_report.json

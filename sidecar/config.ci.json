@@ -1,0 +1,30 @@
+{
+  "videoId": "eBkBodAO9a8",
+  "pools": {
+    "direct": { "share": 1 }
+  },
+  "session": {
+    "retentionMin": 0.7,
+    "retentionMax": 1,
+    "defaultFlush": 40
+  },
+  "cohorts": {
+    "solo": 0.65,
+    "anchor": 0.2,
+    "catalog": 0.05,
+    "search": 0.1
+  },
+  "anchors": [
+    { "id": "NtvF_KPUU-Y" },
+    { "id": "mSeXTKI8Dzs" },
+    { "id": "j7yp95pBxmU" },
+    { "id": "17z54q0UI-I" },
+    { "id": "Uozx2U2vC1Y" }
+  ],
+  "catalog": { "id": "JFJxsSID-Dk" },
+  "spike": { "startHour": 16, "startMin": 47, "windowMinutes": 120 },
+  "loops": 2,
+  "sabr": true,
+  "logEvent": false,
+  "sticky": true
+}

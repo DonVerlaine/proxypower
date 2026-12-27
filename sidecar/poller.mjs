@@ -2,7 +2,7 @@
 // usage: node poller.mjs              (single check)
 //        node poller.mjs --watch 90   (check every 10 min for 90 min; repair if below floor)
 import fs from 'fs';
-const FLOOR = 95000;
+const FLOOR = parseInt(process.env.FLOOR || '95000', 10);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const args = process.argv.slice(2);
 const WATCH = args.includes('--watch') ? parseInt(args[args.indexOf('--watch') + 1] || '90') : 0;

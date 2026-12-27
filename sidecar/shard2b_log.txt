@@ -1,0 +1,152 @@
+﻿2026-12-27T01:41:28.8817014Z Current runner version: '2.338.2'
+2026-12-27T01:41:28.8891299Z ##[group]Runner Image Provisioner
+2026-12-27T01:41:28.8892545Z Hosted Compute Agent
+2026-12-27T01:41:28.8893311Z Version: 20261207.648
+2026-12-27T01:41:28.8894094Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T01:41:28.8894910Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T01:41:28.8895927Z Worker ID: {9bc83e77-edc9-4e13-b757-537d7f965908}
+2026-12-27T01:41:28.8896734Z Region: southcentralus
+2026-12-27T01:41:28.8897354Z Cloud: Azure
+2026-12-27T01:41:28.8898189Z ##[endgroup]
+2026-12-27T01:41:28.8900869Z ##[group]Operating System
+2026-12-27T01:41:28.8901900Z Ubuntu
+2026-12-27T01:41:28.8904702Z 26.04.1
+2026-12-27T01:41:28.8905275Z LTS
+2026-12-27T01:41:28.8906027Z ##[endgroup]
+2026-12-27T01:41:28.8906628Z ##[group]Runner Image
+2026-12-27T01:41:28.8907366Z Image: ubuntu-26.04
+2026-12-27T01:41:28.8908023Z Version: 20261214.36.1
+2026-12-27T01:41:28.8909595Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T01:41:28.8911423Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T01:41:28.8912847Z ##[endgroup]
+2026-12-27T01:41:28.8914251Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T01:41:28.8917071Z Contents: read
+2026-12-27T01:41:28.8917797Z Metadata: read
+2026-12-27T01:41:28.8918414Z Packages: read
+2026-12-27T01:41:28.8919152Z ##[endgroup]
+2026-12-27T01:41:28.8921690Z Secret source: Actions
+2026-12-27T01:41:28.8923680Z Cache mode: write
+2026-12-27T01:41:28.8924731Z Prepare workflow directory
+2026-12-27T01:41:29.0242010Z Prepare all required actions
+2026-12-27T01:41:29.0331071Z Getting action download info
+2026-12-27T01:41:29.3993098Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-27T01:41:29.7117692Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-27T01:41:30.1140788Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-27T01:41:30.3537268Z Complete job name: spike (2)
+2026-12-27T01:41:30.4218864Z ##[group]Run actions/checkout@v4
+2026-12-27T01:41:30.4219433Z with:
+2026-12-27T01:41:30.4219759Z   repository: DonVerlaine/proxypower
+2026-12-27T01:41:30.4222872Z   token: ***
+2026-12-27T01:41:30.4223176Z   ssh-strict: true
+2026-12-27T01:41:30.4223481Z   ssh-user: git
+2026-12-27T01:41:30.4223797Z   persist-credentials: true
+2026-12-27T01:41:30.4224144Z   clean: true
+2026-12-27T01:41:30.4224463Z   sparse-checkout-cone-mode: true
+2026-12-27T01:41:30.4224836Z   fetch-depth: 1
+2026-12-27T01:41:30.4225141Z   fetch-tags: false
+2026-12-27T01:41:30.4225451Z   show-progress: true
+2026-12-27T01:41:30.4225775Z   lfs: false
+2026-12-27T01:41:30.4226078Z   submodules: false
+2026-12-27T01:41:30.4226388Z   set-safe-directory: true
+2026-12-27T01:41:30.4226738Z   allow-unsafe-pr-checkout: false
+2026-12-27T01:41:30.4227204Z ##[endgroup]
+2026-12-27T01:41:30.5232055Z Syncing repository: DonVerlaine/proxypower
+2026-12-27T01:41:30.5244079Z ##[group]Getting Git version info
+2026-12-27T01:41:30.5253324Z Working directory is '/home/runner/work/proxypower/proxypower'
+2026-12-27T01:41:30.5283264Z [command]/usr/bin/git version
+2026-12-27T01:41:30.5345245Z git version 2.56.1
+2026-12-27T01:41:30.5388588Z ##[endgroup]
+2026-12-27T01:41:30.5398336Z Temporarily overriding HOME='/home/runner/work/_temp/54d418eb-68fb-4c84-8ef7-7761a990f529' before making global git config changes
+2026-12-27T01:41:30.5399965Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T01:41:30.5401368Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/proxypower/proxypower
+2026-12-27T01:41:30.5483459Z Deleting the contents of '/home/runner/work/proxypower/proxypower'
+2026-12-27T01:41:30.5485001Z ##[group]Initializing the repository
+2026-12-27T01:41:30.5494605Z [command]/usr/bin/git init /home/runner/work/proxypower/proxypower
+2026-12-27T01:41:30.5649816Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T01:41:30.5664268Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T01:41:30.5668777Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T01:41:30.5670280Z hint: call:
+2026-12-27T01:41:30.5670830Z hint:
+2026-12-27T01:41:30.5671554Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T01:41:30.5672559Z hint:
+2026-12-27T01:41:30.5673284Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T01:41:30.5674409Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T01:41:30.5675307Z hint:
+2026-12-27T01:41:30.5675837Z hint: 	git branch -m <name>
+2026-12-27T01:41:30.5676438Z hint:
+2026-12-27T01:41:30.5677207Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T01:41:30.5678733Z Initialized empty Git repository in /home/runner/work/proxypower/proxypower/.git/
+2026-12-27T01:41:30.5703587Z [command]/usr/bin/git remote add origin https://github.com/DonVerlaine/proxypower
+2026-12-27T01:41:30.5815507Z ##[endgroup]
+2026-12-27T01:41:30.5816593Z ##[group]Disabling automatic garbage collection
+2026-12-27T01:41:30.5817650Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T01:41:30.5925645Z ##[endgroup]
+2026-12-27T01:41:30.5928506Z ##[group]Setting up auth
+2026-12-27T01:41:30.5929438Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T01:41:30.5932270Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T01:41:30.6444059Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T01:41:30.6480221Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T01:41:30.6773966Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T01:41:30.6815075Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T01:41:30.7119181Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T01:41:30.7166105Z ##[endgroup]
+2026-12-27T01:41:30.7167674Z ##[group]Fetching the repository
+2026-12-27T01:41:30.7175683Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6dc43134a782eef0e3dd52d9a1e7822b705e5cc6:refs/remotes/origin/main
+2026-12-27T01:41:32.7179709Z From https://github.com/DonVerlaine/proxypower
+2026-12-27T01:41:32.7180992Z  * [new ref]         6dc43134a782eef0e3dd52d9a1e7822b705e5cc6 -> origin/main
+2026-12-27T01:41:32.7195250Z ##[endgroup]
+2026-12-27T01:41:32.7196221Z ##[group]Determining the checkout info
+2026-12-27T01:41:32.7197147Z ##[endgroup]
+2026-12-27T01:41:32.7197809Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T01:41:32.7252938Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T01:41:32.7288159Z ##[group]Checking out the ref
+2026-12-27T01:41:32.7292719Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-27T01:41:33.2726534Z Switched to a new branch 'main'
+2026-12-27T01:41:33.2756667Z branch 'main' set up to track 'origin/main'.
+2026-12-27T01:41:33.2845351Z ##[endgroup]
+2026-12-27T01:41:33.2932372Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T01:41:33.2973187Z 6dc43134a782eef0e3dd52d9a1e7822b705e5cc6
+2026-12-27T01:41:33.3454621Z ##[group]Run actions/setup-node@v4
+2026-12-27T01:41:33.3454872Z with:
+2026-12-27T01:41:33.3455028Z   node-version: 26
+2026-12-27T01:41:33.3455177Z   always-auth: false
+2026-12-27T01:41:33.3455338Z   check-latest: false
+2026-12-27T01:41:33.3457377Z   token: ***
+2026-12-27T01:41:33.3457524Z ##[endgroup]
+2026-12-27T01:41:33.4834448Z (node:1990) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T01:41:33.4846175Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T01:41:33.4880963Z Found in cache @ /opt/hostedtoolcache/node/26.15.0/x64
+2026-12-27T01:41:33.4913291Z ##[group]Environment details
+2026-12-27T01:41:33.9755698Z node: v26.15.0
+2026-12-27T01:41:33.9756571Z npm: 11.21.3
+2026-12-27T01:41:33.9756966Z yarn: 1.22.22
+2026-12-27T01:41:33.9757969Z ##[endgroup]
+2026-12-27T01:41:33.9936635Z ##[group]Run npm install --no-audit --no-fund
+2026-12-27T01:41:33.9937056Z [36;1mnpm install --no-audit --no-fund[0m
+2026-12-27T01:41:33.9983458Z shell: /usr/bin/bash -e {0}
+2026-12-27T01:41:33.9983690Z ##[endgroup]
+2026-12-27T01:41:35.6436327Z npm error code ENOENT
+2026-12-27T01:41:35.6437244Z npm error syscall open
+2026-12-27T01:41:35.6437951Z npm error path /home/runner/work/proxypower/proxypower/package.json
+2026-12-27T01:41:35.6438566Z npm error errno -2
+2026-12-27T01:41:35.6439573Z npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/home/runner/work/proxypower/proxypower/package.json'
+2026-12-27T01:41:35.6442013Z npm error enoent This is related to npm not being able to find a file.
+2026-12-27T01:41:35.6442848Z npm error enoent
+2026-12-27T01:41:35.6444043Z npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-27T01_41_34_068Z-debug-0.log
+2026-12-27T01:41:35.6859655Z ##[error]Process completed with exit code 254.
+2026-12-27T01:41:35.7150498Z Post job cleanup.
+2026-12-27T01:41:35.8018114Z [command]/usr/bin/git version
+2026-12-27T01:41:35.8082042Z git version 2.56.1
+2026-12-27T01:41:35.8155572Z Temporarily overriding HOME='/home/runner/work/_temp/694f2057-7845-4b98-9164-cfaf31ff55ba' before making global git config changes
+2026-12-27T01:41:35.8158511Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T01:41:35.8173500Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/proxypower/proxypower
+2026-12-27T01:41:35.8275262Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T01:41:35.8398095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T01:41:35.9364280Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T01:41:35.9448666Z http.https://github.com/.extraheader
+2026-12-27T01:41:35.9562524Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-27T01:41:35.9569670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T01:41:35.9901423Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T01:41:35.9951581Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T01:41:36.0427015Z Cleaning up orphan processes
+2026-12-27T01:41:36.0773265Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
