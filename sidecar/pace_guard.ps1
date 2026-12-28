@@ -36,14 +36,20 @@ while ($true) {
       $s2 = [IO.File]::ReadAllText($f2)
       $m2 = [regex]::Match($s2, 'FIRE_CONC = (\d+)')
       $curC = [int]$m2.Groups[1].Value
-      if ($curC -gt 240) {
-        $newC = $curC - 80
-        [IO.File]::WriteAllText($f2, $s2.Replace($m2.Value, 'FIRE_CONC = ' + $newC))
-        Log ("RAM-THROTTLE free=" + $freeGB + "GB FIRE_CONC " + $curC + "->" + $newC + " restarting engine")
-        Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*orchestrator.mjs*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -EA SilentlyContinue }
-        Start-Sleep -Seconds 3
-        Start-Process -FilePath 'node.exe' -ArgumentList 'orchestrator.mjs' -WorkingDirectory $sc -WindowStyle Hidden
-        $lastOk = -1; $ramStreak = 0
+      if ($curC -gt 360) {
+        $newC = [Math]::Max(360, $curC - 40)
+        $projH = $newC * 24
+        if ($projH -ge ($required30 * 2)) {
+          [IO.File]::WriteAllText($f2, $s2.Replace($m2.Value, 'FIRE_CONC = ' + $newC))
+          Log ("RAM-THROTTLE free=" + $freeGB + "GB FIRE_CONC " + $curC + "->" + $newC + " proj/h=" + $projH + " need/h=" + ($required30 * 2) + " restarting engine")
+          Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*orchestrator.mjs*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -EA SilentlyContinue }
+          Start-Sleep -Seconds 3
+          Start-Process -FilePath 'node.exe' -ArgumentList 'orchestrator.mjs' -WorkingDirectory $sc -WindowStyle Hidden
+          $lastOk = -1; $ramStreak = 0
+        } else {
+          Log ("RAM-HELD free=" + $freeGB + "GB throttling would drop pace proj/h=" + $projH + " need/h=" + ($required30 * 2))
+          $ramStreak = 0
+        }
       }
     }
   } catch { Log ("ERR " + $_.Exception.Message) }
