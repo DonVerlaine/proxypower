@@ -131,7 +131,7 @@ let fetchingLists = false;
 async function refreshLists() {
   if (fetchingLists) return; fetchingLists = true;
   try {
-    const results = []; for (const u of LISTS) { try { const t = await fetch(u, { signal: AbortSignal.timeout(12000) }).then(r => r.text()); results.push(t); log('list ok len=' + t.length + ' src=' + u.slice(8, 55)); } catch (e) { log('list FAIL ' + u.slice(8, 55)); } }
+    const results = await Promise.all(LISTS.map(u => fetch(u, { signal: AbortSignal.timeout(8000) }).then(r => r.text()).then(t => { log('list ok len=' + t.length + ' src=' + u.slice(8, 55)); return t; }).catch(e => { log('list FAIL ' + u.slice(8, 55)); return ''; })));
     let added = 0;
     for (const t of results) { for (const p of t.split(/\r?\n/).map(s2 => s2.trim())) { if (/^\d+\.\d+\.\d+\.\d+:\d+$/.test(p) && !burned.has(p) && !candidateSet.has(p)) { candidates.push(p); added++; } } }
     log('lists refreshed +' + added + ' candidates=' + candidates.length);

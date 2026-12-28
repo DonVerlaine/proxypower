@@ -13,7 +13,7 @@ async function main() {
   while (true) {
     let pool = [];
     try { pool = JSON.parse(fs.readFileSync(POOL, 'utf8')); } catch (e) {}
-    if (!Array.isArray(pool) || pool.length < 200) { await new Promise(r => setTimeout(r, 15000)); continue; }
+    if (!Array.isArray(pool) || pool.length < 60) { await new Promise(r => setTimeout(r, 8000)); continue; }
     cycle++;
     // shuffle and take BATCH proxies
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
