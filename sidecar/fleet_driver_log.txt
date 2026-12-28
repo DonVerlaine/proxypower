@@ -14,3 +14,7 @@
 22:59:10   RESULT {"total":90,"ok":0,"playStarts":0}
 22:59:10 batch#1 done in 165s
 22:59:10 batch#2 launching sessions=100 maxc=500 freeRam=559MB
+23:02:09   RESULT {"total":100,"ok":0,"playStarts":0}
+23:02:09 batch#2 done in 179s
+23:02:09 batch#3 launching sessions=100 maxc=650 freeRam=373MB
+23:02:54   t+30s active=0 done=20

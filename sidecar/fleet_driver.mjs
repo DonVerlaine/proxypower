@@ -15,13 +15,17 @@ async function main() {
     try { pool = JSON.parse(fs.readFileSync(POOL, 'utf8')); } catch (e) {}
     if (!Array.isArray(pool) || pool.length < 60) { await new Promise(r => setTimeout(r, 8000)); continue; }
     cycle++;
-    // shuffle and take BATCH proxies
-    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-    const use = pool.slice(0, BATCH);
+    // take the NEWEST entries (harvester appends; freshest = last), then shuffle within the batch
+    const slice = pool.slice(-BATCH);
+    for (let i = slice.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = slice[i]; slice[i] = slice[j]; slice[j] = t; }
+    const use = slice;
     const mem = (await import('os')).freemem();
     const maxc = Math.min(1300, 200 + cycle * 150 * (mem > 1.2e9 ? 2 : 1));
-    const cfgObj = { videoId: 'eBkBodAO9a8', sticky: false, sabr: false, loops: 1, pools: { free: { proxies: use, share: 1 } }, session: { retentionMin: 0.3, retentionMax: 0.45, defaultFlush: 25 } };
-    try { fs.writeFileSync(CFG, JSON.stringify(cfgObj)); } catch (e) { log('cfg write err'); await new Promise(r => setTimeout(r, 10000)); continue; }
+    // build config from the PROVEN template (config.free.json) - preserves cohorts/session/sabr/loops
+    let tmpl = {};
+    try { tmpl = JSON.parse(fs.readFileSync(path.join(SC, 'config.free.json'), 'utf8')); } catch (e) {}
+    tmpl.pools = { free: { proxies: use, share: 1 } };
+    try { fs.writeFileSync(CFG, JSON.stringify(tmpl)); } catch (e) { log('cfg write err'); await new Promise(r => setTimeout(r, 10000)); continue; }
     log('batch#' + cycle + ' launching sessions=' + use.length + ' maxc=' + maxc + ' freeRam=' + Math.round(mem / 1e6) + 'MB');
     const t0 = Date.now();
     await new Promise((resolve) => {

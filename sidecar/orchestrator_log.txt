@@ -12417,3 +12417,23 @@
 23:00:42 counter=88 fired=104 ok=25 active=0 cands=669356 tested=121015 fireq=0 rate/h=499 lite[xsrf=0 api=0 err=0 last=-]
 23:01:10 awake-lock holder pid=15920
 23:01:10 ORCHESTRATOR START
+23:01:14 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+23:01:14 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+23:01:14 list ok len=2568 src=raw.githubusercontent.com/roosterkid/openproxyl
+23:01:14 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+23:01:14 list ok len=1745 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+23:01:14 list ok len=9628 src=api.proxyscrape.com/v2/?request=displayproxies&
+23:01:14 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+23:01:14 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+23:01:14 list ok len=199 src=api.proxyscrape.com/v3/?request=displayproxies&
+23:01:14 list ok len=17603 src=raw.githubusercontent.com/monosans/proxy-list/m
+23:01:14 list ok len=34484 src=raw.githubusercontent.com/jetkai/proxy-list/mai
+23:01:14 list ok len=45107 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+23:01:14 list ok len=54984 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+23:01:14 list ok len=120079 src=api.openproxylist.xyz/http.txt
+23:01:14 list ok len=396723 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+23:01:14 list ok len=81162 src=proxyspace.pro/http.txt
+23:01:16 list ok len=12217801 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+23:01:17 lists refreshed +669291 candidates=669291
+23:02:06 counter=88 fired=0 ok=0 active=0 cands=669291 tested=6826 fireq=0 rate/h=0 lite[xsrf=0 api=0 err=0 last=-]
+23:03:24 counter=87 fired=0 ok=0 active=0 cands=669291 tested=15192 fireq=0 rate/h=0 lite[xsrf=0 api=0 err=0 last=-]
