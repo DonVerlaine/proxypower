@@ -12,7 +12,7 @@ const SC = 'C:' + BS + 'Users' + BS + 'Don Verlaine' + BS + 'Documents' + BS + '
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
 const SUF = process.argv[2] ? '_' + process.argv[2] : '';
-const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 1150, SCAP = 400, SESS_PER_PROXY = 16, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
+const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 2200, SCAP = 400, SESS_PER_PROXY = 1, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
 const RUN_CAP_MS = 13 * 3600 * 1000;
 const LISTS = [
  'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt',
@@ -141,7 +141,7 @@ async function main() {
   S.lastRefresh = Date.now();
   let idx = 0;
   const fireQueue = []; let fireDone = false;
-  const verifiers = []; for (let i = 0; i < VERIFY_CONC; i++) { verifiers.push((async () => { while (!complete && Date.now() - t0 < RUN_CAP_MS) { if (idx >= candidates.length) { await new Promise(r2 => setTimeout(r2, 3000)); continue; } const p = candidates[idx++]; burned.add(p); S.tested++; const ctx = await fetchCtx(p); if (ctx) { S.verified++; if (!stopFiring && fireQueue.length < FIREQ_MAX) fireQueue.push({ proxy: p, ctx }); } if (S.tested % 50 === 0) status(S); } })()); }
+  const verifiers = []; for (let i = 0; i < VERIFY_CONC; i++) { verifiers.push((async () => { while (!complete && Date.now() - t0 < RUN_CAP_MS) { if (idx >= candidates.length) { await new Promise(r2 => setTimeout(r2, 3000)); continue; } const p = candidates[idx++]; burned.add(p); S.tested++; const ctx = await fetchCtx(p); if (ctx) { S.verified++; if (!stopFiring) { const ok = await runSession(p, ctx, S.fired + Math.floor(Math.random() * 1e6)); if (ok) log('FIRED sess#' + S.fired + ' via ' + p); } } if (S.tested % 50 === 0) status(S); } })()); }
   const firers = []; for (let i = 0; i < FIRE_CONC; i++) { firers.push((async () => { while (true) { const job = fireQueue.shift(); if (!job) { if (complete || Date.now() - t0 >= RUN_CAP_MS) return; await new Promise(r2 => setTimeout(r2, 1500)); continue; } let fails = 0; for (let u = 0; u < SESS_PER_PROXY; u++) { if (stopFiring || S.fired >= MAXFIRED) break; const ok = await runSession(job.proxy, job.ctx, S.fired + Math.floor(Math.random() * 1e6)); if (ok) { fails = 0; log('FIRED sess#' + S.fired + ' via ' + job.proxy + ' use#' + (u + 1)); } else { fails++; if (fails >= 3) break; } } } })()); }
   let lastCounterLog = 0, counter = -1, confirms = 0, confirmStart = 0;
   while (Date.now() - t0 < RUN_CAP_MS) {
