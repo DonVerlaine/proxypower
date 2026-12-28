@@ -139,6 +139,7 @@ async function refreshLists() {
 }
 async function main() {
   log('ORCHESTRATOR START');
+  S.counter = await readCounter();
   status(S);
   const t0 = Date.now();
   await refreshLists();
