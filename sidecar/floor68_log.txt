@@ -1,0 +1,30 @@
+F68 START 2026-12-28T00:18:40 floor=68 maxWaves=4
+00:18:40 counter=63 idle
+00:18:40 WAVE 1: scout + 8-session batch
+00:19:13 counter=63 idle
+00:19:44 counter=63 idle
+00:20:15 counter=63 idle
+00:20:46 counter=63 idle
+00:21:17 counter=63 idle
+00:21:48 counter=63 fleet
+00:22:19 counter=63 fleet
+00:22:51 counter=63 fleet
+00:23:22 counter=63 fleet
+00:23:53 counter=63 fleet
+00:24:24 counter=63 fleet
+00:24:56 counter=63 fleet
+00:25:27 counter=67 fleet
+00:25:59 counter=63 fleet
+00:26:30 counter=63 fleet
+00:27:01 counter=63 fleet
+00:27:33 counter=63 fleet
+00:28:04 counter=63 fleet
+00:28:35 counter=63 fleet
+00:29:06 counter=63 fleet
+00:29:37 counter=63 fleet
+00:30:08 counter=67 fleet
+00:30:40 counter=63 fleet
+00:31:11 counter=63 fleet
+00:31:42 counter=63 fleet
+00:32:13 counter=63 fleet
+00:32:44 counter=63 idle

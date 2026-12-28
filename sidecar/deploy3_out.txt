@@ -1,1 +1,1 @@
-FLEETTEST {"total":6,"ok":6,"playStarts":24}
+FLEETTEST {"total":6,"ok":5,"playStarts":20}

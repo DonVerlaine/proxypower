@@ -1,0 +1,9 @@
+[main 6f79f0b] w68 wave through REAL free proxies (7/8 OK, 28 playStarts; first fully-proxied run via v1.8.6); supervisor-68 auto-waving
+ 12 files changed, 395 insertions(+), 122 deletions(-)
+ create mode 100644 gitlog13.txt
+ create mode 100644 sidecar/pool5_log.txt
+ create mode 100644 sidecar/w68_err.txt
+ create mode 100644 sidecar/w68_out.txt
+To https://github.com/DonVerlaine/proxypower.git
+   2f6ed2a..6f79f0b  main -> main
+PUSH_DONE 

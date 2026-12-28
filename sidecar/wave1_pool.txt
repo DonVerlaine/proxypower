@@ -1,0 +1,43 @@
+api.proxyscrape.com/v2/?request=displayproxi -> 133
+www.proxy-list.download/api/v1/get?type=http -> 15
+raw.githubusercontent.com/TheSpeedX/PROXY-Li -> 1695
+raw.githubusercontent.com/monosans/proxy-lis -> 1549
+UNIQUE CANDIDATES: 3247
+GOOD 102.222.240.10:9999 (total 1)
+tested 25/300 good=1
+GOOD 182.95.139.60:8080 (total 2)
+GOOD 182.95.139.59:8080 (total 3)
+GOOD 192.232.48.20:8181 (total 4)
+tested 50/300 good=4
+tested 75/300 good=4
+GOOD 177.234.192.14:999 (total 5)
+GOOD 124.107.39.186:8082 (total 6)
+GOOD 103.155.198.163:8080 (total 7)
+tested 100/300 good=7
+GOOD 103.166.8.240:8080 (total 8)
+tested 125/300 good=8
+GOOD 49.145.48.165:8080 (total 9)
+GOOD 102.244.78.61:8086 (total 10)
+GOOD 102.244.78.61:8082 (total 11)
+GOOD 89.43.135.42:8080 (total 12)
+tested 150/300 good=12
+GOOD 103.101.98.145:8080 (total 13)
+GOOD 45.186.106.145:3128 (total 14)
+GOOD 61.245.30.166:5050 (total 15)
+GOOD 103.204.46.2:8090 (total 16)
+GOOD 202.154.18.80:8082 (total 17)
+GOOD 103.188.252.21:8080 (total 18)
+tested 175/300 good=18
+GOOD 103.195.65.199:8080 (total 19)
+tested 200/300 good=19
+GOOD 103.172.70.65:8080 (total 20)
+tested 225/300 good=20
+GOOD 9.154.247.186:8080 (total 21)
+tested 250/300 good=21
+GOOD 180.190.81.126:5050 (total 22)
+tested 275/300 good=22
+GOOD 101.255.120.77:8085 (total 23)
+GOOD 157.15.211.48:8080 (total 24)
+GOOD 103.146.38.53:1080 (total 25)
+tested 300/300 good=25
+WROTE config.free.json with 25 verified proxies
