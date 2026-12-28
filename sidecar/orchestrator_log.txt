@@ -1,0 +1,256 @@
+04:00:23 awake-lock holder pid=12760
+04:00:24 ORCHESTRATOR START
+04:07:11 awake-lock holder pid=13184
+04:07:11 ORCHESTRATOR START
+04:07:11 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:07:11 list ok len=27345 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:07:11 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:07:12 list ok len=14611 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:07:12 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:07:12 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:07:12 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:07:12 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:07:12 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:07:14 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:07:14 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:07:14 list ok len=1761 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:07:14 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:07:14 lists refreshed +0 candidates=0
+04:08:46 awake-lock holder pid=17944
+04:08:46 ORCHESTRATOR START
+04:08:46 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:08:46 list ok len=27345 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:08:47 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:08:47 list ok len=14611 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:08:47 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:08:47 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:08:47 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:08:47 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:08:47 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:08:48 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:08:49 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:08:49 list ok len=1761 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:08:49 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:12:22 awake-lock holder pid=13500
+04:12:22 ORCHESTRATOR START
+04:12:22 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:12:22 list ok len=27345 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:12:22 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:12:23 list ok len=14481 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:12:23 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:12:23 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:12:23 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:12:23 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:12:23 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:12:24 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:12:25 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:12:25 list ok len=1417 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:12:25 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:14:29 awake-lock holder pid=16420
+04:14:29 ORCHESTRATOR START
+04:14:30 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:14:30 list ok len=27345 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:14:30 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:14:30 list ok len=14481 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:14:30 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:14:31 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:14:31 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:14:31 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:14:31 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:14:34 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:14:34 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:14:34 list ok len=1417 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:14:34 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:14:35 lists refreshed +652310 candidates=652310
+04:17:01 awake-lock holder pid=5712
+04:17:01 ORCHESTRATOR START
+04:17:02 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:17:02 list ok len=27345 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:17:02 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:17:02 list ok len=14481 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:17:02 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:17:02 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:17:02 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:17:02 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:17:02 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:17:03 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:17:03 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:17:03 list ok len=1417 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:17:03 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:17:05 lists refreshed +652310 candidates=652310
+04:17:37 counter=77 fired=0 ok=0 active=0 cands=652310 tested=246
+04:18:11 counter=77 fired=0 ok=0 active=0 cands=652310 tested=473
+04:18:43 counter=77 fired=0 ok=0 active=0 cands=652310 tested=664
+04:19:15 counter=77 fired=0 ok=0 active=0 cands=652310 tested=856
+04:19:47 counter=77 fired=0 ok=0 active=0 cands=652310 tested=1031
+04:19:54 FIRED sess#1 via 102.244.78.61:8086
+04:20:13 FIRED sess#2 via 113.53.29.48:80
+04:20:18 counter=77 fired=2 ok=2 active=0 cands=652310 tested=1183
+04:20:20 FIRED sess#3 via 102.244.78.61:8083
+04:20:25 FIRED sess#4 via 103.82.20.76:8080
+04:20:50 counter=77 fired=4 ok=4 active=0 cands=652310 tested=1320
+04:20:54 FIRED sess#5 via 38.226.243.95:8080
+04:21:05 FIRED sess#6 via 165.99.151.120:10001
+04:21:20 FIRED sess#7 via 103.159.249.145:8080
+04:21:21 FIRED sess#8 via 186.235.255.220:8080
+04:21:22 counter=77 fired=8 ok=5 active=0 cands=652310 tested=1452
+04:21:24 FIRED sess#9 via 168.194.34.196:9001
+04:21:34 FIRED sess#10 via 179.184.163.133:44443
+04:21:39 FIRED sess#11 via 41.139.179.149:8090
+04:21:41 FIRED sess#12 via 185.238.238.169:58080
+04:21:54 counter=77 fired=12 ok=8 active=0 cands=652310 tested=1580
+04:22:25 counter=77 fired=12 ok=8 active=0 cands=652310 tested=1702
+04:22:28 FIRED sess#13 via 139.135.182.132:8081
+04:22:33 FIRED sess#14 via 165.101.102.25:8088
+04:22:36 FIRED sess#15 via 154.88.132.50:8080
+04:22:50 FIRED sess#16 via 190.90.21.35:999
+04:22:53 FIRED sess#17 via 103.205.82.246:8080
+04:22:58 counter=77 fired=17 ok=8 active=0 cands=652310 tested=1815
+04:23:10 FIRED sess#18 via 38.58.117.201:8080
+04:23:11 FIRED sess#19 via 200.236.76.219:999
+04:23:13 FIRED sess#20 via 103.151.17.209:8080
+04:23:14 FIRED sess#21 via 103.227.24.35:8080
+04:23:23 FIRED sess#22 via 157.10.19.31:8080
+04:23:31 counter=77 fired=22 ok=10 active=0 cands=652310 tested=1963
+04:23:34 FIRED sess#23 via 103.155.196.183:8080
+04:23:41 FIRED sess#24 via 103.142.255.76:8081
+04:23:43 FIRED sess#25 via 103.93.141.249:8080
+04:23:45 FIRED sess#26 via 162.4.219.145:8080
+04:23:55 FIRED sess#27 via 157.100.12.142:999
+04:23:56 FIRED sess#28 via 102.244.78.61:8085
+04:23:59 FIRED sess#29 via 102.244.78.61:8082
+04:24:04 counter=77 fired=29 ok=13 active=0 cands=652310 tested=2112
+04:24:18 FIRED sess#30 via 49.146.233.166:8081
+04:24:21 FIRED sess#31 via 103.176.96.225:8082
+04:24:27 FIRED sess#32 via 144.79.95.211:8080
+04:24:27 FIRED sess#33 via 103.103.115.11:3125
+04:24:37 counter=77 fired=33 ok=14 active=0 cands=652310 tested=2227
+04:24:40 FIRED sess#34 via 38.226.243.219:8080
+04:24:58 FIRED sess#35 via 103.166.158.41:1080
+04:24:58 FIRED sess#36 via 38.58.116.17:3125
+04:25:00 FIRED sess#37 via 38.183.146.97:8090
+04:25:06 FIRED sess#38 via 38.226.243.91:8080
+04:25:10 counter=77 fired=38 ok=15 active=0 cands=652310 tested=2331
+04:25:10 FIRED sess#39 via 103.97.198.2:8080
+04:25:19 FIRED sess#40 via 103.193.144.91:8080
+04:25:24 FIRED sess#41 via 38.156.238.96:999
+04:25:39 FIRED sess#42 via 187.190.114.57:999
+04:25:44 counter=77 fired=42 ok=15 active=0 cands=652310 tested=2442
+04:25:46 FIRED sess#43 via 160.19.146.109:8080
+04:25:49 FIRED sess#44 via 175.106.15.189:8989
+04:26:01 FIRED sess#45 via 49.149.119.191:8081
+04:26:17 counter=77 fired=45 ok=17 active=0 cands=652310 tested=2547
+04:26:21 FIRED sess#46 via 200.62.236.156:999
+04:26:25 FIRED sess#47 via 151.158.100.106:8080
+04:26:29 FIRED sess#48 via 182.95.139.60:8080
+04:26:35 FIRED sess#49 via 103.247.82.35:8087
+04:26:51 counter=77 fired=49 ok=19 active=0 cands=652310 tested=2647
+04:26:52 FIRED sess#50 via 58.27.206.37:8080
+04:26:55 FIRED sess#51 via 102.0.42.136:8080
+04:27:07 FIRED sess#52 via 175.106.15.189:8989
+04:27:11 FIRED sess#53 via 132.255.23.185:999
+04:27:25 counter=77 fired=53 ok=19 active=0 cands=652310 tested=2737
+04:27:32 FIRED sess#54 via 201.4.64.248:8080
+04:27:32 FIRED sess#55 via 124.121.2.161:8080
+04:27:36 FIRED sess#56 via 180.190.76.153:8082
+04:27:37 FIRED sess#57 via 38.211.24.89:7777
+04:27:42 FIRED sess#58 via 144.31.66.195:8888
+04:27:42 FIRED sess#59 via 112.78.134.133:7777
+04:27:43 FIRED sess#60 via 193.33.157.195:8080
+04:27:48 FIRED sess#61 via 185.238.238.113:58080
+04:28:01 counter=77 fired=61 ok=24 active=0 cands=652310 tested=2839
+04:28:03 FIRED sess#62 via 139.135.79.91:8082
+04:28:06 FIRED sess#63 via 103.172.70.65:8080
+04:28:21 FIRED sess#64 via 103.245.97.228:8889
+04:28:27 FIRED sess#65 via 191.97.8.101:3128
+04:28:34 counter=77 fired=65 ok=25 active=0 cands=652310 tested=2940
+04:28:41 FIRED sess#66 via 103.213.129.98:8080
+04:28:59 FIRED sess#67 via 177.93.48.140:999
+04:29:05 FIRED sess#68 via 103.172.71.202:1111
+04:29:05 FIRED sess#69 via 102.164.252.150:8080
+04:29:05 FIRED sess#70 via 165.101.43.125:8080
+04:29:09 counter=77 fired=70 ok=27 active=0 cands=652310 tested=3039
+04:29:11 FIRED sess#71 via 157.100.63.247:999
+04:29:19 FIRED sess#72 via 212.200.223.89:8080
+04:29:25 FIRED sess#73 via 200.112.238.109:999
+04:29:32 FIRED sess#74 via 124.107.39.186:8082
+04:29:38 FIRED sess#75 via 103.188.168.239:8080
+04:29:40 FIRED sess#76 via 103.169.132.34:3128
+04:29:41 counter=77 fired=76 ok=29 active=0 cands=652310 tested=3136
+04:29:44 FIRED sess#77 via 200.115.96.50:999
+04:29:52 FIRED sess#78 via 138.186.23.21:999
+04:30:14 counter=77 fired=78 ok=31 active=0 cands=652310 tested=3233
+04:30:15 FIRED sess#79 via 198.15.25.50:8080
+04:30:19 FIRED sess#80 via 45.186.106.145:3128
+04:30:21 FIRED sess#81 via 45.198.10.73:9191
+04:30:39 FIRED sess#82 via 177.93.33.246:999
+04:30:46 counter=77 fired=82 ok=32 active=0 cands=652310 tested=3331
+04:30:51 FIRED sess#83 via 103.112.213.81:83
+04:30:53 FIRED sess#84 via 85.117.61.111:8080
+04:30:56 FIRED sess#85 via 157.20.122.98:8080
+04:31:21 counter=77 fired=85 ok=32 active=0 cands=652310 tested=3420
+04:31:23 FIRED sess#86 via 103.124.138.70:8090
+04:31:30 FIRED sess#87 via 103.118.85.144:6321
+04:31:38 FIRED sess#88 via 45.175.59.17:61950
+04:31:41 FIRED sess#89 via 157.15.1.190:8080
+04:31:48 FIRED sess#90 via 103.76.12.158:8080
+04:31:54 counter=77 fired=90 ok=32 active=0 cands=652310 tested=3544
+04:32:00 FIRED sess#91 via 113.163.156.8:3128
+04:32:08 FIRED sess#92 via 103.171.240.134:9595
+04:32:10 FIRED sess#93 via 37.230.57.238:999
+04:32:14 FIRED sess#94 via 89.41.26.96:3128
+04:32:17 FIRED sess#95 via 103.175.238.193:8082
+04:32:22 FIRED sess#96 via 103.167.156.38:8083
+04:32:24 FIRED sess#97 via 201.71.137.90:5128
+04:32:27 counter=77 fired=97 ok=33 active=0 cands=652310 tested=3661
+04:32:40 FIRED sess#98 via 166.1.24.249:999
+04:32:56 FIRED sess#99 via 45.185.163.111:999
+04:33:02 counter=77 fired=99 ok=33 active=0 cands=652310 tested=3765
+04:33:04 FIRED sess#100 via 45.198.11.219:9191
+04:33:17 FIRED sess#101 via 177.93.33.76:999
+04:33:20 FIRED sess#102 via 170.81.243.62:999
+04:33:33 FIRED sess#103 via 102.244.78.61:8085
+04:33:35 counter=77 fired=103 ok=36 active=0 cands=652310 tested=3856
+04:33:36 FIRED sess#104 via 103.185.48.50:8080
+04:33:41 FIRED sess#105 via 110.76.145.118:1111
+04:33:45 FIRED sess#106 via 160.19.146.80:2022
+04:33:45 FIRED sess#107 via 49.145.48.165:8080
+04:33:51 FIRED sess#108 via 103.193.145.231:8080
+04:33:53 FIRED sess#109 via 103.76.108.49:443
+04:34:01 FIRED sess#110 via 190.121.157.41:999
+04:34:03 FIRED sess#111 via 103.67.80.153:8080
+04:34:04 FIRED sess#112 via 103.172.70.203:9191
+04:34:08 counter=77 fired=112 ok=38 active=0 cands=652310 tested=3951
+04:38:08 awake-lock holder pid=16536
+04:38:08 ORCHESTRATOR START
+04:38:08 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:38:08 list ok len=27345 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:38:08 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:38:09 list ok len=16207 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:38:09 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:38:09 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:38:09 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:38:09 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:38:09 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:38:12 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:38:13 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:38:13 list ok len=1934 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:38:13 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:38:14 lists refreshed +652397 candidates=652397
+04:40:13 awake-lock holder pid=11072
+04:40:13 ORCHESTRATOR START
+04:40:14 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+04:40:14 list ok len=24810 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:40:14 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+04:40:15 list ok len=16207 src=api.proxyscrape.com/v2/?request=displayproxies&
+04:40:15 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+04:40:15 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:40:15 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+04:40:15 list ok len=2674 src=raw.githubusercontent.com/roosterkid/openproxyl
+04:40:15 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+04:40:15 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+04:40:16 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+04:40:16 list ok len=1934 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+04:40:16 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+04:40:17 lists refreshed +652263 candidates=652263
+04:40:51 counter=77 fired=0 ok=0 active=5 cands=652263 tested=350 fireq=0 rate/h=0

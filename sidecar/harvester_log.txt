@@ -19,3 +19,9 @@
 03:53:43 fired=10 ok=1 active=0 queue=0 last=play204/w204,204,204,204,0
 03:53:44 counter=77 fired=10 ok=1 active=0 queue=0
 03:53:44 refill: running scout
+03:56:22 refill done queue=11
+03:56:46 fired=20 ok=1 active=5 queue=1 last=page0
+03:56:54 counter=77 fired=21 ok=1 active=6 queue=0
+03:57:26 counter=77 fired=21 ok=1 active=2 queue=0
+03:57:59 counter=77 fired=21 ok=1 active=2 queue=0
+03:58:33 counter=77 fired=21 ok=1 active=2 queue=0

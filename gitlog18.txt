@@ -1,0 +1,23 @@
+[main 8d52509] harvester v2 self-sustaining: refill-on-empty, first fully-clean proxied session play204/w204x4; autorefill scout cycling
+ 20 files changed, 537 insertions(+), 15 deletions(-)
+ create mode 100644 gitlog17.txt
+ create mode 100644 sidecar/harvest_state.json
+ create mode 100644 sidecar/harvester.mjs
+ create mode 100644 sidecar/harvester_log.txt
+ create mode 100644 sidecar/harvester_out.txt
+ create mode 100644 sidecar/hv2_out.txt
+ create mode 100644 sidecar/pingverdict_counter.txt
+ create mode 100644 sidecar/pingverdict_monitor.ps1
+ create mode 100644 sidecar/pingwave.mjs
+ create mode 100644 sidecar/pool6_log.txt
+ create mode 100644 sidecar/screen1.png
+ create mode 100644 sidecar/shared_base.txt
+ create mode 100644 sidecar/shared_report.json
+ create mode 100644 sidecar/test_shared.mjs
+ create mode 100644 sidecar/test_shared_log.txt
+ create mode 100644 sidecar/uiaclick.ps1
+ create mode 100644 sidecar/uiawalk.ps1
+ create mode 100644 sidecar/uiawalk2.ps1
+To https://github.com/DonVerlaine/proxypower.git
+   e59dca3..8d52509  main -> main
+PUSH_DONE 
