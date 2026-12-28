@@ -1,0 +1,7 @@
+[main e603a48] autonomy stack: floor68 daemon (auto-waves, certifies >=68), iproyal_swap.mjs pre-staged, free_pool exit-hang fix, wave1 8/8 through real proxies - counter 63, registrations pending
+ 3 files changed, 75 insertions(+)
+ create mode 100644 gitlog15.txt
+ create mode 100644 sidecar/iproyal_swap.mjs
+To https://github.com/DonVerlaine/proxypower.git
+   7c1d686..e603a48  main -> main
+PUSH_DONE 

@@ -77,3 +77,58 @@ F68 START 2026-12-28T00:18:40 floor=68 maxWaves=4
 00:57:12 counter=63 idle
 00:57:43 counter=63 idle
 00:58:14 counter=63 idle
+00:58:46 counter=63 idle
+00:59:17 counter=63 idle
+00:59:48 counter=63 idle
+01:00:19 counter=63 idle
+01:00:50 counter=63 idle
+01:01:21 counter=63 idle
+01:01:52 counter=63 idle
+01:02:23 FIRST-68 counter=74
+01:02:23 counter=74 idle hold=1
+01:02:54 DIP counter=63 (held 1)
+01:02:54 counter=63 idle
+01:03:25 counter=63 idle
+01:03:56 counter=63 idle
+01:04:26 counter=63 idle
+01:04:57 counter=63 idle
+01:05:28 counter=63 idle
+01:05:59 FIRST-68 counter=74
+01:05:59 counter=74 idle hold=1
+01:06:30 DIP counter=63 (held 1)
+01:06:30 counter=63 idle
+01:07:01 counter=63 idle
+01:07:32 counter=63 idle
+01:08:02 counter=63 idle
+01:08:33 counter=63 idle
+01:09:05 counter=63 idle
+01:09:05 WAVE 2: scout + 8-session batch
+01:09:35 counter=63 idle
+01:10:06 counter=63 idle
+01:10:37 counter=63 idle
+01:11:08 counter=63 idle
+01:11:39 counter=67 idle
+01:12:09 counter=63 fleet
+01:12:40 counter=63 fleet
+01:13:11 counter=63 fleet
+01:13:42 counter=63 fleet
+01:14:13 counter=63 fleet
+01:14:45 counter=63 fleet
+01:15:16 counter=63 fleet
+01:15:47 counter=63 fleet
+01:16:17 counter=63 fleet
+01:16:49 counter=63 fleet
+01:17:20 FIRST-68 counter=74
+01:17:20 counter=74 fleet hold=1
+01:17:52 counter=74 fleet hold=2
+01:18:25 counter=74 idle hold=3
+01:18:56 counter=74 idle hold=4
+01:19:27 counter=74 idle hold=5
+01:19:59 counter=74 idle hold=6
+01:20:30 counter=74 idle hold=7
+01:21:01 counter=74 idle hold=8
+01:21:32 counter=74 idle hold=9
+01:22:03 counter=74 idle hold=10
+01:22:37 counter=74 idle hold=11
+01:23:08 VERDICT=CONFIRMED_HOLD_68 counter=74
+F68 EXIT 2026-12-28T01:23:09 waves=2 seen68=True
