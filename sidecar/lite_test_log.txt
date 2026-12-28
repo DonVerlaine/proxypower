@@ -1,0 +1,160 @@
+05:03:52 LITE TEST START target=40
+05:03:53 candidates=0
+05:03:53 LITE TEST DONE lit=0 target=40
+05:04:48 LITE TEST START target=40
+05:04:49 list ok +704 src=api.proxyscrape.com/v2/?request=displaypro
+05:04:49 list ok +2003 src=raw.githubusercontent.com/TheSpeedX/PROXY-
+05:04:49 list ok +1294 src=raw.githubusercontent.com/monosans/proxy-l
+05:04:49 candidates=3613
+05:04:51 PLAYER-ERR via 103.155.42.38:1080 TypeError: fetch failed
+05:04:54 PLAYER-ERR via 103.155.42.38:1080 TypeError: fetch failed
+05:04:59 PLAYER-FAIL via 200.59.191.27:999 client=WEB status=LOGIN_REQUIRED
+05:05:00 PLAYER-ERR via 202.165.232.238:8080 TypeError: fetch failed
+05:05:00 PLAYER-ERR via 175.106.14.126:3128 TypeError: fetch failed
+05:05:00 PLAYER-ERR via 145.220.226.65:8080 TypeError: fetch failed
+05:05:00 PLAYER-ERR via 181.78.94.22:9991 TypeError: fetch failed
+05:05:03 PLAYER-FAIL via 124.106.39.123:8083 client=WEB status=UNPLAYABLE
+05:05:03 PLAYER-ERR via 200.116.198.222:9812 TimeoutError: The operation was aborted due to timeout
+05:05:03 PLAYER-ERR via 157.15.116.26:8082 TimeoutError: The operation was aborted due to timeout
+05:05:09 PLAYER-FAIL via 200.59.191.27:999 client=ANDROID status=nojson
+05:05:11 PLAYER-ERR via 202.165.232.238:8080 TypeError: fetch failed
+05:05:11 PLAYER-ERR via 175.106.14.126:3128 TypeError: fetch failed
+05:05:11 PLAYER-ERR via 145.220.226.65:8080 TypeError: fetch failed
+05:05:13 PLAYER-ERR via 124.106.39.123:8083 TypeError: fetch failed
+05:05:13 PLAYER-ERR via 44.200.234.67:29590 TypeError: fetch failed
+05:05:13 PLAYER-ERR via 44.200.234.67:29590 TypeError: fetch failed
+05:05:14 PLAYER-ERR via 157.15.116.26:8082 TypeError: fetch failed
+05:05:14 PLAYER-ERR via 200.116.198.222:9812 TypeError: fetch failed
+05:05:14 PLAYER-ERR via 181.78.94.22:9991 TimeoutError: The operation was aborted due to timeout
+05:05:14 PLAYER-ERR via 137.66.1.45:80 TypeError: fetch failed
+05:05:14 PLAYER-ERR via 137.66.1.45:80 TypeError: fetch failed
+05:05:18 PLAYER-FAIL via 210.213.99.36:8081 client=WEB status=UNPLAYABLE
+05:05:20 PLAYER-ERR via 45.238.56.249:2010 TypeError: fetch failed
+05:05:20 PLAYER-FAIL via 85.117.61.120:8080 client=WEB status=LOGIN_REQUIRED
+05:05:22 PLAYER-ERR via 182.52.229.165:8080 TypeError: fetch failed
+05:05:22 PLAYER-ERR via 155.50.249.247:3128 TypeError: fetch failed
+05:05:25 PLAYER-ERR via 91.224.77.229:8090 TypeError: fetch failed
+05:05:25 PLAYER-ERR via 103.171.255.58:8080 TypeError: fetch failed
+05:05:25 PLAYER-ERR via 103.143.8.126:8089 TypeError: fetch failed
+05:05:28 PLAYER-ERR via 210.213.99.36:8081 TypeError: fetch failed
+05:05:29 PLAYER-ERR via 98.191.0.47:4145 TypeError: fetch failed
+05:05:32 PLAYER-ERR via 98.191.0.47:4145 TypeError: fetch failed
+05:05:32 PLAYER-ERR via 85.117.61.120:8080 TypeError: fetch failed
+05:05:32 PLAYER-ERR via 45.238.56.249:2010 TypeError: fetch failed
+05:05:33 PLAYER-ERR via 155.50.249.247:3128 TypeError: fetch failed
+05:05:33 PLAYER-ERR via 182.52.229.165:8080 TypeError: fetch failed
+05:05:37 PLAYER-ERR via 103.171.255.58:8080 TypeError: fetch failed
+05:05:37 PLAYER-ERR via 91.224.77.229:8090 TypeError: fetch failed
+05:05:37 PLAYER-ERR via 103.143.8.126:8089 TypeError: fetch failed
+05:05:43 PLAYER-ERR via 27.67.54.178:8080 TypeError: fetch failed
+05:05:43 PLAYER-ERR via 138.255.240.66:40736 TypeError: fetch failed
+05:05:43 PLAYER-ERR via 190.131.247.217:999 TypeError: fetch failed
+05:05:44 PLAYER-ERR via 138.255.240.66:40736 TypeError: fetch failed
+05:05:45 PLAYER-ERR via 45.177.16.131:999 TypeError: fetch failed
+05:05:45 PLAYER-ERR via 188.132.249.148:8080 TypeError: fetch failed
+05:05:48 PLAYER-FAIL via 202.179.93.132:58080 client=WEB status=LOGIN_REQUIRED
+05:05:48 PLAYER-ERR via 1.20.178.200:8080 TypeError: fetch failed
+05:05:49 PLAYER-FAIL via 27.67.54.178:8080 client=ANDROID status=nojson
+05:05:50 PLAYER-FAIL via 131.221.43.162:4040 client=WEB status=LOGIN_REQUIRED
+05:05:50 PLAYER-ERR via 184.181.217.194:4145 TypeError: fetch failed
+05:05:50 PLAYER-ERR via 184.181.217.194:4145 TypeError: fetch failed
+05:05:54 PLAYER-ERR via 190.131.247.217:999 TypeError: fetch failed
+05:05:55 PLAYER-ERR via 43.132.184.228:8181 TypeError: fetch failed
+05:05:56 PLAYER-ERR via 45.177.16.131:999 TypeError: fetch failed
+05:05:56 PLAYER-ERR via 188.132.249.148:8080 TypeError: fetch failed
+05:05:59 PLAYER-ERR via 202.179.93.132:58080 TypeError: fetch failed
+05:05:59 PLAYER-ERR via 37.131.164.94:59341 TypeError: fetch failed
+05:06:00 PLAYER-ERR via 131.221.43.162:4040 TypeError: fetch failed
+05:06:01 PLAYER-ERR via 45.229.16.161:999 TypeError: fetch failed
+05:06:01 PLAYER-FAIL via 206.135.16.115:999 client=WEB status=LOGIN_REQUIRED
+05:06:02 PLAYER-ERR via 1.20.178.200:8080 TimeoutError: The operation was aborted due to timeout
+05:06:05 PLAYER-FAIL via 45.229.16.161:999 client=ANDROID status=nojson
+05:06:05 PLAYER-ERR via 163.52.18.203:8087 TypeError: fetch failed
+05:06:05 PLAYER-ERR via 70.39.200.115:1080 TypeError: fetch failed
+05:06:06 PLAYER-ERR via 70.39.200.115:1080 TypeError: fetch failed
+05:06:06 PLAYER-ERR via 43.132.184.228:8181 TypeError: fetch failed
+05:06:07 PLAYER-ERR via 79.106.170.158:4145 TypeError: fetch failed
+05:06:09 PLAYER-ERR via 186.249.185.41:3129 TypeError: fetch failed
+05:06:10 PLAYER-ERR via 37.131.164.94:59341 TypeError: fetch failed
+05:06:10 PLAYER-ERR via 181.143.237.211:8085 TypeError: fetch failed
+05:06:10 PLAYER-ERR via 181.143.237.211:8085 TypeError: fetch failed
+05:06:12 PLAYER-ERR via 186.249.185.41:3129 TypeError: fetch failed
+05:06:12 PLAYER-ERR via 206.135.16.115:999 TypeError: fetch failed
+05:06:13 PLAYER-FAIL via 102.244.78.61:8083 client=WEB status=UNPLAYABLE
+05:06:14 PLAYER-ERR via 182.95.139.60:8080 TimeoutError: The operation was aborted due to timeout
+05:06:15 PLAYER-FAIL via 102.244.78.61:8083 client=ANDROID status=nojson
+05:06:16 PLAYER-ERR via 163.52.18.203:8087 TypeError: fetch failed
+05:06:16 PLAYER-ERR via 103.174.122.120:8080 TimeoutError: The operation was aborted due to timeout
+05:06:17 PLAYER-ERR via 149.40.26.243:8080 TypeError: fetch failed
+05:06:18 PLAYER-ERR via 79.106.170.158:4145 TypeError: fetch failed
+05:06:21 PLAYER-ERR via 177.136.86.229:999 TypeError: fetch failed
+05:06:23 PLAYER-ERR via 203.28.53.61:8090 TypeError: fetch failed
+05:06:23 PLAYER-FAIL via 160.20.38.226:3125 client=WEB status=LOGIN_REQUIRED
+05:08:04 LITE TEST START target=40
+05:08:04 list ok +704 src=api.proxyscrape.com/v2/?request=displaypro
+05:08:04 list ok +2003 src=raw.githubusercontent.com/TheSpeedX/PROXY-
+05:08:04 list ok +1294 src=raw.githubusercontent.com/monosans/proxy-l
+05:08:04 candidates=3613
+05:08:05 PLAYER-ERR via 219.93.101.62:80 TypeError: fetch failed
+05:08:06 PLAYER-ERR via 219.93.101.62:80 TypeError: fetch failed
+05:08:06 PLAYER-ERR via 219.93.101.62:80 TypeError: fetch failed
+05:08:08 PLAYER-FAIL via 41.33.203.238:1975 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson reason=
+05:08:11 PLAYER-FAIL via 41.33.203.238:1975 client=WEB status=UNPLAYABLE reason=The page needs to be reloaded.
+05:08:16 PLAYER-ERR via 103.112.163.131:8080 TypeError: fetch failed
+05:08:16 PLAYER-ERR via 160.25.196.31:8080 TypeError: fetch failed
+05:08:16 PLAYER-ERR via 103.176.96.103:8082 TypeError: fetch failed
+05:08:16 PLAYER-ERR via 38.137.199.1:999 TypeError: fetch failed
+05:08:16 PLAYER-ERR via 115.133.22.97:6666 TypeError: fetch failed
+05:08:16 PLAYER-ERR via 103.220.23.79:8088 TypeError: fetch failed
+05:08:16 PLAYER-FAIL via 181.143.181.35:8080 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson reason=
+05:08:19 PLAYER-FAIL via 103.176.96.103:8082 client=WEB status=UNPLAYABLE reason=The page needs to be reloaded.
+05:08:22 PLAYER-ERR via 41.33.203.238:1975 TypeError: fetch failed
+05:08:23 PLAYER-ERR via 72.56.73.23:80 TypeError: fetch failed
+05:08:23 PLAYER-ERR via 72.56.73.23:80 TypeError: fetch failed
+05:08:23 PLAYER-ERR via 72.56.73.23:80 TypeError: fetch failed
+05:08:24 PLAYER-ERR via 43.213.79.120:58080 TypeError: fetch failed
+05:08:25 PLAYER-ERR via 43.213.79.120:58080 TypeError: fetch failed
+05:08:26 PLAYER-ERR via 43.213.79.120:58080 TypeError: fetch failed
+05:08:27 PLAYER-ERR via 103.112.163.131:8080 TypeError: fetch failed
+05:08:27 PLAYER-ERR via 160.25.196.31:8080 TypeError: fetch failed
+05:08:27 PLAYER-ERR via 181.143.181.35:8080 TypeError: fetch failed
+05:08:27 PLAYER-ERR via 115.133.22.97:6666 TypeError: fetch failed
+05:08:27 PLAYER-ERR via 38.137.199.1:999 TypeError: fetch failed
+05:08:28 PLAYER-FAIL via 103.220.23.79:8088 client=WEB status=LOGIN_REQUIRED reason=Sign in to confirm you’re not a bot
+05:08:30 PLAYER-ERR via 103.176.96.103:8082 TypeError: fetch failed
+05:08:33 PLAYER-FAIL via 181.143.181.35:8080 client=ANDROID status=nojson reason=
+05:08:36 PLAYER-ERR via 193.19.190.59:8095 TypeError: fetch failed
+05:08:37 PLAYER-FAIL via 125.25.167.128:80 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson reason=
+05:08:38 PLAYER-ERR via 38.137.199.1:999 TypeError: fetch failed
+05:08:38 PLAYER-ERR via 103.112.163.131:8080 TypeError: fetch failed
+05:08:38 PLAYER-ERR via 115.133.22.97:6666 TypeError: fetch failed
+05:08:38 PLAYER-ERR via 160.25.196.31:8080 TypeError: fetch failed
+05:08:38 PLAYER-ERR via 103.220.23.79:8088 TypeError: fetch failed
+05:08:41 PLAYER-ERR via 46.101.102.134:3128 TypeError: fetch failed
+05:08:44 PLAYER-ERR via 46.101.102.134:3128 TypeError: fetch failed
+05:08:44 PLAYER-ERR via 103.160.69.161:8080 TypeError: fetch failed
+05:08:47 PLAYER-ERR via 46.101.102.134:3128 TypeError: fetch failed
+05:08:48 PLAYER-ERR via 193.19.190.59:8095 TypeError: fetch failed
+05:08:49 PLAYER-ERR via 125.25.167.128:80 TypeError: fetch failed
+05:08:50 PLAYER-ERR via 5.75.255.202:8080 TypeError: fetch failed
+05:08:50 PLAYER-ERR via 110.39.156.195:8080 TypeError: fetch failed
+05:08:50 PLAYER-ERR via 182.252.89.130:8080 TypeError: fetch failed
+05:08:51 PLAYER-ERR via 190.186.237.103:80 TypeError: fetch failed
+05:08:51 PLAYER-ERR via 203.190.44.107:2022 TypeError: fetch failed
+05:08:53 PLAYER-ERR via 5.75.255.202:8080 TypeError: fetch failed
+05:08:56 PLAYER-ERR via 5.75.255.202:8080 TypeError: fetch failed
+05:08:57 PLAYER-ERR via 103.160.69.161:8080 TypeError: fetch failed
+05:09:01 PLAYER-ERR via 193.19.190.59:8095 TypeError: fetch failed
+05:09:02 PLAYER-ERR via 125.25.167.128:80 TypeError: fetch failed
+05:09:03 PLAYER-ERR via 190.186.237.103:80 TypeError: fetch failed
+05:09:03 PLAYER-ERR via 182.252.89.130:8080 TypeError: fetch failed
+05:09:03 PLAYER-ERR via 110.39.156.195:8080 TypeError: fetch failed
+05:09:04 PLAYER-ERR via 203.190.44.107:2022 TypeError: fetch failed
+05:09:08 PLAYER-ERR via 181.118.143.16:999 TypeError: fetch failed
+05:09:09 PLAYER-ERR via 103.160.69.161:8080 TypeError: fetch failed
+05:09:13 PLAYER-ERR via 41.242.117.3:50002 TypeError: fetch failed
+05:09:14 PLAYER-ERR via 103.105.78.171:1093 TypeError: fetch failed
+05:09:15 PLAYER-ERR via 110.39.156.195:8080 TypeError: fetch failed
+05:09:15 PLAYER-ERR via 190.186.237.103:80 TypeError: fetch failed
+05:09:15 PLAYER-ERR via 182.252.89.130:8080 TypeError: fetch failed
+05:09:15 PLAYER-ERR via 203.190.44.107:2022 TypeError: fetch failed

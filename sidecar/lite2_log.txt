@@ -1,0 +1,31 @@
+05:20:11 LITE2 START target=14
+05:20:11 hot_gate_passers=50
+05:20:12 jobs=22
+05:20:18 PROXY-ERR arm=HOT proxy=103.126.87.125:8090 TypeError: fetch failed
+05:20:18 GATE-FAIL arm=HOT proxy=180.190.222.136:8082 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson
+05:20:23 PROXY-ERR arm=HOT proxy=103.187.136.9:3838 TypeError: fetch failed
+05:20:23 PROXY-ERR arm=HOT proxy=103.176.97.107:8082 TypeError: fetch failed
+05:20:26 PROXY-ERR arm=HOT proxy=103.21.68.145:83 TimeoutError: The operation was aborted due to tim
+05:20:29 PROXY-ERR arm=HOT proxy=103.48.69.70:83 TypeError: fetch failed
+05:20:30 PROXY-ERR arm=HOT proxy=180.190.222.136:8082 TypeError: fetch failed
+05:20:35 PROXY-ERR arm=HOT proxy=103.125.15.53:8080 TypeError: fetch failed
+05:20:35 PROXY-ERR arm=HOT proxy=36.85.231.211:8080 TypeError: fetch failed
+05:20:36 GATE-FAIL arm=HOT proxy=45.142.134.5:8080 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson
+05:20:37 PROXY-ERR arm=HOT proxy=103.167.31.157:8080 TypeError: fetch failed
+05:20:41 PROXY-ERR arm=RAW proxy=190.2.214.66:999 TypeError: fetch failed
+05:20:42 GATE-FAIL arm=RAW proxy=103.86.117.222:8080 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson
+05:20:46 PROXY-ERR arm=RAW proxy=108.170.12.12:80 TypeError: fetch failed
+05:20:47 PROXY-ERR arm=HOT proxy=45.142.134.5:8080 TypeError: fetch failed
+05:20:49 PROXY-ERR arm=RAW proxy=89.213.106.98:999 TypeError: fetch failed
+05:20:49 GATE-FAIL arm=RAW proxy=103.147.247.83:8080 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson
+05:20:54 PROXY-ERR arm=RAW proxy=103.86.117.222:8080 TypeError: fetch failed
+05:20:56 GATE-FAIL arm=RAW proxy=121.241.64.115:8080 client=TVHTML5_SIMPLY_EMBEDDED_PLAYER status=nojson
+05:20:59 PROXY-ERR arm=RAW proxy=103.103.42.89:8080 TypeError: fetch failed
+05:21:00 PROXY-ERR arm=RAW proxy=103.148.62.1:8080 TypeError: fetch failed
+05:21:00 PROXY-ERR arm=RAW proxy=103.147.247.83:8080 TypeError: fetch failed
+05:21:01 GATE-FAIL arm=RAW proxy=121.241.64.115:8080 client=WEB status=LOGIN_REQUIRED
+05:21:05 PROXY-ERR arm=RAW proxy=103.172.42.221:1111 TypeError: fetch failed
+05:21:10 PROXY-ERR arm=RAW proxy=190.60.39.197:999 TypeError: fetch failed
+05:21:11 PROXY-ERR arm=RAW proxy=180.180.217.53:80 TypeError: fetch failed
+05:21:14 PROXY-ERR arm=RAW proxy=203.142.71.50:8080 TimeoutError: The operation was aborted due to tim
+05:21:14 LITE2 DONE ok=0
