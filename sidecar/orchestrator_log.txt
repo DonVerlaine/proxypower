@@ -12148,3 +12148,41 @@
 22:01:30 FIRED sess#119 via 103.178.41.46:9291 use#1
 22:01:50 counter=88 fired=128 ok=40 active=6 cands=656558 tested=37371 fireq=0 rate/h=1512 lite[xsrf=0 api=0 err=0 last=-]
 22:02:25 counter=88 fired=134 ok=40 active=0 cands=656558 tested=41659 fireq=0 rate/h=1423 lite[xsrf=0 api=0 err=0 last=-]
+22:02:28 awake-lock holder pid=15996
+22:02:28 ORCHESTRATOR START
+22:02:28 list ok len=54984 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+22:02:28 list ok len=17776 src=raw.githubusercontent.com/monosans/proxy-list/m
+22:02:29 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+22:02:29 list ok len=10350 src=api.proxyscrape.com/v2/?request=displayproxies&
+22:02:29 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+22:02:29 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+22:02:29 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+22:02:29 list ok len=2794 src=raw.githubusercontent.com/roosterkid/openproxyl
+22:02:29 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+22:02:31 list ok len=12222296 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+22:02:32 list ok len=396723 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+22:02:32 list ok len=1863 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+22:02:32 list ok len=45107 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+22:02:33 lists refreshed +657129 candidates=657129
+22:03:09 counter=88 fired=0 ok=0 active=0 cands=657129 tested=8443 fireq=0 rate/h=0 lite[xsrf=0 api=0 err=0 last=-]
+22:03:40 awake-lock holder pid=2428
+22:03:40 ORCHESTRATOR START
+22:03:40 list ok len=54984 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+22:03:40 list ok len=17776 src=raw.githubusercontent.com/monosans/proxy-list/m
+22:03:40 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+22:03:41 list ok len=10350 src=api.proxyscrape.com/v2/?request=displayproxies&
+22:03:41 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+22:03:41 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+22:03:41 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+22:03:41 list ok len=2568 src=raw.githubusercontent.com/roosterkid/openproxyl
+22:03:41 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+22:03:41 list ok len=12222296 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+22:03:41 list ok len=396723 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+22:03:41 list ok len=1863 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+22:03:41 list ok len=45107 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+22:03:42 lists refreshed +657117 candidates=657117
+22:03:45 FIRED sess#1 via 70.38.101.182:40000
+22:03:47 FIRED sess#2 via 102.244.78.61:8082
+22:03:47 FIRED sess#3 via 102.244.78.61:8086
+22:03:49 FIRED sess#4 via 216.49.115.7:8080
+22:03:59 FIRED sess#6 via 181.205.205.170:999
