@@ -7,3 +7,5 @@
 14:35:56 ok=510 counter=87 pace30=442 need30=4144 hoursLeft=11.4 verdict=BEHIND(2)
 14:35:56 ESCALATE SESS_PER_PROXY 12->14 restarting engine
 15:06:01 ok=287 counter=87 pace30=0 need30=4345 hoursLeft=10.9 verdict=BEHIND(1)
+15:36:08 ok=20 counter=88 pace30=0 need30=4564 hoursLeft=10.4 verdict=BEHIND(2)
+15:36:08 ESCALATE SESS_PER_PROXY 14->16 restarting engine

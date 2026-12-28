@@ -1,0 +1,13 @@
+21:30:34 pool size=60
+21:30:34 kit loaded pbB=https://s.youtube.com/api/stats/playback?cl=1051139811&docid
+21:30:45 43.245.249.22:7878 embed-gate FAIL
+21:30:56 103.179.126.149:8080 embed-gate FAIL
+21:31:07 103.161.130.167:8080 embed-gate FAIL
+21:31:18 45.198.10.53:9191 embed-gate FAIL
+21:31:29 103.156.233.57:8080 embed-gate FAIL
+21:31:40 103.179.117.230:8080 embed-gate FAIL
+21:31:51 38.156.15.156:999 embed-gate FAIL
+21:32:02 38.199.30.82:999 embed-gate FAIL
+21:32:13 180.191.234.194:5050 embed-gate FAIL
+21:32:24 103.208.103.6:8080 embed-gate FAIL
+21:32:35 157.20.233.143:3125 embed-gate FAIL

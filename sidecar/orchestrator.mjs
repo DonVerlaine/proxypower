@@ -12,7 +12,7 @@ const SC = 'C:' + BS + 'Users' + BS + 'Don Verlaine' + BS + 'Documents' + BS + '
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
 const SUF = process.argv[2] ? '_' + process.argv[2] : '';
-const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 2500, SCAP = 400, SESS_PER_PROXY = 14, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
+const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 800, SCAP = 400, SESS_PER_PROXY = 16, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
 const RUN_CAP_MS = 13 * 3600 * 1000;
 const LISTS = [
  'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt',
@@ -55,17 +55,36 @@ async function curlS(method, url, opts) {
   try { fs.unlinkSync(out); } catch (e3) {}
   return { status, body };
 }
+let KIT = null;
+try { KIT = JSON.parse(fs.readFileSync(path.join(SC, 'stats_kit.json'), 'utf8')); } catch (e) {}
+const EMBED_URL = 'https://www.youtube.com/embed/eBkBodAO9a8';
 async function fetchCtx(proxy, tmo) {
   try {
-  const agent = new ProxyAgent('http://' + proxy);
-  const resp = await fetch(WATCH, { dispatcher: agent, headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(tmo || 11000) });
-  const html = await resp.text();
-  const cookies = resp.headers.getSetCookie ? resp.headers.getSetCookie() : [];
-  const pb2 = extractJson(html, 'ytInitialPlayerResponse = ');
-  const pr = pb2 ? JSON.parse(pb2) : null;
-  const yb2 = extractJson(html, 'ytcfg.set({'); const ytcfg = yb2 ? JSON.parse(yb2) : {};
-  if (!(pr && pr.playabilityStatus && pr.playabilityStatus.status === 'OK' && pr.playbackTracking && pr.playbackTracking.videostatsPlaybackUrl && pr.playbackTracking.videostatsWatchtimeUrl)) return null;
-  return { pr, ytcfg, cookies };
+    const agent = new ProxyAgent('http://' + proxy);
+    const resp = await fetch(WATCH, { dispatcher: agent, headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(tmo || 11000) });
+    const cookies = resp.headers.getSetCookie ? resp.headers.getSetCookie() : [];
+    let html = '';
+    let pr = null, ytcfg = null;
+    const dec = new TextDecoder();
+    const grab = () => {
+      if (!pr) { try { const pb2 = extractJson(html, 'ytInitialPlayerResponse = '); if (pb2) { const p = JSON.parse(pb2); if (p && p.playbackTracking) pr = p; } } catch (e) {} }
+      if (!ytcfg) { try { const yb2 = extractJson(html, 'ytcfg.set({'); if (yb2) { const y = JSON.parse(yb2); if (y && y.XSRF_TOKEN) ytcfg = y; } } catch (e) {} }
+    };
+    const reader = resp.body && resp.body.getReader ? resp.body.getReader() : null;
+    if (reader) {
+      let sinceGrab = 0;
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        html += dec.decode(chunk.value, { stream: true });
+        sinceGrab += chunk.value.length;
+        if (sinceGrab > 60000) { sinceGrab = 0; grab(); if (pr && ytcfg) { try { reader.cancel(); } catch (e) {} break; } if (html.length > 1150000) break; }
+      }
+    }
+    grab();
+    if (!pr || !ytcfg) return null;
+    if (!(pr.playabilityStatus && pr.playabilityStatus.status === 'OK' && pr.playbackTracking && pr.playbackTracking.videostatsPlaybackUrl && pr.playbackTracking.videostatsWatchtimeUrl)) return null;
+    return { pr, ytcfg, cookies };
   } catch (e) { return null; }
 }
 async function runSession(proxy, ctx, idx) {
@@ -123,7 +142,7 @@ async function main() {
   let idx = 0;
   const fireQueue = []; let fireDone = false;
   const verifiers = []; for (let i = 0; i < VERIFY_CONC; i++) { verifiers.push((async () => { while (!complete && Date.now() - t0 < RUN_CAP_MS) { if (idx >= candidates.length) { await new Promise(r2 => setTimeout(r2, 3000)); continue; } const p = candidates[idx++]; burned.add(p); S.tested++; const ctx = await fetchCtx(p); if (ctx) { S.verified++; if (!stopFiring && fireQueue.length < FIREQ_MAX) fireQueue.push({ proxy: p, ctx }); } if (S.tested % 50 === 0) status(S); } })()); }
-  const firers = []; for (let i = 0; i < FIRE_CONC; i++) { firers.push((async () => { while (true) { const job = fireQueue.shift(); if (!job) { if (complete || Date.now() - t0 >= RUN_CAP_MS) return; await new Promise(r2 => setTimeout(r2, 1500)); continue; } for (let u = 0; u < SESS_PER_PROXY; u++) { if (stopFiring || S.fired >= MAXFIRED) break; let ctx = job.ctx; if (u > 0) { } const ok = await runSession(job.proxy, ctx, S.fired + Math.floor(Math.random() * 1e6)); if (ok) log('FIRED sess#' + S.fired + ' via ' + job.proxy + ' use#' + (u + 1)); if (!ok) break; } } })()); }
+  const firers = []; for (let i = 0; i < FIRE_CONC; i++) { firers.push((async () => { while (true) { const job = fireQueue.shift(); if (!job) { if (complete || Date.now() - t0 >= RUN_CAP_MS) return; await new Promise(r2 => setTimeout(r2, 1500)); continue; } let fails = 0; for (let u = 0; u < SESS_PER_PROXY; u++) { if (stopFiring || S.fired >= MAXFIRED) break; const ok = await runSession(job.proxy, job.ctx, S.fired + Math.floor(Math.random() * 1e6)); if (ok) { fails = 0; log('FIRED sess#' + S.fired + ' via ' + job.proxy + ' use#' + (u + 1)); } else { fails++; if (fails >= 3) break; } } } })()); }
   let lastCounterLog = 0, counter = -1, confirms = 0, confirmStart = 0;
   while (Date.now() - t0 < RUN_CAP_MS) {
     await new Promise(r2 => setTimeout(r2, 30000));
@@ -132,7 +151,7 @@ async function main() {
     S.phase = stopFiring ? 'draining' : 'firing';
     status(S);
     const hrs = Math.max(0.02, (Date.now() - t0) / 3600000); S.rate = Math.round(S.fired / hrs);
-    log('counter=' + counter + ' fired=' + S.fired + ' ok=' + S.ok + ' active=' + activeSessions + ' cands=' + candidates.length + ' tested=' + S.tested + ' fireq=' + fireQueue.length + ' rate/h=' + S.rate);
+    log('counter=' + counter + ' fired=' + S.fired + ' ok=' + S.ok + ' active=' + activeSessions + ' cands=' + candidates.length + ' tested=' + S.tested + ' fireq=' + fireQueue.length + ' rate/h=' + S.rate + ' lite[xsrf=' + (S.liteXsrf || 0) + ' api=' + (S.liteApi || 0) + ' err=' + (S.liteErr || 0) + ' last=' + (S.liteLast || '-') + ']');
     if (counter >= GOAL) {
       if (!stopFiring) { stopFiring = true; log('GOAL REACHED counter=' + counter + ' - draining active sessions'); }
       if (activeSessions === 0) {

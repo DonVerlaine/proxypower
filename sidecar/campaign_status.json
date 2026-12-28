@@ -1,11 +1,14 @@
 {
- "ts": "2026-12-28T21:12:43.087Z",
- "fired": 152,
- "ok": 72,
- "verified": 81,
- "tested": 19500,
+ "ts": "2026-12-28T21:40:20.538Z",
+ "fired": 35,
+ "ok": 20,
+ "verified": 16,
+ "tested": 13100,
  "phase": "firing",
- "lastRefresh": 1798492124215,
- "counter": 87,
- "rate": 2508
+ "lastRefresh": 1798493774840,
+ "liteErr": 12384,
+ "liteApi": 69,
+ "liteLast": "api:LOGIN_REQUIRED",
+ "counter": 88,
+ "rate": 501
 }
