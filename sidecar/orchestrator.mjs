@@ -12,7 +12,7 @@ const SC = 'C:' + BS + 'Users' + BS + 'Don Verlaine' + BS + 'Documents' + BS + '
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
 const SUF = process.argv[2] ? '_' + process.argv[2] : '';
-const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 400, SCAP = 400, SESS_PER_PROXY = 14, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
+const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 2500, SCAP = 400, SESS_PER_PROXY = 14, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
 const RUN_CAP_MS = 13 * 3600 * 1000;
 const LISTS = [
  'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt',
@@ -72,7 +72,7 @@ async function runSession(proxy, ctx, idx) {
   activeSessions++;
   try {
     const pr = ctx.pr, ytcfg = ctx.ytcfg, cookies = ctx.cookies;
-    if (stopFiring || activeSessions >= SCAP) return false;
+    if (stopFiring || activeSessions >= SCAP + 400) return false;
     const pt = pr.playbackTracking;
     const pbB = pt.videostatsPlaybackUrl.baseUrl || pt.videostatsPlaybackUrl.url;
     const wtB = pt.videostatsWatchtimeUrl.baseUrl || pt.videostatsWatchtimeUrl.url;
@@ -87,19 +87,18 @@ async function runSession(proxy, ctx, idx) {
     const n = cpn();
     const tail = (c, rt, lact) => 'cpn=' + n + '&ver=2&cmt=' + c + '&fmt=398&fs=0&rt=' + rt + '&euri&lact=' + lact + '&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&mos=0';
     const target = 177 * rnd(0.7, 1.0);
+    const t0ms = Date.now();
     const p1 = await curlS('POST', pbB + (pbB.includes('?') ? '&' : '?') + tail('0.020', '6.100', 6200), { proxy, timeout: 30, headers: hdrs, bodyFile: bfile });
-    const wts = [];
-    for (const mk of [35, 75, 115, 155]) {
-      if (mk > target) break;
-      await new Promise(r2 => setTimeout(r2, mk === 35 ? 35000 : 40000));
-      const w = await curlS('POST', wtB + (wtB.includes('?') ? '&' : '?') + tail(mk.toFixed(3), (mk + 6).toFixed(3), Math.floor((mk + 6) * 1000)), { proxy, timeout: 30, headers: hdrs, bodyFile: bfile });
-      wts.push(w.status);
-    }
-    try { fs.unlinkSync(bfile); } catch (e) {} try { fs.unlinkSync(jar); } catch (e2) {}
     S.fired++;
     const ok = p1.status >= 200;
     if (ok) S.ok++;
-    return true;
+    for (const mk of [35, 75, 115, 155]) {
+      if (mk > target) break;
+      const delay = Math.max(200, (t0ms + mk * 1000) - Date.now());
+      setTimeout(() => { curlS('POST', wtB + (wtB.includes('?') ? '&' : '?') + tail(mk.toFixed(3), (mk + 6).toFixed(3), Math.floor((mk + 6) * 1000)), { proxy, timeout: 30, headers: hdrs, bodyFile: bfile }).catch(() => {}); }, delay);
+    }
+    setTimeout(() => { try { fs.unlinkSync(bfile); } catch (e) {} try { fs.unlinkSync(jar); } catch (e2) {} }, Math.max(1500, (t0ms + target * 1000 + 6000) - Date.now()));
+    return ok;
   } catch (e) { return false; } finally { activeSessions--; }
 }
 async function verifyAndFire(proxy, idx) { const ctx = await fetchCtx(proxy); if (!ctx) return false; S.verified++; return runSession(proxy, ctx, idx); }
