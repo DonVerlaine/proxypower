@@ -1,145 +1,250 @@
 {
- "total": 8,
- "ok": 6,
- "avgBytesPerSession": 337246,
- "totalBytes": 2023477,
- "gatedPages": 6,
- "playStarts": 12,
+ "total": 60,
+ "ok": 0,
+ "avgBytesPerSession": 0,
+ "totalBytes": 0,
+ "gatedPages": 0,
+ "playStarts": 0,
  "results": [
   {
-   "idx": 300002,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 3,
-   "play": 0,
-   "wt": 0,
-   "qoe": 0,
-   "bytes": 0,
-   "ok": false,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "gated": 3,
-   "noTracking": true
-  },
-  {
-   "idx": 300005,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 3,
-   "play": 0,
-   "wt": 0,
-   "qoe": 0,
-   "bytes": 0,
-   "ok": false,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "gated": 3,
-   "noTracking": true
-  },
-  {
-   "idx": 300000,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 1,
-   "play": 2,
-   "wt": 5,
-   "qoe": 1,
-   "bytes": 336840,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 8,
-   "statCodes": "400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid",
-   "retries": 3
+   "idx": 0,
+   "err": "TypeError: Cannot convert undefined or null to object"
   },
   {
    "idx": 1,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 1,
-   "play": 2,
-   "wt": 5,
-   "qoe": 1,
-   "bytes": 335010,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 8,
-   "statCodes": "400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid"
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 2,
+   "err": "TypeError: Cannot convert undefined or null to object"
   },
   {
    "idx": 3,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 1,
-   "play": 2,
-   "wt": 6,
-   "qoe": 1,
-   "bytes": 336309,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 9,
-   "statCodes": "400,400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid"
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 4,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 5,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 6,
+   "err": "TypeError: Cannot convert undefined or null to object"
   },
   {
    "idx": 7,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 1,
-   "play": 2,
-   "wt": 6,
-   "qoe": 1,
-   "bytes": 336974,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 9,
-   "statCodes": "400,400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid"
+   "err": "TypeError: Cannot convert undefined or null to object"
   },
   {
-   "idx": 200004,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 1,
-   "play": 2,
-   "wt": 6,
-   "qoe": 1,
-   "bytes": 337710,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 9,
-   "statCodes": "400,400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid",
-   "retries": 2
+   "idx": 8,
+   "err": "TypeError: Cannot convert undefined or null to object"
   },
   {
-   "idx": 300006,
-   "pool": "iproyal",
-   "port": "12321",
-   "page": 1,
-   "play": 2,
-   "wt": 6,
-   "qoe": 1,
-   "bytes": 340634,
-   "ok": true,
-   "cohort": "solo",
-   "pgStatus": 200,
-   "po": true,
-   "statN": 9,
-   "statCodes": "400,400,400,400,400,400,400,400,400,",
-   "statErr": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 400 (Bad Request)!!1</title>\n  <style>\n    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-wid",
-   "retries": 3
+   "idx": 9,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 10,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 11,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 12,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 13,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 14,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 15,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 16,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 17,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 18,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 19,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 20,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 21,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 22,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 23,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 24,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 25,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 26,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 27,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 28,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 29,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 30,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 31,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 32,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 33,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 34,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 35,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 36,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 37,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 38,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 39,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 40,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 41,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 42,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 43,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 44,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 45,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 46,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 47,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 48,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 49,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 50,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 51,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 52,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 53,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 54,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 55,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 56,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 57,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 58,
+   "err": "TypeError: Cannot convert undefined or null to object"
+  },
+  {
+   "idx": 59,
+   "err": "TypeError: Cannot convert undefined or null to object"
   }
  ]
 }

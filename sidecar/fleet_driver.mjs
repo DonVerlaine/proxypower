@@ -5,7 +5,7 @@ const SC = 'C:' + String.fromCharCode(92) + 'Users' + String.fromCharCode(92) + 
 const POOL = path.join(SC, 'pool_live.json');
 const CFG = path.join(SC, 'config.free_live.json');
 const LOG = path.join(SC, 'fleet_driver_log.txt');
-const BATCH = parseInt(process.env.BATCH || '250', 10);
+const BATCH = parseInt(process.env.BATCH || '600', 10);
 const log = m => { try { fs.appendFileSync(LOG, new Date().toISOString().slice(11, 19) + ' ' + m + '\n'); } catch (e) {} };
 async function main() {
   log('FLEET DRIVER START batch=' + BATCH);
@@ -18,12 +18,14 @@ async function main() {
     // shuffle and take BATCH proxies
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
     const use = pool.slice(0, BATCH);
-    const cfgObj = { videoId: 'eBkBodAO9a8', sticky: false, sabr: false, loops: 1, pools: { free: { proxies: use, share: 1 } }, session: { retentionMin: 0.7, retentionMax: 1, defaultFlush: 40 } };
+    const mem = (await import('os')).freemem();
+    const maxc = Math.min(1300, 200 + cycle * 150 * (mem > 1.2e9 ? 2 : 1));
+    const cfgObj = { videoId: 'eBkBodAO9a8', sticky: false, sabr: false, loops: 1, pools: { free: { proxies: use, share: 1 } }, session: { retentionMin: 0.3, retentionMax: 0.45, defaultFlush: 25 } };
     try { fs.writeFileSync(CFG, JSON.stringify(cfgObj)); } catch (e) { log('cfg write err'); await new Promise(r => setTimeout(r, 10000)); continue; }
-    log('batch#' + cycle + ' launching sessions=' + use.length);
+    log('batch#' + cycle + ' launching sessions=' + use.length + ' maxc=' + maxc + ' freeRam=' + Math.round(mem / 1e6) + 'MB');
     const t0 = Date.now();
     await new Promise((resolve) => {
-      const p = spawn(process.execPath, ['fleet.mjs', '--test', String(use.length)], { cwd: SC, env: Object.assign({}, process.env, { FLEET_CONFIG: CFG, POOL: 'free', MAXC: '200' }), stdio: ['ignore', 'pipe', 'pipe'] });
+      const p = spawn(process.execPath, ['fleet.mjs', '--test', String(use.length)], { cwd: SC, env: Object.assign({}, process.env, { FLEET_CONFIG: CFG, POOL: 'free', MAXC: String(maxc) }), stdio: ['ignore', 'pipe', 'pipe'] });
       let buf = '';
       p.stdout.on('data', d => { buf += d.toString(); });
       p.stderr.on('data', d => { const s = d.toString(); const m = s.match(/\[fleet\] t\+(\d+)s active=(\d+) done=(\d+)/); if (m && parseInt(m[1]) % 30 === 0) log('  t+' + m[1] + 's active=' + m[2] + ' done=' + m[3]); });

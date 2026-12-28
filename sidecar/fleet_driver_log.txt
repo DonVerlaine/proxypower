@@ -1,1 +1,11 @@
 22:28:40 FLEET DRIVER START batch=250
+22:48:09 FLEET DRIVER START batch=250
+22:52:35 batch#1 launching sessions=60
+22:53:10   t+30s active=0 done=20
+22:53:40   t+60s active=0 done=35
+22:54:10   t+90s active=0 done=51
+22:54:21   RESULT {"total":60,"ok":0,"playStarts":0}
+22:54:21 batch#1 done in 106s
+22:54:21 batch#2 launching sessions=90
+22:55:02   t+30s active=0 done=20
+22:55:33   t+60s active=0 done=35
