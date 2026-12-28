@@ -881,3 +881,168 @@
 05:45:58 FIRED sess#222 via 160.19.18.29:8080 use#1
 05:45:58 FIRED sess#223 via 103.172.71.83:9191 use#2
 05:46:04 FIRED sess#224 via 181.115.67.3:999 use#1
+05:46:08 counter=79 fired=224 ok=93 active=29 cands=1275712 tested=13694 fireq=0 rate/h=519
+05:46:17 FIRED sess#225 via 165.101.43.181:8080 use#1
+05:46:19 FIRED sess#226 via 185.238.238.169:58080 use#1
+05:46:23 FIRED sess#227 via 180.190.184.233:8082 use#1
+05:46:24 FIRED sess#228 via 181.78.20.83:999 use#1
+05:46:28 FIRED sess#229 via 213.131.85.29:1976 use#1
+05:46:46 counter=79 fired=229 ok=94 active=26 cands=1275712 tested=14061 fireq=0 rate/h=518
+05:47:00 FIRED sess#230 via 201.43.84.149:8080 use#1
+05:47:01 FIRED sess#231 via 190.102.233.100:999 use#1
+05:47:24 counter=79 fired=231 ok=95 active=27 cands=1275712 tested=14415 fireq=0 rate/h=510
+05:47:25 FIRED sess#232 via 187.188.169.140:999 use#1
+05:47:26 FIRED sess#233 via 112.208.174.83:8080 use#2
+05:47:36 FIRED sess#234 via 186.101.49.211:8080 use#1
+05:47:41 FIRED sess#235 via 203.175.102.169:3125 use#1
+05:47:50 FIRED sess#236 via 36.66.242.118:8080 use#1
+05:47:50 FIRED sess#237 via 188.72.43.129:47193 use#1
+05:47:51 FIRED sess#238 via 157.15.139.13:8080 use#2
+05:48:02 counter=79 fired=238 ok=96 active=20 cands=1275712 tested=14782 fireq=0 rate/h=514
+05:48:04 FIRED sess#239 via 88.119.139.237:53281 use#1
+05:48:04 FIRED sess#240 via 38.210.179.39:999 use#1
+05:48:07 FIRED sess#241 via 90.161.186.147:3128 use#1
+05:48:12 FIRED sess#242 via 194.124.36.132:8080 use#1
+05:48:13 FIRED sess#243 via 91.224.74.107:3128 use#1
+05:48:17 FIRED sess#244 via 38.156.145.128:999 use#1
+05:48:17 FIRED sess#245 via 45.123.142.14:8181 use#1
+05:48:20 FIRED sess#246 via 195.62.50.209:8080 use#1
+05:48:34 FIRED sess#247 via 109.172.80.158:443 use#3
+05:48:37 FIRED sess#248 via 213.131.85.29:1976 use#2
+05:48:43 counter=79 fired=248 ok=100 active=12 cands=1275712 tested=15159 fireq=0 rate/h=522
+05:48:52 FIRED sess#249 via 38.137.199.11:999 use#1
+05:49:00 FIRED sess#250 via 45.169.98.252:999 use#1
+05:49:09 FIRED sess#251 via 1.20.168.35:8080 use#1
+05:49:13 FIRED sess#252 via 49.146.233.166:8081 use#1
+05:49:16 counter=79 fired=252 ok=102 active=8 cands=1275712 tested=15530 fireq=0 rate/h=521
+05:49:26 FIRED sess#253 via 109.172.80.158:443 use#1
+05:49:42 FIRED sess#254 via 167.99.3.26:5105 use#1
+05:49:45 FIRED sess#255 via 165.101.43.181:8080 use#2
+05:49:50 counter=79 fired=255 ok=102 active=7 cands=1275712 tested=15863 fireq=0 rate/h=517
+05:50:03 FIRED sess#256 via 173.205.202.33:8181 use#1
+05:50:06 FIRED sess#257 via 103.158.155.187:8080 use#1
+05:50:23 counter=79 fired=257 ok=103 active=8 cands=1275712 tested=16217 fireq=0 rate/h=511
+05:50:47 FIRED sess#258 via 190.102.233.100:999 use#2
+05:50:57 counter=79 fired=258 ok=103 active=7 cands=1275712 tested=16604 fireq=0 rate/h=504
+05:51:33 counter=79 fired=258 ok=103 active=8 cands=1275712 tested=16964 fireq=0 rate/h=494
+05:51:42 FIRED sess#259 via 195.62.50.209:8080 use#2
+05:51:46 FIRED sess#260 via 192.232.48.66:8181 use#1
+05:52:03 FIRED sess#261 via 109.172.80.158:443 use#2
+05:52:13 counter=79 fired=261 ok=104 active=6 cands=1275712 tested=17335 fireq=0 rate/h=490
+05:52:38 FIRED sess#262 via 43.252.9.54:8080 use#1
+05:52:49 counter=79 fired=262 ok=104 active=8 cands=1275712 tested=17657 fireq=0 rate/h=482
+05:53:15 FIRED sess#263 via 206.135.52.21:8080 use#1
+05:53:25 counter=79 fired=263 ok=104 active=7 cands=1275712 tested=17955 fireq=0 rate/h=476
+05:53:47 FIRED sess#264 via 38.58.117.201:8080 use#1
+05:53:54 FIRED sess#265 via 45.186.106.145:3128 use#1
+05:54:00 counter=79 fired=265 ok=105 active=5 cands=1275712 tested=18271 fireq=0 rate/h=471
+05:54:11 FIRED sess#266 via 102.0.42.136:8080 use#1
+05:54:36 counter=79 fired=266 ok=105 active=5 cands=1275712 tested=18696 fireq=0 rate/h=464
+05:55:12 counter=79 fired=266 ok=105 active=6 cands=1275712 tested=19057 fireq=0 rate/h=456
+05:55:18 FIRED sess#267 via 103.18.79.197:8085 use#1
+05:55:41 FIRED sess#268 via 89.26.83.25:8080 use#1
+05:55:47 counter=79 fired=268 ok=106 active=4 cands=1275712 tested=19374 fireq=0 rate/h=452
+05:55:55 FIRED sess#269 via 103.238.232.50:8080 use#1
+05:56:13 FIRED sess#270 via 103.176.96.225:8082 use#1
+05:56:21 counter=79 fired=270 ok=107 active=3 cands=1275712 tested=19711 fireq=0 rate/h=448
+05:56:58 counter=79 fired=270 ok=107 active=5 cands=1275712 tested=20073 fireq=0 rate/h=441
+05:57:33 counter=79 fired=270 ok=107 active=5 cands=1275712 tested=20381 fireq=0 rate/h=434
+05:57:55 FIRED sess#271 via 45.186.106.145:3128 use#2
+05:58:08 counter=79 fired=271 ok=107 active=5 cands=1275712 tested=20712 fireq=0 rate/h=429
+05:58:08 FIRED sess#272 via 124.217.0.75:8082 use#1
+05:58:46 counter=79 fired=272 ok=107 active=5 cands=1275712 tested=21104 fireq=0 rate/h=423
+05:59:10 FIRED sess#273 via 103.176.96.225:8082 use#2
+05:59:21 counter=79 fired=273 ok=107 active=5 cands=1275712 tested=21438 fireq=0 rate/h=419
+05:59:44 FIRED sess#274 via 157.10.19.31:8080 use#1
+05:59:59 counter=79 fired=274 ok=107 active=4 cands=1275712 tested=21770 fireq=0 rate/h=414
+06:00:35 counter=79 fired=274 ok=107 active=4 cands=1275712 tested=22150 fireq=0 rate/h=407
+06:00:44 FIRED sess#275 via 45.186.106.145:3128 use#3
+06:00:57 FIRED sess#276 via 160.22.207.180:8082 use#1
+06:01:12 counter=79 fired=276 ok=107 active=2 cands=1275712 tested=22518 fireq=0 rate/h=404
+06:01:12 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+06:01:12 list ok len=29024 src=raw.githubusercontent.com/monosans/proxy-list/m
+06:01:12 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+06:01:13 list ok len=13021 src=api.proxyscrape.com/v2/?request=displayproxies&
+06:01:13 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+06:01:13 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+06:01:13 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+06:01:13 list ok len=2487 src=raw.githubusercontent.com/roosterkid/openproxyl
+06:01:13 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+06:01:14 list ok len=12143719 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+06:01:15 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+06:01:15 list ok len=2592 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+06:01:15 list ok len=34833 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+06:01:21 lists refreshed +602014 candidates=1877726
+06:01:55 counter=79 fired=276 ok=107 active=2 cands=1877726 tested=22895 fireq=0 rate/h=397
+06:02:01 FIRED sess#277 via 181.79.170.57:999 use#1
+06:02:20 FIRED sess#278 via 103.176.96.225:8082 use#3
+06:02:30 counter=79 fired=278 ok=108 active=1 cands=1877726 tested=23244 fireq=0 rate/h=395
+06:03:05 counter=79 fired=278 ok=108 active=1 cands=1877726 tested=23562 fireq=0 rate/h=389
+06:03:43 counter=79 fired=278 ok=108 active=2 cands=1877726 tested=23891 fireq=0 rate/h=384
+06:04:20 counter=79 fired=278 ok=108 active=2 cands=1877726 tested=24368 fireq=0 rate/h=378
+06:04:56 counter=79 fired=278 ok=108 active=2 cands=1877726 tested=24703 fireq=0 rate/h=373
+06:05:32 counter=79 fired=278 ok=108 active=2 cands=1877726 tested=25153 fireq=0 rate/h=368
+06:05:45 FIRED sess#279 via 38.196.221.146:999 use#1
+06:06:08 counter=79 fired=279 ok=108 active=1 cands=1877726 tested=25501 fireq=0 rate/h=365
+06:06:45 counter=79 fired=279 ok=108 active=1 cands=1877726 tested=25938 fireq=0 rate/h=360
+06:07:22 counter=79 fired=279 ok=108 active=1 cands=1877726 tested=26270 fireq=0 rate/h=355
+06:07:35 FIRED sess#280 via 45.229.16.36:999 use#1
+06:07:57 counter=79 fired=280 ok=109 active=0 cands=1877726 tested=26592 fireq=0 rate/h=352
+06:08:36 counter=79 fired=280 ok=109 active=0 cands=1877726 tested=27194 fireq=0 rate/h=347
+06:09:11 counter=79 fired=280 ok=109 active=10 cands=1877726 tested=27932 fireq=0 rate/h=343
+06:09:46 counter=79 fired=280 ok=109 active=10 cands=1877726 tested=28549 fireq=0 rate/h=339
+06:10:23 counter=79 fired=280 ok=109 active=10 cands=1877726 tested=29166 fireq=0 rate/h=335
+06:11:00 counter=79 fired=280 ok=109 active=21 cands=1877726 tested=29472 fireq=0 rate/h=331
+06:11:07 FIRED sess#281 via 102.244.78.61:8083 use#1
+06:11:35 counter=79 fired=281 ok=110 active=22 cands=1877726 tested=30251 fireq=0 rate/h=328
+06:11:44 FIRED sess#282 via 103.155.196.180:3125 use#1
+06:11:55 FIRED sess#283 via 180.191.143.101:8081 use#1
+06:12:03 FIRED sess#284 via 110.232.78.195:8080 use#1
+06:12:05 FIRED sess#285 via 103.122.1.14:8181 use#1
+06:12:11 counter=79 fired=285 ok=113 active=22 cands=1877726 tested=30547 fireq=0 rate/h=329
+06:12:13 FIRED sess#286 via 179.1.137.178:999 use#1
+06:12:28 FIRED sess#287 via 103.172.42.211:1111 use#1
+06:12:28 FIRED sess#288 via 182.53.143.200:8180 use#1
+06:12:46 counter=79 fired=288 ok=113 active=22 cands=1877726 tested=30939 fireq=0 rate/h=329
+06:12:56 FIRED sess#289 via 103.154.178.192:8097 use#1
+06:13:09 FIRED sess#290 via 204.186.254.106:8080 use#1
+06:13:14 FIRED sess#291 via 102.244.78.61:8083 use#2
+06:13:20 counter=79 fired=291 ok=115 active=24 cands=1877726 tested=31298 fireq=0 rate/h=329
+06:13:43 FIRED sess#292 via 38.211.76.177:999 use#1
+06:13:56 counter=79 fired=292 ok=115 active=24 cands=1877726 tested=31700 fireq=0 rate/h=326
+06:13:56 FIRED sess#293 via 103.184.180.2:1111 use#1
+06:14:04 FIRED sess#294 via 125.16.250.62:8080 use#1
+06:14:14 FIRED sess#295 via 103.155.196.180:3125 use#2
+06:14:18 FIRED sess#296 via 202.183.236.221:8080 use#1
+06:14:23 FIRED sess#297 via 181.119.103.237:999 use#1
+06:14:24 FIRED sess#298 via 201.165.162.194:999 use#1
+06:14:30 counter=79 fired=298 ok=116 active=21 cands=1877726 tested=32108 fireq=0 rate/h=329
+06:14:35 FIRED sess#299 via 45.229.17.17:999 use#1
+06:14:38 FIRED sess#300 via 38.58.116.229:8080 use#1
+06:14:47 FIRED sess#301 via 202.58.77.73:800 use#1
+06:14:47 FIRED sess#302 via 38.156.246.1:999 use#1
+06:14:53 FIRED sess#303 via 187.249.92.247:999 use#1
+06:14:53 FIRED sess#304 via 113.192.48.159:8080 use#1
+06:15:05 counter=79 fired=304 ok=117 active=20 cands=1877726 tested=32422 fireq=0 rate/h=333
+06:15:18 FIRED sess#305 via 103.171.194.52:83 use#1
+06:15:27 FIRED sess#306 via 59.153.82.236:8080 use#1
+06:15:40 counter=79 fired=306 ok=118 active=19 cands=1877726 tested=32717 fireq=0 rate/h=331
+06:15:54 FIRED sess#307 via 160.19.19.100:8080 use#1
+06:16:07 FIRED sess#308 via 102.244.78.61:8083 use#3
+06:16:16 counter=79 fired=308 ok=119 active=18 cands=1877726 tested=33112 fireq=0 rate/h=330
+06:16:25 FIRED sess#309 via 122.52.202.231:8080 use#1
+06:16:31 FIRED sess#310 via 168.228.140.145:999 use#1
+06:16:37 FIRED sess#311 via 122.3.132.132:8082 use#1
+06:16:37 FIRED sess#312 via 103.31.232.179:1080 use#1
+06:16:42 FIRED sess#313 via 180.190.84.78:8082 use#1
+06:16:51 counter=79 fired=313 ok=121 active=13 cands=1877726 tested=33454 fireq=0 rate/h=332
+06:16:56 FIRED sess#314 via 206.135.52.21:8080 use#1
+06:17:01 FIRED sess#315 via 45.186.6.104:3128 use#1
+06:17:09 FIRED sess#316 via 74.82.50.155:3128 use#1
+06:17:28 counter=79 fired=316 ok=123 active=12 cands=1877726 tested=33771 fireq=0 rate/h=331
+06:17:40 FIRED sess#317 via 204.186.254.106:8080 use#2
+06:17:43 FIRED sess#318 via 123.253.137.172:8082 use#1
+06:17:54 FIRED sess#319 via 103.184.180.2:1111 use#2
+06:18:05 counter=79 fired=319 ok=124 active=12 cands=1877726 tested=34127 fireq=0 rate/h=331
+06:18:06 FIRED sess#320 via 103.125.38.50:8080 use#1
+06:18:07 FIRED sess#321 via 103.155.196.180:3125 use#3

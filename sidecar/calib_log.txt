@@ -1,0 +1,6 @@
+06:17:18 CALIB START arms=1 x4
+06:17:21 GATE-FAIL arm=1 sid=3wrozgnx status=LOGIN_REQUIRED
+06:17:21 GATE-FAIL arm=1 sid=cnmq2lvb status=LOGIN_REQUIRED
+06:17:22 GATE-FAIL arm=1 sid=qf0mkdlg status=LOGIN_REQUIRED
+06:17:24 P1-FAIL arm=1 sid=tv84sdjd v=1 http=400 body=<!DOCTYPE html> <html lang=en> <meta charset=utf-8> <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width"> <title>Error 400 (Bad Request)!!1</title> <s
+06:17:24 CALIB DONE totalViewsFired=0 (arms: K1x4)

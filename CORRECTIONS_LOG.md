@@ -43,3 +43,10 @@ Every substantive change made to the draft, with reasons and sources.
 - Embed page shortcut: /embed/<id> is only 61,712 B vs 328,013 B watch page, and carries ytcfg (XSRF_TOKEN, INNERTUBE_API_KEY, INNERTUBE_CONTEXT/visitorData). Player call attempts: EMBED56(+thirdParty)=ERROR 'video unavailable'; WEB+embed context/visitorData='The page needs to be reloaded'; WEB+embed cookies (no visitorData)=same reload error. Open lane: current-era client version strings.
 - DEPLOYED shared-base lite (fleet v1.8.7): one page-load now feeds 3 view-sequences (fresh cpn each) instead of 3 page-loads. Bytes/view drops ~350KB -> ~117KB IF YouTube counts repeat cpn views per IP - verdict arrives via counter/rate within ~1h. Engine: 508 views/h at deploy time, 1.27M candidate pool refreshed.
 
+
+## IPRoyal measured (06:00-06:20 UTC)
+- 2026 sticky format: targeting lives in the PASSWORD: user:pass_country-us_session-<8chars>_lifetime-30m@geo.iproyal.com:12321 (verified working: same session = same IP).
+- Standard residential pool is burned for YouTube: of ~19 fresh IPs sampled across 3 waves, ~2/3 LOGIN_REQUIRED at page gate, ~1/3 gate-passed but stats POST 400 (Google generic Bad Request page). ZERO clean view-sessions. Free proxies outperform it tonight.
+- High-End Pool (_streaming-1 in password) requires an active subscription - PAYG connections rejected at CONNECT.
+- Calibration script initially dropped the cookie jar (400s misattributed) - fixed; jar carried like the proven recipe.
+

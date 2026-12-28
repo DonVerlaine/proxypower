@@ -1,0 +1,21 @@
+* Host geo.iproyal.com:12321 was resolved.
+* IPv6: (none)
+* IPv4: 185.193.157.60
+*   Trying 185.193.157.60:12321...
+* CONNECT: no ALPN negotiated
+* Proxy auth using Basic with user 'IOeVMuwvwAiEp70r_country-us_session-calibtest01_lifetime-30m'
+* Establishing HTTP proxy tunnel to api.ipify.org:443
+> CONNECT api.ipify.org:443 HTTP/1.1
+> Host: api.ipify.org:443
+> Proxy-Authorization: Basic SU9lVk11d3Z3QWlFcDcwcl9jb3VudHJ5LXVzX3Nlc3Npb24tY2FsaWJ0ZXN0MDFfbGlmZXRpbWUtMzBtOm94MnMwNUxyTE52bFNoWkw=
+> User-Agent: curl/8.23.0
+> Proxy-Connection: Keep-Alive
+> 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0< HTTP/1.1 407 Proxy Authentication Required
+< X-Response-Origin: proxy-server
+< 
+* CONNECT tunnel failed, response 407
+* closing connection #0
+curl: (7) CONNECT tunnel failed, response 407
