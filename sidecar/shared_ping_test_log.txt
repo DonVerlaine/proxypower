@@ -2,3 +2,22 @@
 19:10:26 base page http=200
 19:10:26 base: pbB=https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=ILQy... token=Y(len 172)
 19:10:26 hot_proxies=60
+19:15:34 SHARED-PING TEST START
+19:15:36 base page http=200
+19:15:36 base: pbB=https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=VrUy... token=Y(len 172)
+19:15:36 hot_proxies=60
+19:17:55 PING[0] via 103.118.224.19:5678 play=0 w1=0 w2=0
+19:20:15 PING[1] via 124.105.79.237:8080 play=400 w1=0 w2=0
+19:22:04 PING[2] via 181.78.195.137:999 play=400 w1=0 w2=0
+19:24:24 PING[3] via 154.88.129.12:999 play=0 w1=0 w2=0
+19:26:32 PING[4] via 177.234.217.45:999 play=0 w1=0 w2=0
+19:28:53 PING[5] via 110.76.147.26:1111 play=0 w1=0 w2=0
+19:31:12 PING[6] via 160.187.174.201:8080 play=0 w1=0 w2=0
+19:33:30 PING[7] via 157.66.36.103:8080 play=0 w1=0 w2=0
+19:35:49 PING[8] via 179.1.182.22:999 play=0 w1=0 w2=0
+19:38:08 PING[9] via 198.15.30.70:8080 play=0 w1=0 w2=0
+19:40:27 PING[10] via 103.253.127.142:8080 play=0 w1=0 w2=0
+19:42:28 PING[11] via 103.152.148.7:8080 play=0 w1=400 w2=0
+19:44:47 PING[12] via 160.25.237.73:1111 play=0 w1=0 w2=0
+19:47:08 PING[13] via 119.94.125.212:8081 play=0 w1=0 w2=0
+19:49:28 PING[14] via 110.76.147.157:8080 play=0 w1=0 w2=0
