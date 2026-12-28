@@ -144,7 +144,11 @@ class BBApp {
       var txt = File.ReadAllText(Path.Combine(SC, "campaign_status.json"));
       int cnt = Num(txt, "counter");
       if (cnt > 0) lastGood = cnt; else cnt = lastGood;
-      int fired = Num(txt, "fired"), rate = Num(txt, "rate");
+      int fired = Num(txt, "ok"), rate = Num(txt, "rate");
+      try {
+        var ft = File.ReadAllText(Path.Combine(SC, "fleet_status.json"));
+        fired += Num(ft, "totalOk"); rate += Num(ft, "rate");
+      } catch {}
       counterT.Text = cnt.ToString("N0");
       prog.Value = Math.Min(cnt, 95000);
       rateT.Text = rate.ToString("N0");

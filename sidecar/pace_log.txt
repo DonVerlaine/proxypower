@@ -11,3 +11,5 @@
 15:36:08 ESCALATE SESS_PER_PROXY 14->16 restarting engine
 16:40:34 PACE-GUARD START deadline=2AM required=95000
 16:40:35 ok=22 counter=88 pace30=0 need30=5090 hoursLeft=9.3 verdict=BEHIND(1)
+17:10:37 ok=0 counter=88 pace30=0 need30=5379 hoursLeft=8.8 verdict=BEHIND(2)
+17:10:38 ESCALATE SESS_PER_PROXY 1->3 restarting engine

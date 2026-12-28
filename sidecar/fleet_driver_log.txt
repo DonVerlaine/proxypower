@@ -18,3 +18,20 @@
 23:02:09 batch#2 done in 179s
 23:02:09 batch#3 launching sessions=100 maxc=650 freeRam=373MB
 23:02:54   t+30s active=0 done=20
+23:03:49 FLEET DRIVER START batch=600
+23:03:49 batch#1 launching sessions=100 maxc=350 freeRam=354MB
+23:05:27   t+90s active=51 done=0
+23:07:27   t+210s active=66 done=34
+23:11:06   RESULT {"total":100,"ok":34,"playStarts":168}
+23:11:06 batch#1 done in 437s
+23:11:06 batch#2 launching sessions=100 maxc=500 freeRam=485MB
+23:13:12   t+120s active=66 done=4
+23:16:11   t+300s active=42 done=58
+23:16:41   t+330s active=26 done=74
+23:17:11   t+360s active=14 done=86
+23:17:42   t+390s active=12 done=88
+23:18:12   t+420s active=5 done=95
+23:18:42   t+450s active=3 done=97
+23:19:12   t+480s active=2 done=98
+23:20:06 batch#2 done in 540s
+23:21:29 FLEET DRIVER START batch=600
