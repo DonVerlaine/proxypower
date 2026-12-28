@@ -1,0 +1,10 @@
+file:///C:/Users/Don%20Verlaine/Documents/proxypower/sidecar/shared_ping_test.mjs:18
+function extractJson(text, marker) { const i = text.indexOf(marker); if (i < 0) return null; let start = text.indexOf('{', i + marker.length - 1); if (start < 0) return null; let d = 0, inStr = false; for (let j = start; j < text.length; j++) { const ch = text[j]; if (inStr) { if (ch === BS) { j++; continue; } if (ch === Q) inStr = false; continue; } if (ch === Q) inStr = true; else if (ch === '{') d++; else if (ch === '}') { d--; if (d === 0) return text.slice(start, j + 1); } } return null; }
+                                                    ^
+
+TypeError: Cannot read properties of undefined (reading 'indexOf')
+    at extractJson (file:///C:/Users/Don%20Verlaine/Documents/proxypower/sidecar/shared_ping_test.mjs:18:53)
+    at main (file:///C:/Users/Don%20Verlaine/Documents/proxypower/sidecar/shared_ping_test.mjs:41:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.4.0

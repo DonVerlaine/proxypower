@@ -88,7 +88,7 @@ async function main() {
   try { const olog = fs.readFileSync(path.join(SC, 'orchestrator_log.txt'), 'utf8'); const re = /via (\d+\.\d+\.\d+\.\d+:\d+)/g; let m2; while ((m2 = re.exec(olog)) !== null) { const p = m2[1]; if (!burned.has(p)) cands.push(p); } } catch (e) {}
   log('hot_from_log=' + cands.length);
   for (const u of LISTS) { try { const t = await fetch(u, { signal: AbortSignal.timeout(15000) }).then(r => r.text()); let added = 0; for (const raw of t.split(/\r?\n/)) { const p = raw.trim(); if (/^\d+\.\d+\.\d+\.\d+:\d+$/.test(p) && !burned.has(p) && !cands.includes(p)) { cands.push(p); added++; } } log('list ok +' + added + ' src=' + u.slice(8, 50)); } catch (e) { log('list FAIL ' + u.slice(8, 50) + ' ' + String(e).slice(0, 40)); } }
-  cands = [...new Set(cands)]; for (let i = cands.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = cands[i]; cands[i] = cands[j]; cands[j] = t; } cands = cands.filter(p => !hot.includes(p)); cands = hot.concat(cands);
+  cands = [...new Set(cands)];
   for (let i = cands.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = cands[i]; cands[i] = cands[j]; cands[j] = t; }
   log('candidates=' + cands.length);
   let idx = 0, done = 0, lit = 0;

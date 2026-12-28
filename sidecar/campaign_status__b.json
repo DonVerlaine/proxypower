@@ -1,0 +1,11 @@
+{
+ "ts": "2026-12-28T07:04:28.460Z",
+ "fired": 0,
+ "ok": 0,
+ "verified": 21,
+ "tested": 1950,
+ "phase": "firing",
+ "lastRefresh": 1798441332087,
+ "counter": 79,
+ "rate": 0
+}

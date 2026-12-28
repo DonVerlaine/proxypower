@@ -1,0 +1,5 @@
+DEBUG: script start
+DEBUG: types loaded
+DEBUG: form created
+DEBUG: counter label added
+DEBUG: timer started - about to Run

@@ -1,0 +1,20 @@
+07:02:08 awake-lock holder pid=2376
+07:02:08 ORCHESTRATOR START
+07:02:09 list ok len=38084 src=raw.githubusercontent.com/TheSpeedX/PROXY-List/
+07:02:09 list ok len=23598 src=raw.githubusercontent.com/monosans/proxy-list/m
+07:02:09 list ok len=14 src=raw.githubusercontent.com/monosans/proxy-list/m
+07:02:09 list ok len=11654 src=api.proxyscrape.com/v2/?request=displayproxies&
+07:02:09 list ok len=1833 src=www.proxy-list.download/api/v1/get?type=http
+07:02:09 list ok len=2575 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+07:02:09 list ok len=2077 src=raw.githubusercontent.com/mmpx12/proxy-list/mas
+07:02:09 list ok len=2295 src=raw.githubusercontent.com/roosterkid/openproxyl
+07:02:10 list ok len=14 src=raw.githubusercontent.com/clarketm/proxy-lists/
+07:02:10 list ok len=12164607 src=raw.githubusercontent.com/zevtyardt/proxy-list/
+07:02:10 list ok len=382729 src=cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+07:02:10 list ok len=2533 src=raw.githubusercontent.com/zloi-user/hideip.me/m
+07:02:10 list ok len=34647 src=raw.githubusercontent.com/sunny9577/proxy-scrap
+07:02:12 lists refreshed +653037 candidates=653037
+07:02:45 counter=79 fired=0 ok=0 active=2 cands=653037 tested=491 fireq=0 rate/h=0
+07:03:18 counter=79 fired=0 ok=0 active=8 cands=653037 tested=967 fireq=0 rate/h=0
+07:03:53 counter=79 fired=0 ok=0 active=14 cands=653037 tested=1435 fireq=0 rate/h=0
+07:04:27 counter=79 fired=0 ok=0 active=21 cands=653037 tested=1902 fireq=0 rate/h=0

@@ -11,7 +11,8 @@ const TMP = os.tmpdir();
 const SC = 'C:' + BS + 'Users' + BS + 'Don Verlaine' + BS + 'Documents' + BS + 'proxypower' + BS + 'sidecar';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
-const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 80, SCAP = 400, SESS_PER_PROXY = 3, FIRE_CONC = 36, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
+const SUF = process.argv[2] ? '_' + process.argv[2] : '';
+const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 110, SCAP = 400, SESS_PER_PROXY = 8, FIRE_CONC = 36, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
 const RUN_CAP_MS = 13 * 3600 * 1000;
 const LISTS = [
  'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt',
@@ -32,8 +33,8 @@ function extractJson(html, marker) { const i = html.indexOf(marker); if (i < 0) 
 function cpn() { let s2 = ''; const c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'; for (let i = 0; i < 16; i++) s2 += c[Math.floor(Math.random() * c.length)]; return s2; }
 function rnd(a, b) { return a + Math.random() * (b - a); }
 function GetTs() { return new Date().toISOString().slice(11, 19); }
-function log(m) { try { fs.appendFileSync(path.join(SC, 'orchestrator_log.txt'), GetTs() + ' ' + m + '\n'); } catch (e) {} }
-function status(o) { try { fs.writeFileSync(path.join(SC, 'campaign_status.json'), JSON.stringify(Object.assign({ ts: new Date().toISOString() }, o), null, 1)); } catch (e) {} }
+function log(m) { try { fs.appendFileSync(path.join(SC, 'orchestrator_log' + SUF + '.txt'), GetTs() + ' ' + m + '\n'); } catch (e) {} }
+function status(o) { try { fs.writeFileSync(path.join(SC, 'campaign_status' + SUF + '.json'), JSON.stringify(Object.assign({ ts: new Date().toISOString() }, o), null, 1)); } catch (e) {} }
 const S = { fired: 0, ok: 0, verified: 0, tested: 0, phase: 'starting' };
 let stopFiring = false, complete = false;
 const burned = new Set(); const candidateSet = new Set();
