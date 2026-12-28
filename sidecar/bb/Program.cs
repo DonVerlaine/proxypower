@@ -138,10 +138,13 @@ class BBApp {
     double d; return m.Success && double.TryParse(m.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out d) ? (int)d : 0;
   }
 
+  static int lastGood = 0;
   static void Update() {
     try {
       var txt = File.ReadAllText(Path.Combine(SC, "campaign_status.json"));
-      int cnt = Num(txt, "counter"), fired = Num(txt, "fired"), rate = Num(txt, "rate");
+      int cnt = Num(txt, "counter");
+      if (cnt > 0) lastGood = cnt; else cnt = lastGood;
+      int fired = Num(txt, "fired"), rate = Num(txt, "rate");
       counterT.Text = cnt.ToString("N0");
       prog.Value = Math.Min(cnt, 95000);
       rateT.Text = rate.ToString("N0");

@@ -151,7 +151,8 @@ async function main() {
   let lastCounterLog = 0, counter = -1, confirms = 0, confirmStart = 0;
   while (Date.now() - t0 < RUN_CAP_MS) {
     await new Promise(r2 => setTimeout(r2, 30000));
-    counter = await readCounter();
+    const c = await readCounter();
+    if (c >= 0) counter = c;
     S.counter = counter;
     S.phase = stopFiring ? 'draining' : 'firing';
     status(S);

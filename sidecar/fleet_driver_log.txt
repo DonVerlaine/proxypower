@@ -9,3 +9,8 @@
 22:54:21 batch#2 launching sessions=90
 22:55:02   t+30s active=0 done=20
 22:55:33   t+60s active=0 done=35
+22:56:25 FLEET DRIVER START batch=600
+22:56:25 batch#1 launching sessions=90 maxc=350 freeRam=267MB
+22:59:10   RESULT {"total":90,"ok":0,"playStarts":0}
+22:59:10 batch#1 done in 165s
+22:59:10 batch#2 launching sessions=100 maxc=500 freeRam=559MB
