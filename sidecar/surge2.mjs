@@ -11,7 +11,7 @@ const TMP = os.tmpdir();
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const TARGET = 'eBkBodAO9a8';
 const WATCH = 'https://www.youtube.com/watch?v=' + TARGET;
-const GOAL_OK = 12, SESSION_CAP = 8;
+const GOAL_OK = 20, SESSION_CAP = 8;
 function extractJson(html, marker) { const i = html.indexOf(marker); if (i < 0) return null; let start = html.indexOf('{', i + marker.length - 1); if (start < 0) return null; let d = 0, inStr = false; for (let j = start; j < html.length; j++) { const ch = html[j]; if (inStr) { if (ch === BS) { j++; continue; } if (ch === Q) inStr = false; continue; } if (ch === Q) inStr = true; else if (ch === '{') d++; else if (ch === '}') { d--; if (d === 0) return html.slice(start, j + 1); } } return null; }
 function cpn() { let s2 = ''; const c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'; for (let i = 0; i < 16; i++) s2 += c[Math.floor(Math.random() * c.length)]; return s2; }
 function jarFromCookies(cookies, domainFlag) {
@@ -40,7 +40,7 @@ async function curlPings(proxy, jar, pbB, wtB, token, tag) {
     return { status, body };
   }
   const bfile = path.join(TMP, 'sg2b_' + tag + '.txt');
-  fs.writeFileSync(bfile, 'session_token=' + encodeURIComponent(token));
+  fs.writeFileSync(bfile, 'session_token=');
   const hdrs = [['content-type', 'application/x-www-form-urlencoded'], ['user-agent', UA], ['origin', 'https://www.youtube.com'], ['referer', WATCH]];
   const tail = (c, rt, lact) => 'cpn=' + tag + '&ver=2&cmt=' + c + '&fmt=398&fs=0&rt=' + rt + '&euri&lact=' + lact + '&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&mos=0';
   const r1 = await curl('POST', pbB + (pbB.includes('?') ? '&' : '?') + tail('0.02', '6.100', 6200), { headers: hdrs, bodyFile: bfile });

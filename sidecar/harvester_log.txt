@@ -1,0 +1,21 @@
+03:36:47 HARVEST START fired=0 ok=0
+03:36:50 counter=74
+03:44:39 HARVEST START fired=0 ok=0
+03:44:41 counter=77
+03:49:27 HV2 START fired=0 ok=0
+03:49:27 initial queue=10
+03:49:59 counter=77 fired=10 ok=0 active=6 queue=0
+03:50:02 fired=10 ok=0 active=5 queue=0 last=page0
+03:50:09 fired=10 ok=0 active=4 queue=0 last=page0
+03:50:09 fired=10 ok=0 active=3 queue=0 last=page0
+03:50:23 fired=10 ok=0 active=2 queue=0 last=page0
+03:50:32 counter=77 fired=10 ok=0 active=2 queue=0
+03:51:04 counter=77 fired=10 ok=0 active=2 queue=0
+03:51:36 counter=77 fired=10 ok=0 active=2 queue=0
+03:52:08 counter=77 fired=10 ok=0 active=2 queue=0
+03:52:40 counter=77 fired=10 ok=0 active=2 queue=0
+03:52:51 fired=10 ok=0 active=1 queue=0 last=play204/w0,0,204
+03:53:12 counter=77 fired=10 ok=0 active=1 queue=0
+03:53:43 fired=10 ok=1 active=0 queue=0 last=play204/w204,204,204,204,0
+03:53:44 counter=77 fired=10 ok=1 active=0 queue=0
+03:53:44 refill: running scout

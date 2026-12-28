@@ -1,0 +1,81 @@
+{
+ "base_proxy": "160.19.18.173:3125",
+ "base": {
+  "pbB": "https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=1NUxa7OtLaSojuMP9ZWyuA4&fexp=&ns=yt&plid=AAZjqS0Njpzke22D&el=detailpage&len=177&of=29JfWt3VWi3ZrjViFB0SRg&vm=CAIQABgEOjJBRWE2cmwtbFByVGt0MVpHTFlwYi1Gb1UtN2RXMHVBVURNNjAwUzl4Y3dpMnlLWnJLQWJaQUoyUzZPajhFdXBEUDZpNk9jbktfemwtUC1DamVHOHFyR0tZRGVxV2QyTW9EOUNSdWZRc0psTnRTZXg0RjdGUm9QME0yLTVCUEdCQ0NzUnVIV3J4NlZTYm9RuAEB",
+  "wtB": "https://s.youtube.com/api/stats/watchtime?cl=1051139811&docid=eBkBodAO9a8&ei=1NUxa7OtLaSojuMP9ZWyuA4&fexp=&ns=yt&plid=AAZjqS0Njpzke22D&el=detailpage&len=177&of=29JfWt3VWi3ZrjViFB0SRg&vm=CAIQABgEOjJBRWE2cmwtbFByVGt0MVpHTFlwYi1Gb1UtN2RXMHVBVURNNjAwUzl4Y3dpMnlLWnJLQWJaQUoyUzZPajhFdXBEUDZpNk9jbktfemwtUC1DamVHOHFyR0tZRGVxV2QyTW9EOUNSdWZRc0psTnRTZXg0RjdGUm9QME0yLTVCUEdCQ0NzUnVIV3J4NlZTYm9RuAEB"
+ },
+ "sessions": [
+  {
+   "idx": 1,
+   "proxy": "160.19.18.29:8080",
+   "cpn": "V1Sok9qLLCFjLx61",
+   "play": "E",
+   "w1": "E",
+   "w2": "204"
+  },
+  {
+   "idx": 2,
+   "proxy": "191.97.8.101:3128",
+   "cpn": "ecMwdvlKWlGtW6Ol",
+   "play": "E",
+   "w1": "204",
+   "w2": "204"
+  },
+  {
+   "idx": 3,
+   "proxy": "45.5.57.58:999",
+   "cpn": "1gVJLKcyXFxlBcZ9",
+   "play": "E",
+   "w1": "E",
+   "w2": "E"
+  },
+  {
+   "idx": 4,
+   "proxy": "110.74.206.40:8181",
+   "cpn": "j0dAW54AqL_MxVF5",
+   "play": "204",
+   "w1": "E",
+   "w2": "E"
+  },
+  {
+   "idx": 5,
+   "proxy": "201.4.65.190:8080",
+   "cpn": "R6IgmEyvbEdfNo31",
+   "play": "E",
+   "w1": "E",
+   "w2": "204"
+  },
+  {
+   "idx": 6,
+   "proxy": "201.219.194.114:8080",
+   "cpn": "YkKGrxY6lHbmPWc0",
+   "play": "E",
+   "w1": "E",
+   "w2": "E"
+  },
+  {
+   "idx": 7,
+   "proxy": "209.14.109.213:999",
+   "cpn": "Gz1kGpxt65YPQrsJ",
+   "play": "E",
+   "w1": "E",
+   "w2": "E"
+  },
+  {
+   "idx": 8,
+   "proxy": "163.128.32.26:8080",
+   "cpn": "k9TcB3AlohhhxhCE",
+   "play": "E",
+   "w1": "E",
+   "w2": "E"
+  },
+  {
+   "idx": 9,
+   "proxy": "175.106.14.126:3128",
+   "cpn": "kAMGEunQ4SexQJIJ",
+   "play": "E",
+   "w1": "E",
+   "w2": "E"
+  }
+ ]
+}

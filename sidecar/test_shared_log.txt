@@ -1,0 +1,14 @@
+BASE-PAGE 160.19.18.173:3125 -> 200
+BASE OK via 160.19.18.173:3125
+pbB: https://s.youtube.com/api/stats/playback?cl=1051139811&docid=eBkBodAO9a8&ei=1NUxa7OtLaSojuMP9ZWyuA4&fexp=&ns=yt&plid=AAZ...
+PING[1] 160.19.18.29:8080 play=E w1=E w2=204
+PING[2] 191.97.8.101:3128 play=E w1=204 w2=204
+PING[3] 45.5.57.58:999 play=E w1=E w2=E
+PING[4] 110.74.206.40:8181 play=204 w1=E w2=E
+PING[5] 201.4.65.190:8080 play=E w1=E w2=204
+PING[6] 201.219.194.114:8080 play=E w1=E w2=E
+PING[7] 209.14.109.213:999 play=E w1=E w2=E
+PING[8] 163.128.32.26:8080 play=E w1=E w2=E
+PING[9] 175.106.14.126:3128 play=E w1=E w2=E
+SHARED-PING DONE fired=9
+TESTS_DONE 
