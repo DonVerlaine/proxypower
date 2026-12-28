@@ -1,18 +1,18 @@
 name: campaign
 on:
   schedule:
-    - cron: '47 0 23 12 *'
+    - cron: '23 */6 * * *'
   workflow_dispatch: {}
+concurrency:
+  group: campaign
+  cancel-in-progress: false
 jobs:
-  spike:
+  cloud-campaign:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: sidecar
-    timeout-minutes: 240
-    strategy:
-      matrix:
-        shard: [1, 2, 3]
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,34 +21,45 @@ jobs:
       - run: npm install --no-audit --no-fund
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      - run: node fleet.mjs --run 7100 --window 180
-        env:
-          MAXC: '450'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: spike-report-shard-${{ matrix.shard }}
-          path: sidecar/selftest_report.json
-  verify:
-    needs: spike
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    defaults:
-      run:
-        working-directory: sidecar
-    timeout-minutes: 150
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-      - run: node poller.mjs --watch 90
-        env:
-          FLOOR: '55'
-      - name: commit proof log
+      - name: cap file (no local governor on cloud)
+        run: echo '{"cap":1200,"ts":"boot"}' > maxc_cap.json
+      - name: start harvester
         run: |
-          git config user.name "spike-bot"
-          git config user.email "bot@donverlaine.local"
-          git add proof_log.csv || true
-          git commit -m "proof log" || echo nothing-to-commit
-          git push
+          nohup node orchestrator.mjs > orch_boot.log 2>&1 &
+          echo "harvester pid $!"
+      - name: wait for pool to fill
+        run: |
+          for i in $(seq 1 60); do
+            if [ -f pool_live.json ]; then
+              n=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('pool_live.json','utf8')).length)}catch(e){console.log(0)}")
+              echo "pool=$n"
+              if [ "$n" -ge 200 ]; then echo "pool ready"; break; fi
+            fi
+            sleep 30
+          done
+      - name: start fleet driver
+        run: |
+          nohup node fleet_driver.mjs > driver_boot.log 2>&1 &
+          echo "driver pid $!"
+      - name: monitor 5h
+        run: |
+          for i in $(seq 1 30); do
+            sleep 600
+            echo "--- t+$((i*10))min ---"
+            tail -n 3 orchestrator_log.txt || true
+            tail -n 3 fleet_driver_log.txt || true
+            cat fleet_status.json 2>/dev/null || true
+            node -e "try{const s=JSON.parse(require('fs').readFileSync('campaign_status.json','utf8'));console.log('counter='+s.counter+' verified='+s.verified+' ok='+s.ok)}catch(e){}"
+          done
+      - name: upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-logs
+          path: |
+            sidecar/orchestrator_log.txt
+            sidecar/fleet_driver_log.txt
+            sidecar/fleet_status.json
+            sidecar/selftest_report.json
+            sidecar/campaign_status.json
+            sidecar/pool_live.json

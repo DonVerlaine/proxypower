@@ -12496,3 +12496,20 @@
 23:17:51 counter=90 fired=177 ok=23 active=0 cands=669315 tested=66000 fireq=0 rate/h=1505 lite[xsrf=0 api=0 err=0 last=-]
 23:18:26 counter=90 fired=177 ok=23 active=0 cands=669315 tested=71351 fireq=0 rate/h=1389 lite[xsrf=0 api=0 err=0 last=-]
 23:19:57 counter=90 fired=177 ok=23 active=0 cands=669315 tested=82669 fireq=0 rate/h=1159 lite[xsrf=0 api=0 err=0 last=-]
+23:21:46 counter=90 fired=177 ok=23 active=0 cands=669315 tested=94840 fireq=0 rate/h=968 lite[xsrf=0 api=0 err=0 last=-]
+23:22:46 counter=90 fired=177 ok=23 active=0 cands=669315 tested=102099 fireq=0 rate/h=886 lite[xsrf=0 api=0 err=0 last=-]
+23:23:35 counter=90 fired=177 ok=23 active=0 cands=669315 tested=108183 fireq=0 rate/h=830 lite[xsrf=0 api=0 err=0 last=-]
+23:24:07 counter=90 fired=177 ok=23 active=1 cands=669315 tested=115613 fireq=0 rate/h=796 lite[xsrf=0 api=0 err=0 last=-]
+23:24:36 FIRED sess#180 via 102.0.25.36:8080 use#3
+23:24:39 counter=90 fired=180 ok=24 active=0 cands=669315 tested=123565 fireq=0 rate/h=779 lite[xsrf=0 api=0 err=0 last=-]
+23:25:12 counter=90 fired=180 ok=24 active=0 cands=669315 tested=130596 fireq=0 rate/h=749 lite[xsrf=0 api=0 err=0 last=-]
+23:25:46 counter=90 fired=180 ok=24 active=0 cands=669315 tested=138559 fireq=0 rate/h=721 lite[xsrf=0 api=0 err=0 last=-]
+23:26:19 counter=90 fired=180 ok=24 active=0 cands=669315 tested=144678 fireq=0 rate/h=696 lite[xsrf=0 api=0 err=0 last=-]
+23:26:45 FIRED sess#181 via 45.198.20.192:3125 use#1
+23:26:47 FIRED sess#182 via 45.198.20.192:3125 use#2
+23:26:51 counter=90 fired=182 ok=26 active=1 cands=669315 tested=152672 fireq=0 rate/h=680 lite[xsrf=0 api=0 err=0 last=-]
+23:26:51 FIRED sess#183 via 45.198.20.192:3125 use#3
+23:27:46 counter=90 fired=183 ok=27 active=0 cands=669315 tested=160441 fireq=0 rate/h=647 lite[xsrf=0 api=0 err=0 last=-]
+23:28:13 unhandledRejection TypeError: Invalid URL
+23:30:34 unhandledRejection TypeError: Invalid URL
+23:31:03 counter=90 fired=183 ok=27 active=0 cands=669315 tested=177706 fireq=0 rate/h=542 lite[xsrf=0 api=0 err=0 last=-]

@@ -35,3 +35,8 @@
 23:19:12   t+480s active=2 done=98
 23:20:06 batch#2 done in 540s
 23:21:29 FLEET DRIVER START batch=600
+23:24:02 batch#1 launching sessions=60 maxc=250 freeRam=438MB
+23:24:37   t+30s active=20 done=0
+23:26:37   t+150s active=58 done=2
+23:29:07   t+300s active=20 done=40
+23:29:37   t+330s active=10 done=50

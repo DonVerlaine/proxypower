@@ -1,14 +1,15 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { execFile, spawn } from 'child_process';
 import { promisify } from 'util';
 import { ProxyAgent } from 'undici';
 const xfile = promisify(execFile);
 const BS = String.fromCharCode(92); const Q = String.fromCharCode(34);
-const CURL = 'C:' + BS + BS + 'Windows' + BS + 'System32' + BS + 'curl.exe';
+const CURL = process.platform === 'win32' ? 'C:' + BS + 'Windows' + BS + 'System32' + BS + 'curl.exe' : 'curl';
 const TMP = os.tmpdir();
-const SC = 'C:' + BS + 'Users' + BS + 'Don Verlaine' + BS + 'Documents' + BS + 'proxypower' + BS + 'sidecar';
+const SC = path.dirname(fileURLToPath(import.meta.url));
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
 const SUF = process.argv[2] ? '_' + process.argv[2] : '';

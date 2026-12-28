@@ -1,7 +1,8 @@
 import fs from 'fs';
-import { spawn } from 'child_process';
 import path from 'path';
-const SC = 'C:' + String.fromCharCode(92) + 'Users' + String.fromCharCode(92) + 'Don Verlaine' + String.fromCharCode(92) + 'Documents' + String.fromCharCode(92) + 'proxypower' + String.fromCharCode(92) + 'sidecar';
+import { fileURLToPath } from 'url';
+import { spawn } from 'child_process';
+const SC = path.dirname(fileURLToPath(import.meta.url));
 const POOL = path.join(SC, 'pool_live.json');
 const CFG = path.join(SC, 'config.free_live.json');
 const LOG = path.join(SC, 'fleet_driver_log.txt');
