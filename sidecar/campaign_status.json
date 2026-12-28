@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-28T19:54:24.861Z",
- "fired": 131,
- "ok": 16,
- "verified": 113,
- "tested": 25400,
+ "ts": "2026-12-28T20:03:54.670Z",
+ "fired": 223,
+ "ok": 48,
+ "verified": 151,
+ "tested": 28050,
  "phase": "firing",
- "lastRefresh": 1798487139319,
+ "lastRefresh": 1798487673068,
  "counter": 87,
- "rate": 843
+ "rate": 1413
 }

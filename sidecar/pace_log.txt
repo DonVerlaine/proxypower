@@ -1,0 +1,2 @@
+13:54:30 PACE-GUARD START deadline=2AM required=95000
+13:54:31 ok=0 counter=0 pace30=0 need30=3928 hoursLeft=12.1 verdict=BEHIND(1)

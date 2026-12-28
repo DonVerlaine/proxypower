@@ -2,7 +2,7 @@ $sc = Split-Path -Parent $MyInvocation.MyCommand.Path
 $deadline = Get-Date '2026-12-29 02:00'
 $log = Join-Path $sc 'pace_log.txt'
 function Log($m) { Add-Content $log ("{0} {1}" -f (Get-Date -Format 'HH:mm:ss'), $m) }
-$lastOk = -1; $behindStreak = 0
+$lastOk = -1; $behindStreak = 0; $ramStreak = 0
 Log ("PACE-GUARD START deadline=2AM required=95000")
 while ($true) {
   try {
@@ -27,6 +27,24 @@ while ($true) {
       Start-Sleep -Seconds 3
       Start-Process -FilePath 'node.exe' -ArgumentList 'orchestrator.mjs' -WorkingDirectory $sc -WindowStyle Hidden
       $lastOk = -1; $behindStreak = 0
+    }
+    $os = Get-CimInstance Win32_OperatingSystem
+    $freeGB = [math]::Round($os.FreePhysicalMemory/1MB,2)
+    if ($freeGB -lt 0.25) { $ramStreak++ } else { $ramStreak = 0 }
+    if ($ramStreak -ge 2) {
+      $f2 = Join-Path $sc 'orchestrator.mjs'
+      $s2 = [IO.File]::ReadAllText($f2)
+      $m2 = [regex]::Match($s2, 'FIRE_CONC = (\d+)')
+      $curC = [int]$m2.Groups[1].Value
+      if ($curC -gt 240) {
+        $newC = $curC - 80
+        [IO.File]::WriteAllText($f2, $s2.Replace($m2.Value, 'FIRE_CONC = ' + $newC))
+        Log ("RAM-THROTTLE free=" + $freeGB + "GB FIRE_CONC " + $curC + "->" + $newC + " restarting engine")
+        Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*orchestrator.mjs*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -EA SilentlyContinue }
+        Start-Sleep -Seconds 3
+        Start-Process -FilePath 'node.exe' -ArgumentList 'orchestrator.mjs' -WorkingDirectory $sc -WindowStyle Hidden
+        $lastOk = -1; $ramStreak = 0
+      }
     }
   } catch { Log ("ERR " + $_.Exception.Message) }
   Start-Sleep -Seconds 1800
