@@ -1,0 +1,11 @@
+[main 7c1d686] wave1 (real free proxies): 8/8 OK 32 playStarts 336KB/sess; counter 63 flickering 67; f68 daemon watching floor 68
+ 14 files changed, 787 insertions(+), 253 deletions(-)
+ create mode 100644 gitlog14.txt
+ create mode 100644 sidecar/floor68_daemon.ps1
+ create mode 100644 sidecar/floor68_log.txt
+ create mode 100644 sidecar/wave1_err.txt
+ create mode 100644 sidecar/wave1_out.txt
+ create mode 100644 sidecar/wave1_pool.txt
+To https://github.com/DonVerlaine/proxypower.git
+   6f79f0b..7c1d686  main -> main
+PUSH_DONE 
