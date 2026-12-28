@@ -12220,3 +12220,16 @@
 22:14:18 FIRED sess#23 via 178.208.90.178:3128 use#1
 22:14:21 FIRED sess#25 via 49.48.105.117:8080 use#1
 22:14:54 counter=88 fired=42 ok=12 active=0 cands=669617 tested=11393 fireq=0 rate/h=1808 lite[xsrf=0 api=0 err=0 last=-]
+22:15:48 counter=88 fired=42 ok=12 active=0 cands=669617 tested=18131 fireq=0 rate/h=1100 lite[xsrf=0 api=0 err=0 last=-]
+22:16:20 counter=88 fired=44 ok=12 active=2 cands=669617 tested=23860 fireq=0 rate/h=933 lite[xsrf=0 api=0 err=0 last=-]
+22:16:28 FIRED sess#46 via 201.165.162.194:999 use#1
+22:16:56 counter=88 fired=47 ok=13 active=0 cands=669617 tested=31207 fireq=0 rate/h=822 lite[xsrf=0 api=0 err=0 last=-]
+22:17:34 counter=88 fired=47 ok=13 active=0 cands=669617 tested=35749 fireq=0 rate/h=694 lite[xsrf=0 api=0 err=0 last=-]
+22:18:05 counter=-1 fired=48 ok=13 active=4 cands=669617 tested=40801 fireq=0 rate/h=629 lite[xsrf=0 api=0 err=0 last=-]
+22:18:10 FIRED sess#52 via 102.244.78.61:8088 use#1
+22:18:44 counter=-1 fired=61 ok=14 active=0 cands=669617 tested=53182 fireq=0 rate/h=700 lite[xsrf=0 api=0 err=0 last=-]
+22:19:16 counter=88 fired=61 ok=14 active=0 cands=669617 tested=59227 fireq=0 rate/h=635 lite[xsrf=0 api=0 err=0 last=-]
+22:19:59 counter=88 fired=61 ok=14 active=0 cands=669617 tested=66118 fireq=0 rate/h=566 lite[xsrf=0 api=0 err=0 last=-]
+22:21:00 counter=88 fired=61 ok=14 active=0 cands=669617 tested=74318 fireq=0 rate/h=488 lite[xsrf=0 api=0 err=0 last=-]
+22:22:36 counter=87 fired=61 ok=14 active=0 cands=669617 tested=84779 fireq=0 rate/h=403 lite[xsrf=0 api=0 err=0 last=-]
+22:27:18 counter=88 fired=61 ok=14 active=0 cands=669617 tested=109541 fireq=0 rate/h=265 lite[xsrf=0 api=0 err=0 last=-]

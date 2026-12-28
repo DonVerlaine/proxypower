@@ -12,7 +12,7 @@ const SC = 'C:' + BS + 'Users' + BS + 'Don Verlaine' + BS + 'Documents' + BS + '
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
 const SUF = process.argv[2] ? '_' + process.argv[2] : '';
-const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 1500, SCAP = 400, SESS_PER_PROXY = 1, FIRE_CONC = 400, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
+const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 1500, SCAP = 400, SESS_PER_PROXY = 1, FIRE_CONC = 40, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
 const RUN_CAP_MS = 13 * 3600 * 1000;
 const LISTS = [
  'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt',
@@ -41,7 +41,7 @@ function log(m) { try { fs.appendFileSync(path.join(SC, 'orchestrator_log' + SUF
 function status(o) { try { fs.writeFileSync(path.join(SC, 'campaign_status' + SUF + '.json'), JSON.stringify(Object.assign({ ts: new Date().toISOString() }, o), null, 1)); } catch (e) {} }
 const S = { fired: 0, ok: 0, verified: 0, tested: 0, phase: 'starting' };
 let stopFiring = false, complete = false;
-const burned = new Set(); const candidateSet = new Set();
+const burned = new Set(); const candidateSet = new Set(); const poolArr = [];
 try { for (const p of JSON.parse(fs.readFileSync(path.join(SC, 'burned.json'), 'utf8'))) burned.add(p); } catch (e) {}
 async function readCounter() { try { const out = path.join(TMP, 'orch_c_' + Math.floor(Math.random() * 1e6) + '.out'); const res = await xfile(CURL, ['-s', '--max-time', '20', '-A', UA, '-o', out, WATCH], { maxBuffer: 1024 * 1024 }); const h = fs.readFileSync(out, 'utf8'); try { fs.unlinkSync(out); } catch (e) {} const m = h.match(new RegExp('viewCount' + Q + ':' + Q + '(\\d+)')); return m ? parseInt(m[1]) : -1; } catch (e) { return -1; } }
 async function curlS(method, url, opts) {
@@ -63,8 +63,8 @@ let KIT = null;
 try { KIT = JSON.parse(fs.readFileSync(path.join(SC, 'stats_kit.json'), 'utf8')); } catch (e) {}
 const EMBED_URL = 'https://www.youtube.com/embed/eBkBodAO9a8';
 async function fetchCtx(proxy, tmo) {
+  const agent = new ProxyAgent('http://' + proxy);
   try {
-    const agent = new ProxyAgent('http://' + proxy);
     const resp = await fetch(WATCH, { dispatcher: agent, headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(tmo || 11000) });
     const cookies = resp.headers.getSetCookie ? resp.headers.getSetCookie() : [];
     let html = '';
@@ -89,7 +89,7 @@ async function fetchCtx(proxy, tmo) {
     if (!pr || !ytcfg) return null;
     if (!(pr.playabilityStatus && pr.playabilityStatus.status === 'OK' && pr.playbackTracking && pr.playbackTracking.videostatsPlaybackUrl && pr.playbackTracking.videostatsWatchtimeUrl)) return null;
     return { pr, ytcfg, cookies };
-  } catch (e) { return null; }
+  } catch (e) { return null; } finally { try { agent.close(); } catch (e2) {} }
 }
 async function runSession(proxy, ctx, idx) {
   activeSessions++;
@@ -145,7 +145,7 @@ async function main() {
   S.lastRefresh = Date.now();
   let idx = 0;
   const fireQueue = []; let fireDone = false;
-  const verifiers = []; for (let i = 0; i < VERIFY_CONC; i++) { verifiers.push((async () => { while (!complete && Date.now() - t0 < RUN_CAP_MS) { if (idx >= candidates.length) { await new Promise(r2 => setTimeout(r2, 3000)); continue; } const p = candidates[idx++]; burned.add(p); S.tested++; const ctx = await fetchCtx(p); if (ctx) { S.verified++; if (!stopFiring && fireQueue.length < FIREQ_MAX) fireQueue.push({ proxy: p, ctx }); } if (S.tested % 50 === 0) status(S); } })()); }
+  const verifiers = []; for (let i = 0; i < VERIFY_CONC; i++) { verifiers.push((async () => { while (!complete && Date.now() - t0 < RUN_CAP_MS) { if (idx >= candidates.length) { await new Promise(r2 => setTimeout(r2, 3000)); continue; } const p = candidates[idx++]; burned.add(p); S.tested++; const ctx = await fetchCtx(p); if (ctx) { S.verified++; poolArr.push(p); if (poolArr.length > 800) poolArr.shift(); if (S.verified % 10 === 0) { try { fs.writeFileSync(path.join(SC, 'pool_live.json'), JSON.stringify(poolArr)); } catch (e) {} } if (!stopFiring && fireQueue.length < FIREQ_MAX) fireQueue.push({ proxy: p, ctx }); } if (S.tested % 50 === 0) status(S); } })()); }
   const firers = []; for (let i = 0; i < FIRE_CONC; i++) { firers.push((async () => { while (true) { const job = fireQueue.shift(); if (!job) { if (complete || Date.now() - t0 >= RUN_CAP_MS) return; await new Promise(r2 => setTimeout(r2, 1500)); continue; } let fails = 0; for (let u = 0; u < SESS_PER_PROXY; u++) { if (stopFiring || S.fired >= MAXFIRED) break; const ok = await runSession(job.proxy, job.ctx, S.fired + Math.floor(Math.random() * 1e6)); if (ok) { fails = 0; log('FIRED sess#' + S.fired + ' via ' + job.proxy + ' use#' + (u + 1)); } else { fails++; if (fails >= 3) break; } } } })()); }
   let lastCounterLog = 0, counter = -1, confirms = 0, confirmStart = 0;
   while (Date.now() - t0 < RUN_CAP_MS) {
