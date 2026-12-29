@@ -3,3 +3,5 @@ sidecar/campaign_status.json
 sidecar/pool_live.json
 sidecar/fired_lifetime.json
 sidecar/gui_tick.txt
+sidecar/fleet_driver_log.txt
+sidecar/orchestrator_log.txt
