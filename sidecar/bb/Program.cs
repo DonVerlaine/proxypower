@@ -142,14 +142,14 @@ class BBApp {
       var txt = File.ReadAllText(Path.Combine(SC, "campaign_status.json"));
       int cnt = Num(txt, "counter");
       if (cnt > 0) lastGood = cnt; else cnt = lastGood;
-      int fired = Num(txt, "ok"), rate = Num(txt, "rate");
+      int fired = Num(txt, "fired"), rate = Num(txt, "rate");
       try {
         var ft = File.ReadAllText(Path.Combine(SC, "fleet_status.json"));
         var fts = Regex.Match(ft, "\"ts\"\\s*:\\s*\"([^\"]+)\"");
         DateTime fdt; bool fFresh = false;
         if (fts.Success && DateTime.TryParse(fts.Groups[1].Value, null, System.Globalization.DateTimeStyles.RoundtripKind, out fdt))
           fFresh = (DateTime.UtcNow - fdt.ToUniversalTime()).TotalMinutes < 30;
-        if (fFresh) { fired += Num(ft, "totalOk"); rate += Num(ft, "rate"); }
+        if (fFresh) { int fs = Num(ft, "totalSessions"); if (fs > fired) fired = fs; if (rate == 0) rate = Num(ft, "rate"); }
       } catch {}
       counterT.Text = cnt.ToString("N0");
       prog.Value = Math.Min(cnt, 95000);
