@@ -2,3 +2,4 @@ sidecar/fleet_status.json
 sidecar/campaign_status.json
 sidecar/pool_live.json
 sidecar/fired_lifetime.json
+sidecar/gui_tick.txt
