@@ -23,8 +23,11 @@ jobs:
       - run: npm install --no-audit --no-fund
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      - name: cap file (no local governor on cloud)
-        run: echo '{"cap":1200,"ts":"boot"}' > maxc_cap.json
+      - name: cap file + untrack runtime mirrors (conflict-proof publish)
+        run: |
+          echo '{"cap":1500,"ts":"boot"}' > maxc_cap.json
+          git rm -q --cached sidecar/fleet_status.json sidecar/campaign_status.json sidecar/pool_live.json 2>/dev/null || true
+          printf 'sidecar/fleet_status.json\nsidecar/campaign_status.json\nsidecar/pool_live.json\n' >> .git/info/exclude
       - name: start harvester
         run: |
           nohup node orchestrator.mjs > orch_boot.log 2>&1 &
@@ -49,6 +52,8 @@ jobs:
           git config user.email "action@github.com"
           for i in $(seq 1 150); do
             sleep 120
+            # sync FIRST so a forced reset can never eat the fresh metrics file
+            git pull --rebase --autostash -q 2>/dev/null || { git rebase --abort -q 2>/dev/null; git fetch -q origin; git reset --hard -q origin/main; }
             node -e "
               const fs=require('fs');
               let f={},o={};
@@ -71,12 +76,10 @@ jobs:
               console.log('METRICS '+JSON.stringify(m));
             " || echo "metrics step errored (nonfatal)"
             echo "--- t+$((i*2))min ---"
-            tail -n 3 orchestrator_log.txt || true
             tail -n 3 fleet_driver_log.txt || true
-            git pull --rebase --autostash -q || echo "pull skipped"
-            git add cloud_metrics.json || true
-            git commit -m "metrics t+$((i*2))m [skip ci]" -q || true
-            git push -q || (git pull --rebase --autostash -q && git push -q) || echo "push deferred"
+            git add cloud_metrics.json 2>/dev/null || true
+            git commit -q -m "metrics t+$((i*2))m [skip ci]" 2>/dev/null || true
+            git push -q 2>/dev/null || { git pull --rebase --autostash -q 2>/dev/null; git push -q 2>/dev/null; } || echo "push deferred"
           done
       - name: upload artifacts
         if: always()
