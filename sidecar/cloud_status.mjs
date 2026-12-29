@@ -12,7 +12,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const STATUS = path.join(SC, 'campaign_status.json');
 const METRICS_URL = 'https://raw.githubusercontent.com/DonVerlaine/proxypower/main/sidecar/cloud_metrics.json';
 let lastCounter = 0;
-let lastMetrics = { sessions: 0, ok: 0, batches: 0, rate: 0, ts: '', min: 0 };
+let lastMetrics = { sessions: 0, ok: 0, batches: 0, rate: 0, ts: '', min: 0, logTail: '' };
 function atomicWrite(obj) {
   try {
     const tmp = STATUS + '.tmp';
@@ -29,7 +29,7 @@ function snap() {
     verified: 0,
     tested: 0,
     rate: 0,
-    phase: 'cloud - batches=' + lastMetrics.batches + ' - t+' + lastMetrics.min + 'm',
+    phase: 'cloud t+' + lastMetrics.min + 'm batches=' + lastMetrics.batches + (lastMetrics.logTail ? ' >> ' + String(lastMetrics.logTail).replace(/[^\x20-\x7E]/g, ' ').slice(0, 80) : ''),
     engine: 'github-runner'
   };
 }
@@ -67,7 +67,7 @@ async function pollMetrics() {
     const ageMs = j.ts ? Date.now() - Date.parse(j.ts) : Infinity;
     if (ageMs < 26 * 60 * 1000) lastMetrics = {
       sessions: j.sessions || 0, ok: j.ok || 0, batches: j.batches || 0,
-      rate: j.rate || 0, ts: j.ts || '', min: j.min || 0
+      rate: j.rate || 0, ts: j.ts || '', min: j.min || 0, logTail: j.logTail || ''
     };
   } catch (e) {}
 }

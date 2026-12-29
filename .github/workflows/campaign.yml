@@ -60,11 +60,12 @@ jobs:
               let lastResult=null;try{if(rm)lastResult=JSON.parse(rm[1])}catch(e){}
               const m={ts:new Date().toISOString(),
                 counter:o.counter||0,
-                sessions:f.totalSessions||(lastResult?lastResult.total:0)||0,
-                ok:f.totalOk||(lastResult?lastResult.ok:0)||0,
+                sessions:(f.totalSessions||0)+(o.fired||0),
+                ok:(f.totalOk||0)+(o.ok||0),
                 batches:f.batches||0,
-                rate:f.rate||0,
+                rate:(f.rate||0)+(o.rate||0),
                 verified:(typeof o.verified==='number'?o.verified:0),
+                logTail:drv.split('\n').filter(Boolean).slice(-3).join(' | '),
                 min:$((i*2))};
               fs.writeFileSync('cloud_metrics.json',JSON.stringify(m,null,1));
               console.log('METRICS '+JSON.stringify(m));
