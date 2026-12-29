@@ -49,6 +49,7 @@ jobs:
         run: |
           git config user.name "cloud-campaign"
           git config user.email "action@github.com"
+          set +e
           for i in $(seq 1 150); do
             sleep 120
             # sync FIRST so a forced reset can never eat the fresh metrics file
