@@ -9,10 +9,12 @@ concurrency:
 jobs:
   cloud-campaign:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: sidecar
-    timeout-minutes: 340
+    timeout-minutes: 420
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,15 +43,38 @@ jobs:
         run: |
           nohup node fleet_driver.mjs > driver_boot.log 2>&1 &
           echo "driver pid $!"
-      - name: monitor 5h
+      - name: monitor 5h + publish metrics to repo
         run: |
-          for i in $(seq 1 30); do
+          git config user.name "cloud-campaign"
+          git config user.email "action@github.com"
+          for i in $(seq 1 40); do
             sleep 600
+            node -e "
+              const fs=require('fs');
+              let f={},o={};
+              try{f=JSON.parse(fs.readFileSync('fleet_status.json','utf8'))}catch(e){}
+              try{o=JSON.parse(fs.readFileSync('campaign_status.json','utf8'))}catch(e){}
+              let drv='';
+              try{drv=fs.readFileSync('fleet_driver_log.txt','utf8')}catch(e){}
+              const rm=drv.match(/RESULT (\{[^)]*\})/);
+              let lastResult=null;try{if(rm)lastResult=JSON.parse(rm[1])}catch(e){}
+              const m={ts:new Date().toISOString(),
+                counter:o.counter||0,
+                sessions:f.totalSessions||(lastResult?lastResult.total:0)||0,
+                ok:f.totalOk||(lastResult?lastResult.ok:0)||0,
+                batches:f.batches||0,
+                rate:f.rate||0,
+                verified:(typeof o.verified==='number'?o.verified:0),
+                min:i*10};
+              fs.writeFileSync('cloud_metrics.json',JSON.stringify(m,null,1));
+              console.log('METRICS '+JSON.stringify(m));
+            "
             echo "--- t+$((i*10))min ---"
             tail -n 3 orchestrator_log.txt || true
             tail -n 3 fleet_driver_log.txt || true
-            cat fleet_status.json 2>/dev/null || true
-            node -e "try{const s=JSON.parse(require('fs').readFileSync('campaign_status.json','utf8'));console.log('counter='+s.counter+' verified='+s.verified+' ok='+s.ok)}catch(e){}"
+            git add cloud_metrics.json || true
+            git commit -m "metrics t+$((i*10))m [skip ci]" -q || true
+            git push -q || echo "push deferred"
           done
       - name: upload artifacts
         if: always()

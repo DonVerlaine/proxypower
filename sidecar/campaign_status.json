@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-28T23:31:05.195Z",
- "fired": 183,
- "ok": 27,
- "verified": 61,
- "tested": 178000,
- "phase": "firing",
+ "ts": "2026-12-29T00:32:01.859Z",
  "counter": 90,
- "lastRefresh": 1798500663284,
- "rate": 542
+ "fired": 0,
+ "ok": 0,
+ "verified": 0,
+ "tested": 0,
+ "rate": 0,
+ "phase": "cloud • batches=0 • t+0m",
+ "engine": "github-runner"
 }

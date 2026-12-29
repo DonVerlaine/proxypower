@@ -12513,3 +12513,21 @@
 23:28:13 unhandledRejection TypeError: Invalid URL
 23:30:34 unhandledRejection TypeError: Invalid URL
 23:31:03 counter=90 fired=183 ok=27 active=0 cands=669315 tested=177706 fireq=0 rate/h=542 lite[xsrf=0 api=0 err=0 last=-]
+23:31:11 list FAIL raw.githubusercontent.com/TheSpeedX/PROXY-List/
+23:31:11 list FAIL raw.githubusercontent.com/monosans/proxy-list/m
+23:31:11 list FAIL raw.githubusercontent.com/monosans/proxy-list/m
+23:31:11 list FAIL api.proxyscrape.com/v2/?request=displayproxies&
+23:31:11 list FAIL www.proxy-list.download/api/v1/get?type=http
+23:31:11 list FAIL raw.githubusercontent.com/mmpx12/proxy-list/mas
+23:31:11 list FAIL raw.githubusercontent.com/mmpx12/proxy-list/mas
+23:31:11 list FAIL raw.githubusercontent.com/roosterkid/openproxyl
+23:31:11 list FAIL raw.githubusercontent.com/clarketm/proxy-lists/
+23:31:11 list FAIL raw.githubusercontent.com/zevtyardt/proxy-list/
+23:31:11 list FAIL cdn.jsdelivr.net/gh/proxifly/free-proxy-list@ma
+23:31:11 list FAIL raw.githubusercontent.com/zloi-user/hideip.me/m
+23:31:11 list FAIL raw.githubusercontent.com/sunny9577/proxy-scrap
+23:31:11 list FAIL raw.githubusercontent.com/jetkai/proxy-list/mai
+23:31:11 list FAIL proxyspace.pro/http.txt
+23:31:11 list FAIL api.openproxylist.xyz/http.txt
+23:31:11 list FAIL api.proxyscrape.com/v3/?request=displayproxies&
+23:31:11 lists refreshed +0 candidates=669315

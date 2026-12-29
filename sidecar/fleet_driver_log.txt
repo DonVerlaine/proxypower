@@ -40,3 +40,6 @@
 23:26:37   t+150s active=58 done=2
 23:29:07   t+300s active=20 done=40
 23:29:37   t+330s active=10 done=50
+23:31:10   RESULT {"total":60,"ok":10,"playStarts":84}
+23:31:10 batch#1 done in 428s
+23:31:10 batch#2 launching sessions=60 maxc=120 freeRam=352MB
