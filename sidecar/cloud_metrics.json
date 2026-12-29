@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-29T01:05:27.553Z",
- "counter": 91,
+ "ts": "2026-12-29T01:34:18.098Z",
+ "counter": 90,
  "sessions": 0,
  "ok": 0,
  "batches": 0,
  "rate": 0,
- "verified": 437,
- "min": 10
+ "verified": 507,
+ "min": 2
 }
