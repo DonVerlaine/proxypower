@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-29T20:12:52.881Z",
+ "ts": "2026-12-29T20:14:54.560Z",
  "counter": 93,
- "sessions": 1346,
+ "sessions": 2096,
  "ok": 0,
  "batches": 0,
- "rate": 17738,
- "verified": 1002,
+ "rate": 19433,
+ "verified": 1009,
  "logTail": "20:09:13 batch#1 launch sessions=400 maxc=400 | 20:09:13 batch#2 launch sessions=400 maxc=400 | 20:09:13 batch#3 launch sessions=400 maxc=400",
- "min": 4
+ "min": 6
 }
