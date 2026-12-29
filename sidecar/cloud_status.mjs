@@ -75,6 +75,6 @@ async function pollMetrics() {
   writeFleetStatus();
   setInterval(() => { try { atomicWrite(snap()); writeFleetStatus(); } catch (e) {} }, 5000);
   readCounter().then(() => setInterval(readCounter, 60000));
-  pollMetrics().then(() => setInterval(pollMetrics, 90000));
+  pollMetrics().then(() => setInterval(pollMetrics, 60000));
 })();
 

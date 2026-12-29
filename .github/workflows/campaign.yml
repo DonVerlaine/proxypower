@@ -43,12 +43,12 @@ jobs:
         run: |
           nohup node fleet_driver.mjs > driver_boot.log 2>&1 &
           echo "driver pid $!"
-      - name: monitor 5h + publish metrics to repo
+      - name: monitor + publish metrics every 2 min
         run: |
           git config user.name "cloud-campaign"
           git config user.email "action@github.com"
-          for i in $(seq 1 40); do
-            sleep 600
+          for i in $(seq 1 150); do
+            sleep 120
             node -e "
               const fs=require('fs');
               let f={},o={};
@@ -65,7 +65,7 @@ jobs:
                 batches:f.batches||0,
                 rate:f.rate||0,
                 verified:(typeof o.verified==='number'?o.verified:0),
-                min:$((i*10))};
+                min:$((i*2))};
               fs.writeFileSync('cloud_metrics.json',JSON.stringify(m,null,1));
               console.log('METRICS '+JSON.stringify(m));
             " || echo "metrics step errored (nonfatal)"
