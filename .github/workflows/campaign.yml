@@ -65,10 +65,10 @@ jobs:
                 batches:f.batches||0,
                 rate:f.rate||0,
                 verified:(typeof o.verified==='number'?o.verified:0),
-                min:i*10};
+                min:$((i*10))};
               fs.writeFileSync('cloud_metrics.json',JSON.stringify(m,null,1));
               console.log('METRICS '+JSON.stringify(m));
-            "
+            " || echo "metrics step errored (nonfatal)"
             echo "--- t+$((i*10))min ---"
             tail -n 3 orchestrator_log.txt || true
             tail -n 3 fleet_driver_log.txt || true

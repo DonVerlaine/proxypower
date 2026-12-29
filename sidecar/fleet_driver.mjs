@@ -47,7 +47,7 @@ async function main() {
       let buf = '';
       p.stdout.on('data', d => { buf += d.toString(); });
       p.stderr.on('data', d => { const s = d.toString(); const m = s.match(/\[fleet\] t\+(\d+)s active=(\d+) done=(\d+)/); if (m && parseInt(m[1]) % 30 === 0) log('  t+' + m[1] + 's active=' + m[2] + ' done=' + m[3]); });
-      const killT = setTimeout(() => { try { p.kill(); } catch (e) {} }, 9 * 60 * 1000);
+      const killT = setTimeout(() => { try { p.kill(); } catch (e) {} }, 25 * 60 * 1000);
       p.on('exit', () => { clearTimeout(killT); const mm = buf.match(/FLEETTEST (\{.*\})/); if (mm) { log('  RESULT ' + mm[1]); try { const j = JSON.parse(mm[1]); fleetOk += (j.ok || 0); fleetTotal += (j.total || 0); batches++; writeFleetStatus(); } catch (e2) {} } resolve(); });
     });
     log('batch#' + cycle + ' done in ' + Math.round((Date.now() - t0) / 1000) + 's');

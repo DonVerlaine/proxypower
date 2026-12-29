@@ -15,32 +15,27 @@ using System.Windows.Threading;
 
 class BBApp {
   const string SC = @"C:\Users\Don Verlaine\Documents\proxypower\sidecar";
-  static TextBlock counterT, goalT, rateT, firedT, engineT;
+  static TextBlock counterT, goalT, rateT, firedT, engineT, tickT;
   static ProgressBar prog;
   static Ellipse dot;
 
   [STAThread]
   static void Main() {
     SetThreadExecutionState(0x80000001u);
-    EnsureEngine();
+    EnsureWriter();
     BuildAndRun();
   }
 
   [DllImport("kernel32.dll")]
   static extern uint SetThreadExecutionState(uint flags);
 
-  static void EnsureEngine() {
+  static void EnsureWriter() {
     try {
       var fi = new FileInfo(Path.Combine(SC, "campaign_status.json"));
-      bool stale = !fi.Exists || (DateTime.UtcNow - fi.LastWriteTimeUtc).TotalSeconds > 60;
+      bool stale = !fi.Exists || (DateTime.UtcNow - fi.LastWriteTimeUtc).TotalSeconds > 30;
       if (stale) {
-        var psi = new ProcessStartInfo { FileName = "node", Arguments = "orchestrator.mjs", WorkingDirectory = SC, CreateNoWindow = true, UseShellExecute = false };
+        var psi = new ProcessStartInfo { FileName = "node", Arguments = "cloud_status.mjs", WorkingDirectory = SC, CreateNoWindow = true, UseShellExecute = false };
         Process.Start(psi);
-      }
-      var fp = new FileInfo(Path.Combine(SC, "pace_log.txt"));
-      if (!fp.Exists || (DateTime.Now - fp.LastWriteTime).TotalMinutes > 35) {
-        var pp = new ProcessStartInfo { FileName = "powershell", Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + Path.Combine(SC, "pace_guard.ps1") + "\"", CreateNoWindow = true, UseShellExecute = false };
-        Process.Start(pp);
       }
     } catch {}
   }
@@ -118,11 +113,14 @@ class BBApp {
 
     goalT = new TextBlock { Text = "GOAL 95,000", Foreground = new SolidColorBrush(Color.FromArgb(0x50, 0xFF, 0xFF, 0xFF)), FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 10, 0, 0) };
 
+    tickT = new TextBlock { Text = "LIVE", Foreground = new SolidColorBrush(Color.FromArgb(0x38, 0xFF, 0xD7, 0x00)), FontSize = 11, FontFamily = new FontFamily("Consolas"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) };
+
     root.Children.Add(top);
     root.Children.Add(counterT);
     root.Children.Add(prog);
     root.Children.Add(ug);
     root.Children.Add(goalT);
+    root.Children.Add(tickT);
     border.Child = root;
     w.Content = border;
 
@@ -147,13 +145,19 @@ class BBApp {
       int fired = Num(txt, "ok"), rate = Num(txt, "rate");
       try {
         var ft = File.ReadAllText(Path.Combine(SC, "fleet_status.json"));
-        fired += Num(ft, "totalOk"); rate += Num(ft, "rate");
+        var fts = Regex.Match(ft, "\"ts\"\\s*:\\s*\"([^\"]+)\"");
+        DateTime fdt; bool fFresh = false;
+        if (fts.Success && DateTime.TryParse(fts.Groups[1].Value, null, System.Globalization.DateTimeStyles.RoundtripKind, out fdt))
+          fFresh = (DateTime.UtcNow - fdt.ToUniversalTime()).TotalMinutes < 30;
+        if (fFresh) { fired += Num(ft, "totalOk"); rate += Num(ft, "rate"); }
       } catch {}
       counterT.Text = cnt.ToString("N0");
       prog.Value = Math.Min(cnt, 95000);
       rateT.Text = rate.ToString("N0");
       firedT.Text = fired.ToString("N0");
       goalT.Text = string.Format("GOAL 95,000  -  {0:P1}", Math.Min(cnt / 95000.0, 1.0));
+      tickT.Text = "LIVE  " + DateTime.Now.ToString("h:mm:ss tt");
+      try { File.WriteAllText(Path.Combine(SC, "gui_tick.txt"), DateTime.Now.ToString("o") + " counter=" + cnt + " fired=" + fired + " rate=" + rate + Environment.NewLine); } catch {}
       var mts = Regex.Match(txt, "\"ts\"\\s*:\\s*\"([^\"]+)\"");
       bool alive = false;
       DateTime dt;

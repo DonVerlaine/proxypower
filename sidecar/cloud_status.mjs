@@ -24,14 +24,27 @@ function snap() {
   return {
     ts: new Date().toISOString(),
     counter: lastCounter,
-    fired: lastMetrics.sessions,
-    ok: lastMetrics.ok,
-    verified: lastMetrics.ok,
+    fired: 0,
+    ok: 0,
+    verified: 0,
     tested: 0,
-    rate: lastMetrics.rate,
+    rate: 0,
     phase: 'cloud - batches=' + lastMetrics.batches + ' - t+' + lastMetrics.min + 'm',
     engine: 'github-runner'
   };
+}
+function writeFleetStatus() {
+  try {
+    const tmp = path.join(SC, 'fleet_status.json.tmp');
+    fs.writeFileSync(tmp, JSON.stringify({
+      ts: new Date().toISOString(),
+      totalOk: lastMetrics.ok,
+      totalSessions: lastMetrics.sessions,
+      batches: lastMetrics.batches,
+      rate: lastMetrics.rate
+    }, null, 1));
+    fs.renameSync(tmp, path.join(SC, 'fleet_status.json'));
+  } catch (e) {}
 }
 async function readCounter() {
   try {
@@ -59,7 +72,8 @@ async function pollMetrics() {
   await readCounter();
   if (!lastCounter) lastCounter = 90;
   atomicWrite(snap());
-  setInterval(() => { try { atomicWrite(snap()); } catch (e) {} }, 5000);
+  writeFleetStatus();
+  setInterval(() => { try { atomicWrite(snap()); writeFleetStatus(); } catch (e) {} }, 5000);
   readCounter().then(() => setInterval(readCounter, 60000));
   pollMetrics().then(() => setInterval(pollMetrics, 90000));
 })();
