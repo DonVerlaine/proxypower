@@ -69,12 +69,13 @@ jobs:
               fs.writeFileSync('cloud_metrics.json',JSON.stringify(m,null,1));
               console.log('METRICS '+JSON.stringify(m));
             " || echo "metrics step errored (nonfatal)"
-            echo "--- t+$((i*10))min ---"
+            echo "--- t+$((i*2))min ---"
             tail -n 3 orchestrator_log.txt || true
             tail -n 3 fleet_driver_log.txt || true
+            git pull --rebase --autostash -q || echo "pull skipped"
             git add cloud_metrics.json || true
-            git commit -m "metrics t+$((i*10))m [skip ci]" -q || true
-            git push -q || echo "push deferred"
+            git commit -m "metrics t+$((i*2))m [skip ci]" -q || true
+            git push -q || (git pull --rebase --autostash -q && git push -q) || echo "push deferred"
           done
       - name: upload artifacts
         if: always()

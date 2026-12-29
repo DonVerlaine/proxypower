@@ -58,9 +58,12 @@ async function readCounter() {
 }
 async function pollMetrics() {
   try {
-    const r = await fetch(METRICS_URL + '?cb=' + Date.now());
+    // authoritative fetch via GitHub API (no CDN cache race)
+    const r = await fetch('https://api.github.com/repos/DonVerlaine/proxypower/contents/sidecar/cloud_metrics.json', {
+      headers: { Authorization: 'Bearer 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', Accept: 'application/vnd.github.raw', 'User-Agent': 'donverlaine-writer' }
+    });
     if (!r.ok) return;
-    const j = await r.json();
+    const j = JSON.parse(await r.text());
     const ageMs = j.ts ? Date.now() - Date.parse(j.ts) : Infinity;
     if (ageMs < 26 * 60 * 1000) lastMetrics = {
       sessions: j.sessions || 0, ok: j.ok || 0, batches: j.batches || 0,

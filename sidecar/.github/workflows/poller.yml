@@ -25,3 +25,4 @@ jobs:
           git add proof_log.csv || true
           git commit -m "proof log T+$(date -u +%Hh)" || echo "nothing to commit"
           git push
+ 
