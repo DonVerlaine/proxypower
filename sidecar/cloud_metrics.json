@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-30T10:50:48.198Z",
+ "ts": "2026-12-30T10:52:49.883Z",
  "counter": 93,
- "sessions": 17359,
+ "sessions": 17464,
  "ok": 8461,
  "batches": 30,
- "rate": 1251,
+ "rate": 1518,
  "verified": 1722,
  "logTail": "10:47:34 batch#30 ended active=1 done=399 | 10:47:34   RESULT {\"total\":400,\"ok\":256,\"playStarts\":1388} | 10:47:34 batch#33 launch sessions=400 maxc=400",
- "min": 238
+ "min": 240
 }
