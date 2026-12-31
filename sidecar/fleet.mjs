@@ -109,6 +109,9 @@ async function getMinter() {
 
 async function runSession(idx) {
   CHROME_UA = UAS[Math.floor(Math.random() * UAS.length)];
+  const cbrVer = (CHROME_UA.match(/Chrome\/(\d+)/) || [])[1] || "124";
+  const vol = [100, 100, 100, 85, 70][Math.floor(Math.random() * 5)];
+  const q1 = Math.floor(Math.random() * 90 + 10), q2 = Math.floor(Math.random() * 90 + 10);
   const pool = pickPool();
   const px = proxyUrl(pool);
   const jar = path.join(TMP, "jar_" + idx + "_" + Math.floor(Math.random() * 1e6) + ".txt");
@@ -145,7 +148,7 @@ async function runSession(idx) {
     if (aP.pr && aP.pr.playbackTracking && aP.pr.playbackTracking.videostatsWatchtimeUrl) {
       const b = aP.pr.playbackTracking.videostatsWatchtimeUrl.baseUrl || aP.pr.playbackTracking.videostatsWatchtimeUrl.url;
       const stA = (aP.ytcfg && aP.ytcfg.XSRF_TOKEN) || "";
-      try { await stats(b, "cpn=" + cpn() + "&ver=2&cmt=" + rnd(8, 14).toFixed(3) + "&fmt=398&fs=0&rt=" + rnd(14, 20).toFixed(3) + "&lact=" + Math.floor(rnd(15000, 21000)) + "&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB", stA, ""); out.wt++; } catch (e) {}
+      try { await stats(b, "cpn=" + cpn() + "&ver=2&cmt=" + rnd(8, 14).toFixed(3) + "&fmt=398&fs=0&rt=" + rnd(14, 20).toFixed(3) + "&lact=" + Math.floor(rnd(15000, 21000)) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrVer + ".0.0.0&c=WEB", stA, ""); out.wt++; } catch (e) {}
     }
   }
   let searchQ = null;
@@ -194,15 +197,15 @@ async function runSession(idx) {
     sabrBody = body;
   }
   const nonce = cpn();
-  const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB&mos=0";
+  const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrVer + ".0.0.0&c=WEB&mos=0";
   await new Promise(r2 => setTimeout(r2, TEST ? rnd(300, 900) : rnd(1500, 5000)));
-  if (qoeB) { try { await stats(qoeB, "fmt=398&afmt=251&cpn=" + nonce + "&el=detailpage&event=streamingstats&ns=yt", st, "ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At." + Math.floor(rnd(30, 90)) + "%3Bbh.0.000%3Bth.0.000%2Cesfw%3Ausbc.1%3Bhsu.1%2C"); out.qoe++; } catch (e) {} }
+  if (qoeB) { try { await stats(qoeB, "fmt=398&afmt=251&cpn=" + nonce + "&el=detailpage&event=streamingstats&ns=yt", st, "ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At." + Math.floor(rnd(30, 90)) + "%3Bbh.0.0" + q1 + "%3Bth.0.0" + q2 + "%2Cesfw%3Ausbc.1%3Bhsu.1%2C"); out.qoe++; } catch (e) {} }
   for (let L = 0; L < LOOPS; L++) {
     const n = L === 0 ? nonce : cpn();
     const t0 = Date.now();
     for (let k = 0; k < 2; k++) { try { await stats(pbB, tail(n, 0.02, rnd(5, 7), rnd(5000, 7200)), st, ""); out.play++; } catch (e) {} }
     const target = VIDEO_LEN * (TEST ? 0.12 : rnd(cfg.session.retentionMin, cfg.session.retentionMax));
-    const flushes = [10, 20, 30]; for (let t = 30 + (cfg.session.defaultFlush || 40); t < target; t += (cfg.session.defaultFlush || 40)) flushes.push(t);
+    const f0 = Math.floor(rnd(8, 14)), fs2 = Math.floor(rnd(26, 55)); const flushes = [f0, f0 + fs2, f0 + 2 * fs2]; for (let t = f0 + 3 * fs2; t < target; t += fs2) flushes.push(t);
     for (const ft of flushes) {
       const wait = (ft * 1000) - (Date.now() - t0); if (wait > 0) await new Promise(r2 => setTimeout(r2, wait));
       const cmt = (Date.now() - t0) / 1000; if (cmt > target) break;
@@ -221,7 +224,7 @@ async function runSession(idx) {
     if (cP.pr && cP.pr.playbackTracking && cP.pr.playbackTracking.videostatsWatchtimeUrl) {
       const b = cP.pr.playbackTracking.videostatsWatchtimeUrl.baseUrl || cP.pr.playbackTracking.videostatsWatchtimeUrl.url;
       const stC = (cP.ytcfg && cP.ytcfg.XSRF_TOKEN) || "";
-      try { await stats(b, "cpn=" + cpn() + "&ver=2&cmt=" + rnd(15, 30).toFixed(3) + "&fmt=398&fs=0&rt=" + rnd(20, 36).toFixed(3) + "&lact=" + Math.floor(rnd(21000, 37000)) + "&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB", stC, ""); out.wt++; } catch (e) {}
+      try { await stats(b, "cpn=" + cpn() + "&ver=2&cmt=" + rnd(15, 30).toFixed(3) + "&fmt=398&fs=0&rt=" + rnd(20, 36).toFixed(3) + "&lact=" + Math.floor(rnd(21000, 37000)) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrVer + ".0.0.0&c=WEB", stC, ""); out.wt++; } catch (e) {}
     }
   }
   out.ok = out.play >= 1 && out.wt >= 1; out.bytes = bytes;
