@@ -111,8 +111,10 @@ async function runSession(idx) {
   const px = proxyUrl(pool);
   const jar = path.join(TMP, "jar_" + idx + "_" + Math.floor(Math.random() * 1e6) + ".txt");
   let bytes = 0; const out = { idx, pool: pool.name, port: (px ? (px.match(/:(\d+)$/) || ["", null])[1] : null), page: 0, play: 0, wt: 0, qoe: 0, bytes: 0, ok: false, cohort: "solo" };
-  async function loadPage(url) {
-    const r = await curlFetch("GET", url, { id: "pg" + idx + "_" + out.page, proxy: px, jar, headers: [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", "none"], ["sec-fetch-user", "?1"], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not-A.Brand\";v=\"99\""], ["sec-ch-ua-mobile", "?0"], ["sec-ch-ua-platform", "\"Windows\""]] });
+  async function loadPage(url, ref) {
+    const hh = [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", ref ? "same-origin" : "none"], ["sec-fetch-user", "?1"], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not-A.Brand\";v=\"99\""], ["sec-ch-ua-mobile", "?0"], ["sec-ch-ua-platform", "\"Windows\""]];
+    if (ref) hh.push(["referer", ref]);
+    const r = await curlFetch("GET", url, { id: "pg" + idx + "_" + out.page, proxy: px, jar, headers: hh });
     bytes += r.billed; out.page++; if (r.curlErr) out.curlErr = r.curlErr; if (!out.pgStatus) out.pgStatus = r.status;
     return r;
   }
@@ -144,9 +146,18 @@ async function runSession(idx) {
       try { await stats(b, "cpn=" + cpn() + "&ver=2&cmt=" + rnd(8, 14).toFixed(3) + "&fmt=398&fs=0&rt=" + rnd(14, 20).toFixed(3) + "&lact=" + Math.floor(rnd(15000, 21000)) + "&state=playing&volume=100&cbr=Chrome&cbrver=124.0.0.0&c=WEB", stA, ""); out.wt++; } catch (e) {}
     }
   }
+  let searchQ = null;
+  if (cohort === "search") {
+    const terms = (cfg.searchTerms && cfg.searchTerms.length) ? cfg.searchTerms : ["bimmerbaby"];
+    searchQ = terms[Math.floor(Math.random() * terms.length)];
+    try {
+      const r0 = await loadPage("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ));
+      out.searchHit = ((r0.body || "").indexOf("watch?v=" + cfg.videoId) >= 0) ? 1 : 0;
+    } catch (e) { out.searchHit = -1; }
+  }
   let gateTries = 0, parsed = null, sabrUrl = null, sabrBody = null;
   while (gateTries < 3) {
-    const r = await loadPage(WATCH_URL);
+    const r = await loadPage(WATCH_URL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : null);
     parsed = parsePage(r.body);
     const prOk = parsed.pr && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK" && parsed.pr.playbackTracking && parsed.pr.streamingData && parsed.pr.streamingData.serverAbrStreamingUrl;
     if (prOk) { sabrUrl = parsed.pr.streamingData.serverAbrStreamingUrl; break; }
