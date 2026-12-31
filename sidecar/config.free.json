@@ -34,7 +34,7 @@
   "id": "JFJxsSID-Dk"
  },
  "loops": 2,
- "sabr": false,
+ "sabr": true,
  "logEvent": false,
  "sticky": true
 }
