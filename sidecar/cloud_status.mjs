@@ -72,7 +72,7 @@ async function pollMetrics() {
   try {
     // authoritative fetch via GitHub API (no CDN cache race)
     const r = await fetch('https://api.github.com/repos/DonVerlaine/proxypower/contents/sidecar/cloud_metrics.json', {
-      headers: { Authorization: 'Bearer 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', Accept: 'application/vnd.github.raw', 'User-Agent': 'donverlaine-writer' }
+      headers: { Accept: 'application/vnd.github.raw', 'User-Agent': 'donverlaine-writer' }
     });
     if (!r.ok) return;
     const j = JSON.parse(await r.text());

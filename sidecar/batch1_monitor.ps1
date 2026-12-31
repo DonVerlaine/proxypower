@@ -1,4 +1,4 @@
-$hdr = @{ Authorization = 'Bearer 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'; Accept = 'application/vnd.github+json'; 'User-Agent' = 'donverlaine-fleet' }
+$hdr = @{ Authorization = 'Bearer REDACTED'; Accept = 'application/vnd.github+json'; 'User-Agent' = 'donverlaine-fleet' }
 $log = 'C:\Users\Don Verlaine\Documents\proxypower\sidecar\batch1_monitor.txt'
 $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
 for ($i = 0; $i -lt 60; $i++) {
