@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-31T18:48:53.436Z",
+ "ts": "2026-12-31T18:50:55.832Z",
  "counter": 93,
  "sessions": 0,
  "ok": 0,
  "batches": 0,
  "rate": 0,
- "verified": 359,
- "logTail": "18:46:53 FLEET DRIVER START batch=400 par=3 cap=1200",
- "min": 2
+ "verified": 435,
+ "logTail": "18:50:13 batch#1 launch sessions=400 maxc=400 | 18:50:13 batch#2 launch sessions=400 maxc=400 | 18:50:13 batch#3 launch sessions=400 maxc=400",
+ "min": 4
 }
