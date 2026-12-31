@@ -1,0 +1,46 @@
+[fleet] t+5s active=5 done=0/20
+[fleet] t+10s active=8 done=0/20
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] t+17s active=10 done=0/20
+[fleet] minter ready via att/get
+[fleet] minter ready via att/get
+[fleet] minter ready via att/get
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] minter ready via att/get
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] t+23s active=15 done=0/20
+[fleet] minter ready via att/get
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] t+32s active=18 done=0/20
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+[fleet] minter ready via att/get
+[fleet] minter ready via att/get
+[fleet] t+39s active=20 done=0/20
+[fleet] t+44s active=20 done=0/20
+[fleet] t+51s active=20 done=0/20
+[fleet] t+57s active=20 done=0/20
+[fleet] t+63s active=20 done=0/20
+[fleet] t+69s active=20 done=0/20
+[fleet] t+74s active=20 done=0/20
+[fleet] t+79s active=18 done=2/20
+[fleet] t+84s active=18 done=2/20
+[fleet] t+89s active=12 done=8/20
+[fleet] t+95s active=11 done=9/20
+[fleet] t+100s active=9 done=11/20
+[fleet] t+105s active=8 done=12/20
+[fleet] t+110s active=5 done=15/20
+[fleet] t+115s active=4 done=16/20
+[fleet] t+120s active=3 done=17/20
+[fleet] t+125s active=2 done=18/20
+[fleet] t+130s active=2 done=18/20
+[fleet] t+135s active=2 done=18/20
+[fleet] t+140s active=1 done=19/20

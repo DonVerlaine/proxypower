@@ -1,0 +1,25 @@
+(node:13800) TimeoutNaNWarning: NaN is not a number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[fleet] t+17s active=30 done=0/100
+[fleet] t+24s active=30 done=0/100
+[fleet] t+31s active=30 done=0/100
+[fleet] t+46s active=30 done=0/100
+[fleet] t+53s active=30 done=0/100
+[fleet] t+60s active=30 done=4/100
+[fleet] t+69s active=30 done=27/100
+[fleet] t+75s active=30 done=29/100
+[fleet] t+82s active=30 done=29/100
+[fleet] t+94s active=30 done=30/100
+[fleet] t+99s active=30 done=30/100
+[fleet] t+106s active=30 done=31/100
+[fleet] t+111s active=30 done=32/100
+[fleet] t+121s active=30 done=45/100
+[fleet] t+128s active=28 done=54/100
+[fleet] t+139s active=29 done=59/100
+[fleet] t+145s active=30 done=62/100
+[fleet] t+156s active=29 done=68/100
+[fleet] t+163s active=23 done=77/100
+[fleet] t+171s active=14 done=86/100
+[fleet] t+176s active=8 done=92/100
+FLEETTEST {"total":100,"ok":0,"playStarts":0}

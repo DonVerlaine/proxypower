@@ -1,0 +1,19 @@
+
+<--- Last few GCs --->
+
+[9152:00000259D5196000]  2621664 ms: Scavenge (during sweeping) 1814.2 (1867.1) -> 1809.8 (1873.4) MB, pooled: 0.0 MB, 567.18 / 0.00 ms (average mu = 0.347, current mu = 0.372) allocation failure; 
+[9152:00000259D5196000]  2645240 ms: Incremental Mark-Compact (reduce) 1840.6 (1892.1) -> 1790.7 (1840.6) MB, pooled: 0.0 MB, 15415.83 / 0.00 ms (+ 3707.6 ms in 447 steps since start of marking, biggest step 83.6 ms, walltime since start of marking 20892 
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF627CC330D node::OnFatalError+1325
+ 2: 00007FF628A90D41 v8::Function::NewInstance+577
+ 3: 00007FF628875017 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF628872BDD EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF62888F60A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF628890AA3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF6288906B3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF6288A1FF0 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF628427E32 v8::String::Value::~Value+166770
+10: 00007FF62A04503A v8::platform::DelayedTaskQueue::Terminate+9754666
+11: 00000259DDE33A74 

@@ -1,0 +1,9 @@
+{
+ "videoId": "eBkBodAO9a8",
+ "pools": { "iproyal": { "user": "IOeVMuwvwAiEp70r", "pass": "ox2s05LrLNvlShZL_country-us_session-{rand}_lifetime-30m", "gateway": "geo.iproyal.com", "rotatingPort": 12321, "share": 1 } },
+ "session": { "retentionMin": 0.7, "retentionMax": 1, "defaultFlush": 40 },
+ "cohorts": { "solo": 1, "anchor": 0, "catalog": 0, "search": 0 },
+ "anchors": [],
+ "catalog": { "id": "JFJxsSID-Dk" },
+ "loops": 2, "sabr": false, "logEvent": false, "sticky": true
+}

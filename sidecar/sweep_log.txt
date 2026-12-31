@@ -1,0 +1,2 @@
+22:59:04 LAUNCH w1_multi cfg=config.iproyal_multi.json maxc=60
+02:02:30 DONE w1_multi exit=0
