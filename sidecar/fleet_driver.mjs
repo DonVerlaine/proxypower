@@ -17,7 +17,7 @@ function writeFleetStatus() {
   } catch (e) {}
 }
 const BATCH = parseInt(process.env.BATCH || '400', 10);
-const MAXPAR = parseInt(process.env.MAXPAR || '3', 10);
+const MAXPAR = parseInt(process.env.MAXPAR || '1', 10);
 const TOTALCAP = parseInt(process.env.TOTALCAP || '1200', 10);
 const log = m => { try { fs.appendFileSync(LOG, new Date().toISOString().slice(11, 19) + ' ' + m + '\n'); } catch (e) {} };
 let wake = null;
