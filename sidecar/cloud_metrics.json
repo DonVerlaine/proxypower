@@ -1,11 +1,11 @@
 {
- "ts": "2027-01-01T01:51:13.279Z",
+ "ts": "2027-01-01T01:53:15.540Z",
  "counter": 93,
- "sessions": 798,
- "ok": 0,
- "batches": 0,
- "rate": 4282,
- "verified": 1698,
- "logTail": "01:24:52 FLEET DRIVER START batch=800 par=1 cap=2400 | 01:25:32 batch#1 launch sessions=800 maxc=800",
- "min": 26
+ "sessions": 800,
+ "ok": 79,
+ "batches": 1,
+ "rate": -702,
+ "verified": 1706,
+ "logTail": "01:51:36 batch#1 ended active=1 done=799 | 01:51:36   RESULT {\"total\":800,\"ok\":79,\"playStarts\":2148} | 01:51:36 batch#2 launch sessions=800 maxc=800",
+ "min": 28
 }
