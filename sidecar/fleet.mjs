@@ -170,6 +170,18 @@ async function runSession(idx) {
   }
   const { ytcfg, pr } = parsed;
   if (!pr) { out.err = 1; return out; }
+  try {
+    const cli = (ytcfg && ytcfg.INNERTUBE_CONTEXT && ytcfg.INNERTUBE_CONTEXT.client) || {};
+    const gver = cli.clientVersion || (ytcfg && ytcfg.INNERTUBE_CLIENT_VERSION) || '';
+    const gvis = cli.visitorData || visitor || '';
+    if (gvis && gver) {
+      const gfile = path.join(TMP, "gd_" + idx + ".txt");
+      fs.writeFileSync(gfile, JSON.stringify({ context: { client: { hl: 'en', gl: 'US', visitorData: gvis, userAgent: CHROME_UA + ',gzip(gfe)', clientName: 'WEB', clientVersion: gver, osName: 'Windows', osVersion: '10.0', originalUrl: 'https://www.youtube.com/', platform: 'DESKTOP', clientFormFactor: 'UNKNOWN_FORM_FACTOR' } }, user: { lockedSafetyMode: false }, request: { useSsl: true, internalExperimentFlags: [], consistencyTokenJars: [] }, fetchLiveState: true }));
+      const gr = await curlFetch("POST", "https://www.youtube.com/youtubei/v1/guide?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false", { id: "gd" + idx, proxy: px, jar, headers: [["content-type", "application/json"], ["user-agent", CHROME_UA], ["referer", "https://www.youtube.com/"], ["x-goog-eom-visitor-id", gvis], ["x-youtube-bootstrap-logged-in", "false"], ["x-youtube-client-name", "1"], ["x-youtube-client-version", gver], ["origin", "https://www.youtube.com"], ["sec-fetch-dest", "empty"], ["sec-fetch-mode", "same-origin"], ["sec-fetch-site", "same-origin"]], bodyFile: gfile });
+      bytes += gr.billed; out.guide = gr.status;
+      try { fs.unlinkSync(gfile); } catch (e) {}
+    }
+  } catch (e) { out.guideErr = String(e).slice(0, 60); }
   const st = (ytcfg && ytcfg.XSRF_TOKEN) || "";
   const visitor = (ytcfg.INNERTUBE_CONTEXT && ytcfg.INNERTUBE_CONTEXT.client && ytcfg.INNERTUBE_CONTEXT.client.visitorData) || (pr.responseContext && pr.responseContext.visitorData) || "";
   const pt = pr.playbackTracking || {};
