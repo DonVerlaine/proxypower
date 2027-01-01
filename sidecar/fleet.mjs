@@ -239,7 +239,7 @@ const interval = (WINDOW_MIN * 60 * 1000) / N;
 let inflight = 0; const MAXINFLIGHT = parseInt(process.env.MAXC || '450', 10);
 const starters = [];
 for (let i = 0; i < N; i++) {
-  const d = TEST ? (i % MAXC) * 500 + Math.floor(i / MAXC) * 9000 : Math.min(i * interval * rnd(0.4, 1.6), WINDOW_MIN * 60 * 1000 - 500);
+  const d = TEST ? (i % MAXC) * 60 + Math.floor(i / MAXC) * 500 : Math.min(i * interval * rnd(0.4, 1.6), WINDOW_MIN * 60 * 1000 - 500);
   starters.push(new Promise(res => setTimeout(res, d)).then(async () => { while (inflight >= MAXINFLIGHT) await new Promise(r2 => setTimeout(r2, 250)); inflight++; try { await launch(i); } finally { inflight--; } }));
 }
 const t0 = Date.now();

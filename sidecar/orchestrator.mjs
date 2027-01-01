@@ -13,7 +13,7 @@ const SC = path.dirname(fileURLToPath(import.meta.url));
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const WATCH = 'https://www.youtube.com/watch?v=eBkBodAO9a8';
 const SUF = process.argv[2] ? '_' + process.argv[2] : '';
-const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 80, SCAP = 120, SESS_PER_PROXY = 3, FIRE_CONC = 0, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
+const GOAL = 95000, MAXFIRED = 135000, VERIFY_CONC = 1200, SCAP = 120, SESS_PER_PROXY = 3, FIRE_CONC = 0, REFRESH_MS = 20 * 60 * 1000, FIREQ_MAX = 3000;
 const RUN_CAP_MS = 13 * 3600 * 1000;
 const LISTS = [
  'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt',

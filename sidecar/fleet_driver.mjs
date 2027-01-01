@@ -16,9 +16,9 @@ function writeFleetStatus() {
     fs.writeFileSync(FSTAT, JSON.stringify({ ts: new Date().toISOString(), totalOk: fleetOk, totalSessions: fleetTotal + liveDone, batches, rate, liveDone, liveActive }));
   } catch (e) {}
 }
-const BATCH = parseInt(process.env.BATCH || '400', 10);
+const BATCH = parseInt(process.env.BATCH || '800', 10);
 const MAXPAR = parseInt(process.env.MAXPAR || '1', 10);
-const TOTALCAP = parseInt(process.env.TOTALCAP || '1200', 10);
+const TOTALCAP = parseInt(process.env.TOTALCAP || '2400', 10);
 const log = m => { try { fs.appendFileSync(LOG, new Date().toISOString().slice(11, 19) + ' ' + m + '\n'); } catch (e) {} };
 let wake = null;
 const running = [];
