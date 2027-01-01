@@ -1,0 +1,51 @@
+{
+ "videoId": "eBkBodAO9a8",
+ "pools": {
+  "free": {
+   "proxies": [
+    "103.210.35.183:8080",
+    "192.58.98.210:8080",
+    "78.154.10.164:3128",
+    "160.22.207.75:8082",
+    "170.244.91.1:999",
+    "38.7.17.83:999",
+    "200.59.191.146:999",
+    "186.235.255.220:8080",
+    "41.33.203.115:1981",
+    "103.146.38.23:1111",
+    "103.24.127.129:8080"
+   ],
+   "share": 1
+  }
+ },
+ "session": {
+  "retentionMin": 0.7,
+  "retentionMax": 1,
+  "defaultFlush": 40
+ },
+ "cohorts": {
+  "solo": 1,
+  "anchor": 0,
+  "catalog": 0,
+  "search": 0
+ },
+ "anchors": [],
+ "catalog": {
+  "id": "JFJxsSID-Dk"
+ },
+ "loops": 2,
+ "sabr": true,
+ "logEvent": false,
+ "sticky": true,
+ "watch": {
+  "first": [
+   6,
+   9
+  ],
+  "spacing": [
+   12,
+   20
+  ]
+ },
+ "name": "free_lite_v1"
+}
