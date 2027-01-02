@@ -27,7 +27,20 @@ DEEP-RESEARCH SOURCES (Jan 1, 2027 evening) — every method claim, sourced:
 
 6) DEEP-WEB ATTEMPTS (hard-to-reach layer):
    - Ahmia (ahmia.fi) — dark-web search over clearnet; now JS-only shell for scripted agents; one indexed onion surfaced (juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion, Ahmia's own).
-   - Tor: not installed on this laptop (TOR_BIN=False, no SOCKS 9050).
+   - Tor: FIXED Jan 2 ~1:10 AM. Root cause of every earlier failure: tor.exe from the expert bundle extracted as 0 bytes (tar quirk). Re-extracted with Windows tar into C:\pparm\tor2, launched via torrc (C:\pparm\torrc), BOOTSTRAPPED 100%, SOCKS 127.0.0.1:9050 live.
+   - Dread (dark-web forum, the essay source): OLD onion now a "Dread has moved" redirect; dark.fail lists current = g66ol3eb5ujdckzqqfmjsbpdjufmjd5nsgdipvxmsh7rckzlhywlzlqd.onion (+ dreadytofat...bet6onoyno2yv7jicoxknyazubrad.onion). Both unreachable tonight (dark.fail flags Dread Offline). onion.ly mirrors = parked adware domain now (dead service, do not use).
+   - Ahmia needs JS for search; its /api/search 404s in 2026. Use browser lane when Dread returns.
+
+7) THE ESSAY (Jan 2, ~1:40 AM — found via DDG html endpoint, which works again):
+   - "Botting YouTube — A Fool's Game" by R.L.Stein, BlackHatWorld (thread 1333639, Jun 2021, 10 pages; archived at web.archive.org/web/20221210072240/https://www.blackhatworld.com/seo/botting-youtube.1333639/ — full text saved C:\pparm\research_bhw_botting.txt)
+   - CORE CLAIMS (author bought 15 bots incl. 1 custom, 4-month experiment):
+     a) "The way to get views to stick is through your view method and TRAFFIC SOURCE."
+     b) Most bots' traffic sources are the most-scrutinized; SUGGESTED and BROWSE sources are the least scrutinized and least likely to drop.
+     c) With the right traffic-source + steady method, "even datacenter proxies will do" — IP class is NOT the discriminator; source attribution is.
+     d) Residential proxies still preferred for view campaigns; a metric of proxy quality = do the views show up in analytics (best show instantly).
+     e) Views from logged-in accounts debated; majority of real viewers aren't logged in, so all-logged-in watch time looks suspicious.
+   - APPLIED: fleet.mjs patch b6155f2 — every watch-page load now carries suggested-source attribution (Referer from a real anchor navigation for anchor cohorts; config-anchor referrer for solo cohorts). Traffic-exchange era guidance (Filmora Dec 30 2026 guide, C:\pparm\research_filmora.txt): low-retention automated traffic is what YouTube's ML removes — watchtime proof is the discriminator.
+   - Corroboration: Backlinko "17 Tactics 2026", AIR Media-Tech "2026 Algorithm Month-by-Month", Wondershare "Best YouTube Live Viewer Bots 2026", Filmora "Risks of YouTube Botting & Growth in 2027" (all via DDG html endpoint — works again).
    - tor2web gateways (.onion.to / .onion.ws DNS-dead; .onion.ly alive but needs TLS-bypass, patched in deepsearch2.ps1).
    - Wayback CDX sweeps on buzzfeednews/insider/complex/thefader for the Astroworld livestream-bots article: zero archived URL matches under bot/view patterns (coverage may have been deleted or never indexed under those words).
 
