@@ -43,7 +43,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 async function curlFetch(method, url, opts) {
   const id = opts.id + '_' + Math.floor(Math.random() * 1e9);
   const out = path.join(TMP, 'cf_' + id + '.out');
-  const a = ['-s', '--compressed', '--max-time', String(opts.timeout || 45), '-o', out, '-w', '\nHTTP=%{http_code} DOWNLOADED=%{size_download}'];
+  const a = ['-s', '-L', '--compressed', '--max-time', String(opts.timeout || 45), '-o', out, '-w', '\nHTTP=%{http_code} DOWNLOADED=%{size_download}'];
 if (opts.proxy) a.push('-x', opts.proxy);
   if (opts.jar) { a.push('-b', opts.jar); a.push('-c', opts.jar); }
   for (const h of (opts.headers || [])) a.push('-H', h);
@@ -118,6 +118,7 @@ async function runSession(idx) {
   for (let pi = 0; pi < 5 && usedPx.has(px); pi++) { pool = pickPool(); px = proxyUrl(pool); }
   usedPx.add(px);
   const jar = path.join(TMP, "jar_" + idx + "_" + Math.floor(Math.random() * 1e6) + ".txt");
+  try { fs.writeFileSync(jar, "# Netscape HTTP Cookie File\n.youtube.com\tTRUE\t/\tTRUE\t0\tSOCS\tCAI\n.youtube.com\tTRUE\t/\tTRUE\t0\tCONSENT\tYES+cb.20240101-00-p0.en+FX+419\n"); } catch (e) {} // EU-consent bypass - pre-seeded SOCS/CONSENT stops the watch-page 302 consent redirect (fix 2027-01-02)
   let bytes = 0; const out = { idx, pool: pool.name, port: (px ? (px.match(/:(\d+)$/) || ["", null])[1] : null), page: 0, play: 0, wt: 0, qoe: 0, bytes: 0, ok: false, cohort: "solo" };
   let variant = "web";
   try {
