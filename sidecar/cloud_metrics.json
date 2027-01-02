@@ -1,7 +1,7 @@
 {
- "ts": "2027-01-02T10:57:11.600Z",
+ "ts": "2027-01-02T10:59:12.821Z",
  "counter": 95,
- "sessions": 2345,
+ "sessions": 2385,
  "ok": 0,
  "browser": {
   "sessions": 0,
@@ -10,8 +10,8 @@
   "rate": 0
  },
  "batches": 8,
- "rate": -829,
+ "rate": -768,
  "verified": 2551,
  "logTail": "10:50:28 batch#8 ended active=1 done=279 | 10:50:28   RESULT {\"total\":280,\"ok\":0,\"playStarts\":0,\"s204\":0,\"s400\":0,\"sOther\":22} | 10:50:28 batch#9 launch sessions=280 maxc=280",
- "min": 150
+ "min": 152
 }
