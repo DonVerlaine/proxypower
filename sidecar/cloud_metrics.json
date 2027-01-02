@@ -1,7 +1,7 @@
 {
- "ts": "2027-01-02T09:42:23.917Z",
+ "ts": "2027-01-02T09:44:25.271Z",
  "counter": 93,
- "sessions": 1117,
+ "sessions": 1120,
  "ok": 0,
  "browser": {
   "sessions": 0,
@@ -9,9 +9,9 @@
   "fail": 0,
   "rate": 0
  },
- "batches": 3,
- "rate": 980,
+ "batches": 4,
+ "rate": -889,
  "verified": 2545,
- "logTail": "09:25:12 batch#3 ended active=1 done=279 | 09:25:12   RESULT {\"total\":280,\"ok\":0,\"playStarts\":0,\"s204\":0,\"s400\":0,\"sOther\":23} | 09:25:12 batch#4 launch sessions=280 maxc=280",
- "min": 76
+ "logTail": "09:43:11 batch#4 ended active=1 done=279 | 09:43:11   RESULT {\"total\":280,\"ok\":0,\"playStarts\":0,\"s204\":0,\"s400\":0,\"sOther\":26} | 09:43:11 batch#5 launch sessions=280 maxc=280",
+ "min": 78
 }
