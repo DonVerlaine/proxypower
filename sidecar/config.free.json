@@ -38,8 +38,9 @@
  "logEvent": false,
  "sticky": true,
  "variantWeights": {
-  "web": 0.34,
-  "mweb": 0.33,
-  "embed": 0.33
+  "web": 0.25,
+  "mweb": 0.25,
+  "embed": 0.25,
+  "android": 0.25
  }
 }

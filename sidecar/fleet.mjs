@@ -182,7 +182,22 @@ async function runSession(idx) {
     } catch (e) { out.searchHit = -1; }
   }
   let gateTries = 0, parsed = null, sabrUrl = null, sabrBody = null;
-  while (gateTries < 3) {
+  let androidPR = null;
+  if (variant === 'android') {
+    try {
+      const abody = path.join(TMP, 'an_' + idx + '.json');
+      fs.writeFileSync(abody, JSON.stringify({ context: { client: { clientName: 'ANDROID', clientVersion: '21.26.364', androidSdkVersion: 30, osName: 'Android', osVersion: '11', hl: 'en', gl: 'US', userAgent: 'com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip' } }, videoId: cfg.videoId, contentCheckOk: true, racyCheckOk: true }));
+      const ar = await curlFetch('POST', 'https://www.youtube.com/youtubei/v1/player?prettyPrint=false', { id: 'an' + idx, proxy: px, headers: [['content-type', 'application/json'], ['user-agent', 'com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip'], ['x-youtube-client-name', '3'], ['x-youtube-client-version', '21.26.364'], ['accept', 'application/json']], bodyFile: abody });
+      bytes += ar.billed; out.anStatus = ar.status;
+      try { fs.unlinkSync(abody); } catch (e) {}
+      let ap = null; try { ap = JSON.parse(ar.body || '{}'); } catch (e) { out.anParse = 'badjson'; }
+      if (ap && ap.playabilityStatus && ap.playabilityStatus.status === 'OK' && ap.playbackTracking) {
+        androidPR = ap;
+        parsed = { ytcfg: {}, pr: ap };
+      } else { out.anGate = (ap && ap.playabilityStatus && ap.playabilityStatus.status) || 'none'; }
+    } catch (e) { out.anErr = String(e).slice(0, 60); }
+  }
+  while (gateTries < 3 && !androidPR) {
     const r = await loadPage(WURL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : null);
     parsed = parsePage(r.body);
     const ptOK = parsed.pr && parsed.pr.playbackTracking && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK";
@@ -232,7 +247,7 @@ async function runSession(idx) {
     sabrBody = body;
   }
   const nonce = cpn();
-  const cval = variant === "mweb" ? "MWEB" : (variant === "embed" ? "WEB_EMBEDDED_PLAYER" : "WEB");
+  const cval = variant === "mweb" ? "MWEB" : (variant === "embed" ? "WEB_EMBEDDED_PLAYER" : (variant === "android" ? "ANDROID" : "WEB"));
   const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrM + ".0.0.0&c=" + cval + "&mos=0";
   await new Promise(r2 => setTimeout(r2, TEST ? rnd(300, 900) : rnd(1500, 5000)));
   if (qoeB) { try { await stats(qoeB, "fmt=398&afmt=251&cpn=" + nonce + "&el=detailpage&event=streamingstats&ns=yt", st, "ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At." + Math.floor(rnd(30, 90)) + "%3Bbh.0.0" + q1 + "%3Bth.0.0" + q2 + "%2Cesfw%3Ausbc.1%3Bhsu.1%2C"); out.qoe++; } catch (e) {} }
