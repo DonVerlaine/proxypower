@@ -1,17 +1,17 @@
 {
- "ts": "2027-01-02T04:33:39.729Z",
+ "ts": "2027-01-02T04:35:43.957Z",
  "counter": 93,
- "sessions": 1355,
- "ok": 580,
+ "sessions": 1438,
+ "ok": 624,
  "browser": {
-  "sessions": 1355,
-  "ok": 580,
-  "fail": 775,
-  "rate": 1113
+  "sessions": 1438,
+  "ok": 624,
+  "fail": 814,
+  "rate": 1123
  },
  "batches": 0,
  "rate": 0,
  "verified": 443,
  "logTail": "04:02:19 FLEET DRIVER START batch=1200 par=1 cap=2400",
- "min": 30
+ "min": 32
 }
