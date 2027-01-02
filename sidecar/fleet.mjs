@@ -288,7 +288,7 @@ const results = [];
 let active = 0, done = 0;
 async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 300) }; } let tries = 1; while ((!r.ok) && tries < 3) { tries++; try { r = await runSession(i + tries * 100000); } catch (e2) { r = { idx: i, err: String(e2).slice(0, 300) }; } if (r && r.ok) { r.retries = tries; break; } } results.push(r); done++; active--; }
 const interval = (WINDOW_MIN * 60 * 1000) / N;
-let inflight = 0; const MAXINFLIGHT = parseInt(process.env.MAXC || '450', 10);
+let inflight = 0; const MAXINFLIGHT = Math.min(parseInt(process.env.MAXC || '450', 10), parseInt(process.env.MAXC_CLAMP || '96', 10)); // clamp: 300 concurrent + 32 chromium thrashed the 2-core/7GB runner (fix 2027-01-01)
 const starters = [];
 for (let i = 0; i < N; i++) {
   const d = TEST ? (i % MAXC) * 60 + Math.floor(i / MAXC) * 500 : Math.min(i * interval * rnd(0.4, 1.6), WINDOW_MIN * 60 * 1000 - 500);
