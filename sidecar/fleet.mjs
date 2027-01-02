@@ -197,8 +197,10 @@ async function runSession(idx) {
       } else { out.anGate = (ap && ap.playabilityStatus && ap.playabilityStatus.status) || 'none'; }
     } catch (e) { out.anErr = String(e).slice(0, 60); }
   }
+  let pageHtml = null;
   while (gateTries < 3 && !androidPR) {
     const r = await loadPage(WURL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : null);
+    pageHtml = r.body;
     parsed = parsePage(r.body);
     const ptOK = parsed.pr && parsed.pr.playbackTracking && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK";
     const prOk = ptOK && parsed.pr.streamingData && parsed.pr.streamingData.serverAbrStreamingUrl;
@@ -248,7 +250,20 @@ async function runSession(idx) {
   }
   const nonce = cpn();
   const cval = variant === "mweb" ? "MWEB" : (variant === "embed" ? "WEB_EMBEDDED_PLAYER" : (variant === "android" ? "ANDROID" : "WEB"));
-  const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrM + ".0.0.0&c=" + cval + "&mos=0";
+  const tail = (n, cmt, rt, lact) => {
+    const base = "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrM + ".0.0.0&c=" + cval + "&mos=0";
+    try {
+      const gver2 = (ytcfg && ytcfg.INNERTUBE_CONTEXT && ytcfg.INNERTUBE_CONTEXT.client && ytcfg.INNERTUBE_CONTEXT.client.clientVersion) || (ytcfg && ytcfg.INNERTUBE_CLIENT_VERSION) || "";
+      const clv = (ytcfg && ytcfg.PAGE_CL) || "";
+      const eim = pageHtml ? pageHtml.match(/[?&]ei=([^&"'\s]+)/) : null;
+      const vmm = pageHtml ? pageHtml.match(/[?&]vm=([^&"'\s]+)/) : null;
+      const ofm = pageHtml ? pageHtml.match(/[?&]of=([^&"'\s]+)/) : null;
+      const b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      let plid = "AAZ"; for (let i = 0; i < 13; i++) plid += b64[Math.floor(Math.random() * 64)];
+      const ls = (pr && pr.videoDetails && pr.videoDetails.lengthSeconds) || "0";
+      return base + "&cl=" + clv + "&cver=" + gver2 + "&cplayer=UNIPLAYER&cos=Windows&cosver=10.0&cplatform=DESKTOP&hl=en_US&cr=US&len=" + ls + ".000&rtn=" + Math.floor(rnd(16, 28)) + "&afmt=251&idpj=0&ldpj=-18&rti=" + Math.floor(rnd(16, 19)) + "&st=0&et=" + cmt.toFixed(3) + "&muted=1&docid=" + cfg.videoId + (eim ? "&ei=" + eim[1] : "") + "&plid=" + plid + (ofm ? "&of=" + ofm[1] : "") + (vmm ? "&vm=" + vmm[1] : "");
+    } catch (e) { return base; }
+  };
   await new Promise(r2 => setTimeout(r2, TEST ? rnd(300, 900) : rnd(1500, 5000)));
   if (qoeB) { try { await stats(qoeB, "fmt=398&afmt=251&cpn=" + nonce + "&el=detailpage&event=streamingstats&ns=yt", st, "ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At." + Math.floor(rnd(30, 90)) + "%3Bbh.0.0" + q1 + "%3Bth.0.0" + q2 + "%2Cesfw%3Ausbc.1%3Bhsu.1%2C"); out.qoe++; } catch (e) {} }
   for (let L = 0; L < LOOPS; L++) {
@@ -302,5 +317,7 @@ const withB = results.filter(r => r.bytes);
 const avgB = Math.round(withB.reduce((a, r) => a + r.bytes, 0) / Math.max(1, withB.length));
 const playStarts = results.reduce((a, r) => a + (r.play || 0), 0);
 fs.writeFileSync("selftest_report.json", JSON.stringify({ total: N, ok: okN, avgBytesPerSession: avgB, totalBytes: withB.reduce((a, r) => a + r.bytes, 0), gatedPages: results.reduce((a, r) => a + (r.gated || 0), 0), playStarts: playStarts, results: TEST ? results : results.slice(0, 12) }, null, 1));
-console.log("FLEETTEST " + JSON.stringify({ total: N, ok: okN, playStarts: playStarts }));
+let s204 = 0, s400 = 0, sOther = 0;
+for (const rr of results) { const cs = (rr.statCodes || "").split(",").filter(Boolean); for (const c of cs) { const nv = parseInt(c, 10); if (nv === 204) s204++; else if (nv === 400) s400++; else if (!isNaN(nv)) sOther++; } }
+console.log("FLEETTEST " + JSON.stringify({ total: N, ok: okN, playStarts: playStarts, s204: s204, s400: s400, sOther: sOther }));
 process.exit(0);
