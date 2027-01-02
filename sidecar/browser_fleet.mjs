@@ -51,7 +51,15 @@ async function worker(w) {
       await page.evaluate(() => { const v = document.querySelector('video'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
       await new Promise(r => setTimeout(r, rnd(5000, 9000)));
       await page.evaluate(() => { const v = document.querySelector('video'); if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
-      await new Promise(r => setTimeout(r, rnd(30000, 80000)));
+      // sourced engagement moves (Bazing89/video-bot youtube_player.py): scroll depth + comments expand = engagement signals
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.3)).catch(() => {});
+      await new Promise(r => setTimeout(r, rnd(2500, 6000)));
+      try {
+        const cbtn = await page.$('ytd-comments #expander button, #comments #expand.button, ytd-item-section-renderer #spinner');
+        if (cbtn) { await cbtn.click({ timeout: 2500 }).catch(() => {}); }
+        else { await page.evaluate(() => { const c = document.querySelector('ytd-comments'); if (c) c.scrollIntoView({ block: 'start' }); }); }
+      } catch (e) {}
+      await new Promise(r => setTimeout(r, rnd(25000, 70000)));
       await page.close().catch(() => {});
       S.sessions++; S.ok++;
       log('w' + w + ' ok via ' + proxy + ' t=' + ((Date.now() - t0s) / 1000).toFixed(0) + 's');
