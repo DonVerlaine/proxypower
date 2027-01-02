@@ -47,7 +47,7 @@ jobs:
           echo "driver pid $!"
       - name: start browser lane
         run: |
-          nohup env WORKERS=32 VIDEO_ID=eBkBodAO9a8 node browser_fleet.mjs > browser_boot.log 2>&1 &
+          nohup env WORKERS=32 VIDEO_IDS=eBkBodAO9a8,GoQKFUcJaiw PULSE_SHARE=0.15 FUNNEL_PCT=0.3 node browser_fleet.mjs > browser_boot.log 2>&1 &
           echo "browser pid $!"
       - name: monitor + publish metrics every 2 min
         run: |

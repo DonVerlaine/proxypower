@@ -6,7 +6,9 @@ const SC = path.dirname(fileURLToPath(import.meta.url));
 const POOL = path.join(SC, 'pool_live.json');
 const BSTAT = path.join(SC, 'browser_status.json');
 const BLOG = path.join(SC, 'browser_fleet_log.txt');
-const VIDEO_ID = process.env.VIDEO_ID || 'eBkBodAO9a8';
+const VIDEO_IDS = (process.env.VIDEO_IDS || process.env.VIDEO_ID || 'eBkBodAO9a8').split(',').map(s => s.trim()).filter(Boolean);
+const PULSE_SHARE = parseFloat(process.env.PULSE_SHARE || '0.15');
+const FUNNEL_PCT = parseFloat(process.env.FUNNEL_PCT || '0.3');
 const WORKERS = parseInt(process.env.WORKERS || '20', 10);
 const RUN_CAP = parseInt(process.env.BRUN_CAP || '43200000', 10);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -45,7 +47,9 @@ async function worker(w) {
     try {
       const page = await browser.newPage();
       await page.setExtraHTTPHeaders({ 'accept-language': 'en-US,en;q=0.9' });
-      await page.goto('https://www.youtube.com/watch?v=' + VIDEO_ID, { timeout: 45000, waitUntil: 'domcontentloaded' });
+      const target = (VIDEO_IDS.length > 1 && Math.random() < PULSE_SHARE) ? VIDEO_IDS[VIDEO_IDS.length - 1] : VIDEO_IDS[0];
+      const funnel = target !== VIDEO_IDS[0] && Math.random() < FUNNEL_PCT;
+      await page.goto('https://www.youtube.com/watch?v=' + target, { timeout: 45000, waitUntil: 'domcontentloaded' });
       try { const btn = await page.$('button[aria-label*="Accept" i], button[aria-label*="Accept all"]'); if (btn) { await btn.click({ timeout: 3000 }); } } catch (e) {}
       await page.waitForSelector('video', { timeout: 20000 });
       await page.evaluate(() => { const v = document.querySelector('video'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
@@ -60,6 +64,15 @@ async function worker(w) {
         else { await page.evaluate(() => { const c = document.querySelector('ytd-comments'); if (c) c.scrollIntoView({ block: 'start' }); }); }
       } catch (e) {}
       await new Promise(r => setTimeout(r, rnd(25000, 70000)));
+      if (funnel) {
+        try {
+          await page.goto('https://www.youtube.com/watch?v=' + VIDEO_IDS[0], { timeout: 45000, waitUntil: 'domcontentloaded', referer: 'https://www.youtube.com/watch?v=' + target });
+          await page.waitForSelector('video', { timeout: 15000 }).catch(() => {});
+          await page.evaluate(() => { const v = document.querySelector('video'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+          await new Promise(r => setTimeout(r, rnd(15000, 30000)));
+          S.funnel = (S.funnel || 0) + 1;
+        } catch (e2) {}
+      }
       await page.close().catch(() => {});
       S.sessions++; S.ok++;
       log('w' + w + ' ok via ' + proxy + ' t=' + ((Date.now() - t0s) / 1000).toFixed(0) + 's');
