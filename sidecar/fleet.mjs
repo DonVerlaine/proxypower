@@ -162,9 +162,11 @@ async function runSession(idx) {
   const cw = cfg.cohorts; let roll = Math.random(), cohort = "solo", acc = 0;
   for (const [k, w] of Object.entries(cw)) { acc += w; if (roll <= acc) { cohort = k; break; } }
   out.cohort = cohort;
+  let srcRef = null;
   if (cohort === "anchor") {
     const a = cfg.anchors[Math.floor(Math.random() * cfg.anchors.length)];
     const r1 = await loadPage("https://www.youtube.com/watch?v=" + a.id);
+    srcRef = "https://www.youtube.com/watch?v=" + a.id;
     const aP = parsePage(r1.body);
     if (aP.pr && aP.pr.playbackTracking && aP.pr.playbackTracking.videostatsWatchtimeUrl) {
       const b = aP.pr.playbackTracking.videostatsWatchtimeUrl.baseUrl || aP.pr.playbackTracking.videostatsWatchtimeUrl.url;
@@ -199,7 +201,9 @@ async function runSession(idx) {
   }
   let pageHtml = null;
   while (gateTries < 3 && !androidPR) {
-    const r = await loadPage(WURL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : null);
+    if (!searchQ && !srcRef && cfg.anchors && cfg.anchors.length) srcRef = "https://www.youtube.com/watch?v=" + cfg.anchors[Math.floor(Math.random() * cfg.anchors.length)].id; // suggested-source attribution - BHW R.L.Stein: direct is the most-scrutinized source, suggested/browse the least
+    if (srcRef) out.source = "suggested";
+    const r = await loadPage(WURL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : srcRef);
     pageHtml = r.body;
     parsed = parsePage(r.body);
     const ptOK = parsed.pr && parsed.pr.playbackTracking && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK";
