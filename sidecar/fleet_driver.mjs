@@ -57,10 +57,12 @@ async function main() {
     }
     let pool = [];
     try { pool = JSON.parse(fs.readFileSync(POOL, 'utf8')); } catch (e) {}
-    if (!Array.isArray(pool) || pool.length < BATCH) { await new Promise(r => setTimeout(r, 8000)); continue; }
+    const need = Math.min(BATCH, 300); // pool-supply reality: ~0.6% verify pass rate - don't starve forever waiting for full BATCH (fix 2027-01-01)
+    if (!Array.isArray(pool) || pool.length < need) { await new Promise(r => setTimeout(r, 8000)); continue; }
     cycle++;
     // take the NEWEST entries (harvester appends; freshest = last), then shuffle within the batch
-    const slice = pool.slice(-BATCH);
+    const take = Math.min(BATCH, Math.max(need, pool.length - 20));
+    const slice = pool.slice(-take);
     for (let i = slice.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = slice[i]; slice[i] = slice[j]; slice[j] = t; }
     const maxc = Math.max(200, Math.min(BATCH, TOTALCAP - liveActive));
     const slot = { id: cycle, buf: '', active: 0, done: 0, settled: false };
