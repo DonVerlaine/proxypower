@@ -36,5 +36,10 @@
  "loops": 2,
  "sabr": true,
  "logEvent": false,
- "sticky": true
+ "sticky": true,
+ "variantWeights": {
+  "web": 0.34,
+  "mweb": 0.33,
+  "embed": 0.33
+ }
 }

@@ -107,17 +107,31 @@ async function getMinter() {
   await mintChain; return minter;
 }
 
+const MOBILE_UAS = ["Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36", "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36", "Mozilla/5.0 (Linux; Android 15; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"];
+
 async function runSession(idx) {
   CHROME_UA = UAS[Math.floor(Math.random() * UAS.length)];
   const cbrVer = (CHROME_UA.match(/Chrome\/(\d+)/) || [])[1] || "124";
   const vol = [100, 100, 100, 85, 70][Math.floor(Math.random() * 5)];
   const q1 = Math.floor(Math.random() * 90 + 10), q2 = Math.floor(Math.random() * 90 + 10);
-  const pool = pickPool();
-  const px = proxyUrl(pool);
+  let pool = pickPool(), px = proxyUrl(pool);
+  for (let pi = 0; pi < 5 && usedPx.has(px); pi++) { pool = pickPool(); px = proxyUrl(pool); }
+  usedPx.add(px);
   const jar = path.join(TMP, "jar_" + idx + "_" + Math.floor(Math.random() * 1e6) + ".txt");
   let bytes = 0; const out = { idx, pool: pool.name, port: (px ? (px.match(/:(\d+)$/) || ["", null])[1] : null), page: 0, play: 0, wt: 0, qoe: 0, bytes: 0, ok: false, cohort: "solo" };
+  let variant = "web";
+  try {
+    const vw = (cfg.variantWeights && typeof cfg.variantWeights === "object" && Object.keys(cfg.variantWeights).length) ? cfg.variantWeights : { web: 1 };
+    let rv = Math.random() * (Object.values(vw).reduce((a, b) => a + b, 0) || 1);
+    for (const [k, w] of Object.entries(vw)) { rv -= w; if (rv <= 0) { variant = k; break; } }
+  } catch (e) {}
+  if (variant === "mweb") CHROME_UA = MOBILE_UAS[Math.floor(Math.random() * MOBILE_UAS.length)];
+  const cbrM = (CHROME_UA.match(/Chrome\/(\d+)/) || [])[1] || cbrVer;
+  const WURL = variant === "embed" ? ("https://www.youtube.com/embed/" + cfg.videoId + "?autoplay=1&rel=0") : WATCH_URL;
+  out.variant = variant;
   async function loadPage(url, ref) {
-    const hh = [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", ref ? "same-origin" : "none"], ["sec-fetch-user", "?1"], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not-A.Brand\";v=\"99\""], ["sec-ch-ua-mobile", "?0"], ["sec-ch-ua-platform", "\"Windows\""]];
+    const emb = variant === "embed", mob = variant === "mweb";
+    const hh = [["accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"], ["accept-language", "en-US,en;q=0.9"], ["user-agent", CHROME_UA], ["sec-fetch-dest", emb ? "iframe" : "document"], ["sec-fetch-mode", "navigate"], ["sec-fetch-site", ref ? "same-origin" : (emb ? "cross-site" : "none")], ["upgrade-insecure-requests", "1"], ["sec-ch-ua", "\"Chromium\";v=\"" + cbrM + "\", \"Google Chrome\";v=\"" + cbrM + "\", \"Not-A.Brand\";v=\"99\""], ["sec-ch-ua-mobile", mob ? "?1" : "?0"], ["sec-ch-ua-platform", mob ? "\"Android\"" : "\"Windows\""]];
     if (ref) hh.push(["referer", ref]);
     const r = await curlFetch("GET", url, { id: "pg" + idx + "_" + out.page, proxy: px, jar, headers: hh });
     bytes += r.billed; out.page++; if (r.curlErr) out.curlErr = r.curlErr; if (!out.pgStatus) out.pgStatus = r.status;
@@ -128,13 +142,20 @@ async function runSession(idx) {
     try { const yb = extractJson(html, "ytcfg.set({"); if (yb) ytcfg = JSON.parse(yb); } catch (e) {}
     let pr = null;
     try { const pb = extractJson(html, "ytInitialPlayerResponse = "); if (pb) pr = JSON.parse(pb); } catch (e) {}
+    if (!pr && variant === "embed") {
+      try {
+        const m = html.match(/"embedded_player_response":\s*("(?:[^"\\]|\\.)*")/);
+        if (m) { const ej = JSON.parse(JSON.parse(m[1])); pr = ej.playerResponse || null; if (!pr && ej.playerResponseData) pr = ej.playerResponseData.playerResponse || null; }
+      } catch (e) { out.embedParse = String(e).slice(0, 40); }
+      if (!pr) { try { const m2 = html.match(/ytplayer\.config\s*=\s*(\{.+?\});/s); if (m2) { const pc = JSON.parse(m2[1]); if (pc.args && pc.args.player_response) pr = JSON.parse(pc.args.player_response); } } catch (e2) { out.embedParse = "pc:" + String(e2).slice(0, 40); } }
+    }
     return { ytcfg, pr };
   }
   async function stats(urlBase, extraParams, sessionToken, body) {
     const url = urlBase + (urlBase.includes("?") ? "&" : "?") + extraParams;
     const bfile = path.join(TMP, "st_" + idx + "_" + out.wt + ".txt");
     fs.writeFileSync(bfile, "session_token=" + sessionToken + (body ? "&" + body : ""));
-    const r = await curlFetch("POST", url, { id: "st" + idx + "_" + out.wt, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", WATCH_URL]], bodyFile: bfile });
+    const r = await curlFetch("POST", url, { id: "st" + idx + "_" + out.wt, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", variant === "embed" ? "https://www.youtube.com/" : WATCH_URL]], bodyFile: bfile });
     bytes += r.billed; try { fs.unlinkSync(bfile); } catch (e) {}
     out.statN = (out.statN || 0) + 1; out.statCodes = (out.statCodes || "") + r.status + ","; if (r.status !== 204 && !out.statErr) out.statErr = String(r.body || "").slice(0, 600); if (r.status === 204) out.ok204 = (out.ok204 || 0) + 1; return r.status;
   }
@@ -162,10 +183,12 @@ async function runSession(idx) {
   }
   let gateTries = 0, parsed = null, sabrUrl = null, sabrBody = null;
   while (gateTries < 3) {
-    const r = await loadPage(WATCH_URL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : null);
+    const r = await loadPage(WURL, searchQ ? ("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ)) : null);
     parsed = parsePage(r.body);
-    const prOk = parsed.pr && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK" && parsed.pr.playbackTracking && parsed.pr.streamingData && parsed.pr.streamingData.serverAbrStreamingUrl;
+    const ptOK = parsed.pr && parsed.pr.playbackTracking && parsed.pr.playabilityStatus && parsed.pr.playabilityStatus.status === "OK";
+    const prOk = ptOK && parsed.pr.streamingData && parsed.pr.streamingData.serverAbrStreamingUrl;
     if (prOk) { sabrUrl = parsed.pr.streamingData.serverAbrStreamingUrl; break; }
+    if (ptOK && variant === "embed") break;
     gateTries++; out.gated = (out.gated || 0) + 1;
   }
   const { ytcfg, pr } = parsed;
@@ -174,7 +197,7 @@ async function runSession(idx) {
     const cli = (ytcfg && ytcfg.INNERTUBE_CONTEXT && ytcfg.INNERTUBE_CONTEXT.client) || {};
     const gver = cli.clientVersion || (ytcfg && ytcfg.INNERTUBE_CLIENT_VERSION) || '';
     const gvis = cli.visitorData || visitor || '';
-    if (gvis && gver) {
+    if (gvis && gver && variant === "web") {
       const gfile = path.join(TMP, "gd_" + idx + ".txt");
       fs.writeFileSync(gfile, JSON.stringify({ context: { client: { hl: 'en', gl: 'US', visitorData: gvis, userAgent: CHROME_UA + ',gzip(gfe)', clientName: 'WEB', clientVersion: gver, osName: 'Windows', osVersion: '10.0', originalUrl: 'https://www.youtube.com/', platform: 'DESKTOP', clientFormFactor: 'UNKNOWN_FORM_FACTOR' } }, user: { lockedSafetyMode: false }, request: { useSsl: true, internalExperimentFlags: [], consistencyTokenJars: [] }, fetchLiveState: true }));
       const gr = await curlFetch("POST", "https://www.youtube.com/youtubei/v1/guide?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false", { id: "gd" + idx, proxy: px, jar, headers: [["content-type", "application/json"], ["user-agent", CHROME_UA], ["referer", "https://www.youtube.com/"], ["x-goog-eom-visitor-id", gvis], ["x-youtube-bootstrap-logged-in", "false"], ["x-youtube-client-name", "1"], ["x-youtube-client-version", gver], ["origin", "https://www.youtube.com"], ["sec-fetch-dest", "empty"], ["sec-fetch-mode", "same-origin"], ["sec-fetch-site", "same-origin"]], bodyFile: gfile });
@@ -209,7 +232,8 @@ async function runSession(idx) {
     sabrBody = body;
   }
   const nonce = cpn();
-  const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrVer + ".0.0.0&c=WEB&mos=0";
+  const cval = variant === "mweb" ? "MWEB" : (variant === "embed" ? "WEB_EMBEDDED_PLAYER" : "WEB");
+  const tail = (n, cmt, rt, lact) => "cpn=" + n + "&ver=2&cmt=" + cmt.toFixed(3) + "&fmt=398&fs=0&rt=" + rt.toFixed(3) + "&euri&lact=" + Math.floor(lact) + "&state=playing&volume=" + vol + "&cbr=Chrome&cbrver=" + cbrM + ".0.0.0&c=" + cval + "&mos=0";
   await new Promise(r2 => setTimeout(r2, TEST ? rnd(300, 900) : rnd(1500, 5000)));
   if (qoeB) { try { await stats(qoeB, "fmt=398&afmt=251&cpn=" + nonce + "&el=detailpage&event=streamingstats&ns=yt", st, "ctmp=dttg%3At.1%3Bdtt.1%3Bgl.0%3Bmtm.0%3Bdtta.0%2Cuser_intent_bh%3At." + Math.floor(rnd(30, 90)) + "%3Bbh.0.0" + q1 + "%3Bth.0.0" + q2 + "%2Cesfw%3Ausbc.1%3Bhsu.1%2C"); out.qoe++; } catch (e) {} }
   for (let L = 0; L < LOOPS; L++) {
@@ -244,6 +268,7 @@ async function runSession(idx) {
   return out;
 }
 
+const usedPx = new Set();
 const results = [];
 let active = 0, done = 0;
 async function launch(i) { active++; let r; try { r = await runSession(i); } catch (e) { r = { idx: i, err: String(e).slice(0, 300) }; } let tries = 1; while ((!r.ok) && tries < 3) { tries++; try { r = await runSession(i + tries * 100000); } catch (e2) { r = { idx: i, err: String(e2).slice(0, 300) }; } if (r && r.ok) { r.retries = tries; break; } } results.push(r); done++; active--; }
