@@ -33,7 +33,7 @@ function launch(use, maxc, slot) {
   slot.buf = ''; slot.active = 0; slot.done = 0;
   p.stdout.on('data', d => { slot.buf += d.toString(); });
   p.stderr.on('data', d => { const s = d.toString(); const m = s.match(/\[fleet\] t\+(\d+)s active=(\d+) done=(\d+)/); if (m) { slot.active = parseInt(m[2]); slot.done = parseInt(m[3]); } });
-  const killT = setTimeout(() => { try { p.kill(); } catch (e) {} }, 45 * 60 * 1000);
+  const killT = setTimeout(() => { try { p.kill(); } catch (e) {} }, 50 * 60 * 1000);
   p.on('exit', () => {
     clearTimeout(killT);
     log('batch#' + slot.id + ' ended active=' + slot.active + ' done=' + slot.done);
@@ -71,3 +71,4 @@ async function main() {
   }
 }
 main();
+

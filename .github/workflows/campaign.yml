@@ -43,7 +43,7 @@ jobs:
           done
       - name: start fleet driver
         run: |
-          nohup env BATCH=1200 node fleet_driver.mjs > driver_boot.log 2>&1 &
+          nohup env BATCH=280 node fleet_driver.mjs > driver_boot.log 2>&1 &
           echo "driver pid $!"
       - name: start browser lane
         run: |
