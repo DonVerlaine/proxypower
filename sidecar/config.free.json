@@ -24,12 +24,14 @@
   "defaultFlush": 40
  },
  "cohorts": {
-  "solo": 1,
-  "anchor": 0,
+  "solo": 0.75,
+  "anchor": 0.25,
   "catalog": 0,
   "search": 0
  },
- "anchors": [],
+ "anchors": [
+  "GoQKFUcJaiw"
+ ],
  "catalog": {
   "id": "JFJxsSID-Dk"
  },
