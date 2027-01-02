@@ -1,17 +1,17 @@
 {
- "ts": "2027-01-02T08:07:33.877Z",
+ "ts": "2027-01-02T08:09:39.027Z",
  "counter": 93,
- "sessions": 7155,
- "ok": 3264,
+ "sessions": 7252,
+ "ok": 3305,
  "browser": {
-  "sessions": 6835,
-  "ok": 3178,
-  "fail": 3657,
-  "rate": 1067
+  "sessions": 6924,
+  "ok": 3219,
+  "fail": 3705,
+  "rate": 1068
  },
  "batches": 1,
- "rate": -1771,
+ "rate": -1832,
  "verified": 343,
  "logTail": "07:20:48 batch#4 launch sessions=320 maxc=1200 | 08:05:49 batch#4 ended active=2 done=318 | 08:05:49 batch#5 launch sessions=320 maxc=1200",
- "min": 170
+ "min": 172
 }
