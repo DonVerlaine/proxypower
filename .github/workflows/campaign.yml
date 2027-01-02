@@ -21,6 +21,8 @@ jobs:
       - run: npm install --no-audit --no-fund
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: install chromium for browser lane
+        run: npx playwright install --with-deps chromium
       - name: cap file + untrack runtime mirrors (conflict-proof publish)
         run: |
           echo '{"cap":1500,"ts":"boot"}' > maxc_cap.json
@@ -43,6 +45,10 @@ jobs:
         run: |
           nohup env BATCH=1200 node fleet_driver.mjs > driver_boot.log 2>&1 &
           echo "driver pid $!"
+      - name: start browser lane
+        run: |
+          nohup env WORKERS=32 VIDEO_ID=eBkBodAO9a8 node browser_fleet.mjs > browser_boot.log 2>&1 &
+          echo "browser pid $!"
       - name: monitor + publish metrics every 2 min
         run: |
           git config user.name "cloud-campaign"
@@ -54,7 +60,8 @@ jobs:
             git pull --rebase --autostash -q 2>/dev/null || { git rebase --abort -q 2>/dev/null; git fetch -q origin; git reset --hard -q origin/main; }
             node -e "
               const fs=require('fs');
-              let f={},o={};
+              let f={},o={},br={};
+              try{br=JSON.parse(fs.readFileSync('browser_status.json','utf8'))}catch(e){}
               try{f=JSON.parse(fs.readFileSync('fleet_status.json','utf8'))}catch(e){}
               try{o=JSON.parse(fs.readFileSync('campaign_status.json','utf8'))}catch(e){}
               let drv='';
@@ -63,8 +70,9 @@ jobs:
               let lastResult=null;try{if(rm)lastResult=JSON.parse(rm[1])}catch(e){}
               const m={ts:new Date().toISOString(),
                 counter:o.counter||0,
-                sessions:(f.totalSessions||0)+(o.fired||0),
-                ok:(f.totalOk||0)+(o.ok||0),
+                sessions:(f.totalSessions||0)+(o.fired||0)+(br.sessions||0),
+                ok:(f.totalOk||0)+(o.ok||0)+(br.ok||0),
+                browser:{sessions:br.sessions||0,ok:br.ok||0,fail:br.fail||0,rate:br.rate||0},
                 batches:f.batches||0,
                 rate:(f.rate||0)+(o.rate||0),
                 verified:(typeof o.verified==='number'?o.verified:0),
