@@ -154,7 +154,7 @@ async function runSession(idx) {
   async function stats(urlBase, extraParams, sessionToken, body) {
     const url = urlBase + (urlBase.includes("?") ? "&" : "?") + extraParams;
     const bfile = path.join(TMP, "st_" + idx + "_" + out.wt + ".txt");
-    fs.writeFileSync(bfile, "session_token=" + sessionToken + (body ? "&" + body : ""));
+    fs.writeFileSync(bfile, body || ""); // real player sends EMPTY body on /api/stats/* (beacon capture: 8x204 via free proxy); session_token body caused universal 400 (fix 2027-01-02)
     const r = await curlFetch("POST", url, { id: "st" + idx + "_" + out.wt, proxy: px, jar, headers: [["content-type", "application/x-www-form-urlencoded"], ["user-agent", CHROME_UA], ["origin", "https://www.youtube.com"], ["referer", variant === "embed" ? "https://www.youtube.com/" : WATCH_URL]], bodyFile: bfile });
     bytes += r.billed; try { fs.unlinkSync(bfile); } catch (e) {}
     out.statN = (out.statN || 0) + 1; out.statCodes = (out.statCodes || "") + r.status + ","; if (r.status !== 204 && !out.statErr) out.statErr = String(r.body || "").slice(0, 600); if (r.status === 204) out.ok204 = (out.ok204 || 0) + 1; return r.status;
